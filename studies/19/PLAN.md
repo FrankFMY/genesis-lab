@@ -1,0 +1,31 @@
+# Genesis 19.0 · Prospective log
+
+31 December 2026. Recorded before running study 19. The binary assay, likely state counts and several predictions were considered while developing this design. This is a public project log, not external preregistration. The intended target is a functional rule for withdrawing and restoring a commitment. No behaviour here would suffice to establish subjective doubt.
+
+## Two separate questions
+
+1. Can the nine successful controllers of study 18 revise the polarity assumption when an effective link begins inverting its bit? Replay the original code tables, not nine independently trained new policies. Change polarity, allow it to return, and check cases in which the old rule is wrong. We predict no lasting update because the relevant entries are irreversibly fixed and working memory is cleared.
+2. Given a small persistent memory, can a selective reconsideration rule form during a lifetime without reward, punishment, an error flag, an uncertainty variable or a direction assigned to the state transitions? Separate initial chance wiring, random fixation, the investigator's assay and an explicitly designed reference.
+
+## Physical interface
+
+Retain the first direction d of the old controller. Each episode has an independent fair H. A hidden regime P sets the normal polarity of an effective link. A transient may flip that polarity for one episode, producing B. The two competing worlds for a surprise are an isolated change of B and a lasting change of P. The episode has no indication of which it is.
+
+The physical motor is as in study 18. The first command is U=X XOR d, with X a fresh fair cue, and the optional second uses the opposite direction with a fresh cue. In the matched environment a live motor emits U XOR B and a passive motor emits X XOR (1 XOR d XOR B) for either direction. The passive wiring is chosen before the episode, using the fixed first direction. The first relative reply S=Y XOR U is fair under both regimes. A second relative reply T, when obtained, equals B. This is an intentionally favourable measurement interface. The old passive law with an independent polarity is a transfer control.
+
+An added gate can invert the interpretation of both replies in one episode. For each persistent state q and first relative reply S, a bit M selects the polarity with which the old agent reads that episode. If M=S the old first observation matches, triggering the complementary probe. Otherwise the agent stops on path zero. If tested, it selects the effective-test path exactly when T=S. T can change q through a table indexed by (q,T). A skipped test leaves q unchanged. No later route result, success, threshold, cost, truth label, surprise flag or preferred state enters either table. The choice of coordinates and persistence across episodes are supplied. Check the physical implementation against this reduction.
+
+## Before scoring
+
+Clone a state on the two possible first replies. Profile C0 tests only S=0. Profile C1 tests only S=1. Profile D tests both and N neither. Profiles are the investigator's measurements of counterfactual action, never inputs. After a run has developed a rule, assess state zero as the start of a new assay with the table held fixed. Also check reachable states without a reset, and report any distinction.
+
+A full pass begins in C0. From either Ci, a tested confirmation i preserves it. A tested opposite sign moves to D, retaining willingness to check the old possibility and reopening the formerly rejected one. The very next test must produce C0 or C1 according to its answer. This distinguishes a single outlier followed by recovery from two opposite observations followed by reversal. Apply recursively, for arbitrary reversals, repeats, and untested intervals. This target was selected by us and is never part of acquisition. Compare to immediate replacement, always testing, the original rule, elapsed time and finite recent histories. Check the effect of deleting the second observation and the effect of changing the physical law. Test whether the apparent doubt state has to remember the old commitment.
+
+## Methods and predictions
+
+* Enumerate uniform small gate tables. At three states we anticipate two labelings among 46,656 tables for the complete assay. Include near misses and compare short tests to full recursion. Analyse how many recent replies can imitate the rule and look for a separating history. Treat extensions of the basic tests as exploratory.
+* In the developmental experiment both tables start blank. Draw uniformly with replacement at each visit until the same value appears at two consecutive visits to that local address. Then freeze only that entry. Apply this to both the binary gate and the three-valued transition table. Start q=P=0. For the primary condition switch P independently between episodes with probability 1/16, with no transient flips in development. Run 1,000,000 unselected starts through 512 episodes. Record every successful history to full fixation. Use the nine original bodies cyclically. The acquired table must be fully fixed to count. Include a stable-regime control and a faster-changing treatment. Keep incomplete and inert lives in the denominator. The first three seeds are for these three conditions. Precompute no target outputs for the agent.
+* Analyse the effect of change rate and transient noise on transmission, extra probes, false replacement and recovery. Use an outside score only. Report which strategies use different numbers of tests. Check clean step changes on continuous runs, the unannounced return, inert episodes, isolated perturbations, and histories of multiple perturbations. Use exact calculations where feasible and separate simulation checks with the other recorded seeds. Include an equal-budget comparison where possible.
+* An increase of probing after a contradiction can be a reflex. A high count alone cannot show directed learning. Compare the formation rate with the limit from neutral fixation and explicitly seek cases in which the agent accepts a false theory, confuses hidden changes with sensor errors, or fails to transfer. Record limitations and any new post-hoc assays.
+
+[Previous experiment](https://github.com/FrankFMY/genesis-lab/tree/a37d1c9b1cbd32e80a6edb312d4afa8fe7a786d9/studies/18)
