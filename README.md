@@ -2,11 +2,19 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/19/README.md) · [Mathematical note](studies/19/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/20/README.md) · [Mathematical note](studies/20/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
 
-Genesis is a collection of 19 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+Genesis is a collection of 20 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
 
 **Open questions for reviewers** · [Clock memory](review/14.md) · [Cycle sampling](review/15.md) · [Behavioural controls](review/controls.md) · [Three-page PDF](review/Genesis-14-15-Review.pdf)
+
+## Genesis 20 · Where would another observation help?
+
+Two lamps have equally uncertain outcomes. Only one hint can be requested. A controller with empty local records learned to request the informative hint on **65.35%** of late decisions. The exact long-run prediction is **65.37%**. When the failure moved between its own memory channels, it learned to redirect its requests even though the external laws stayed fixed.
+
+In a paired experiment, a lost signal and a random outcome give identical histories for every policy until a backup becomes accessible. A second designed circuit responds to conflicting personal evidence on fresh cases. Its wiring implicitly favours a reduction in squared prediction error. No rewards were supplied. Disconnecting the downstream forecaster left requests unchanged, which limits the interpretation.
+
+[Three designs and results](studies/20/README.md) · [Proofs and audit](studies/20/REVIEW.md) · [Russian report](studies/20/Genesis-20-Report.pdf) · [Offline lab](studies/20/Genesis-20-Lab.html) · [Short certificate](studies/20/certificate.py)
 
 ## Genesis 19 · When to reconsider
 
@@ -57,14 +65,14 @@ Of 4,782,969 three-state rules in one fixed family, 426 consistently signal on e
 Python 3.12 with the standard library suffices for the first two commands.
 
 ```sh
-python studies/19/certificate.py
+python studies/20/certificate.py
 python scripts/check.py
 ```
 
-The second command checks the archived contents, five recent manifests and small certificates for studies 14 to 19. To regenerate the data for study 19, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 18 rebuilds the respective data.
+The second command checks the archived contents, six recent manifests and small certificates for studies 14 to 20. To regenerate the data for study 20, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 19 rebuilds the respective data.
 
 ```sh
-cd studies/19
+cd studies/20
 python run.py --data
 ```
 
@@ -93,6 +101,7 @@ For earlier studies the original scripts, reports and labs are readable in place
 | [17](studies/17/README.md) | Can a controller learn to favour control over its next action without rewards or faster routes? | [PDF](studies/17/Genesis-17-Report.pdf) | [HTML](studies/17/Genesis-17-Lab.html) |
 | [18](studies/18/README.md) | Can a controller learn when to check its own control without a curiosity reward? | [PDF](studies/18/Genesis-18-Report.pdf) | [HTML](studies/18/Genesis-18-Lab.html) |
 | [19](studies/19/README.md) | Can a controller learn when to reconsider a decision without rewards or penalties? | [PDF](studies/19/Genesis-19-Report.pdf) | [HTML](studies/19/Genesis-19-Lab.html) |
+| [20](studies/20/README.md) | Can an agent learn which uncertainty it can reduce without rewards? | [PDF](studies/20/Genesis-20-Report.pdf) | [HTML](studies/20/Genesis-20-Lab.html) |
 
 Download the HTML before opening it locally. GitHub's file viewer displays the source.
 

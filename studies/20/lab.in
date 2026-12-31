@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis 20 · Чего я не знаю?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f4;color:#172e35;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1060px,93%);margin:24px auto 50px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:4px solid;padding:15px 0 9px}
+small,.mono,label{display:block;font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#125b70}
+h1,h2,p{margin:0 0 .52em}h1{font:700 clamp(38px,5.9vw,66px)/1.08 Georgia,serif;letter-spacing:-.043em;margin:22px 0 16px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.16;letter-spacing:-.03em}
+header p{max-width:785px;font-size:18px}
+article{padding:24px;border:1px solid #d5d9d2;background:#ffffff;border-radius:12px;min-width:0;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.dark{background:#12333d;color:#fff;border:0}
+.dark small{color:#aae7f8}.num{font-size:clamp(37px,5.5vw,63px);font-weight:640;letter-spacing:-.045em;line-height:1.35;font-variant-numeric:tabular-nums}
+.amber{color:#ffc380}.mint{color:#aae7f8}.note,footer{font-size:14px;color:#40585d}.dark .note{color:#c1d9d6}
+select,input,button{font:inherit;min-width:0;max-width:100%;border:1px solid #bbc9c6;padding:10px 12px;border-radius:8px;color:inherit;background:#fcfcf8}
+select{width:100%;text-overflow:ellipsis}button{background:#e3edf3;border:0;color:#115071;font-weight:650;cursor:pointer}
+button:hover,button:focus{background:#cadde5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da8440;outline-offset:2px}
+.primary{background:#0d566e;color:white}.primary:hover,.primary:focus{background:#0d534d}
+input[type=range]{accent-color:#077568;width:100%;margin:12px 0;padding:0}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.buttons button{font-size:14px}
+label{margin-top:14px;margin-bottom:5px}.line{border-top:1px solid #d3ddd8;margin-top:15px;padding-top:14px}
+.dark .line{border-color:#44616a}.box{background:#f2ecdb;padding:14px 18px;border-radius:10px;margin-top:14px;font-size:15px}
+.xl{font:650 clamp(25px,4vw,36px)/1.3 system-ui;letter-spacing:-.04em;color:#106384;font-variant-numeric:tabular-nums}
+svg{display:block;max-width:100%;width:100%;height:auto;margin:8px 0}output{color:#ac4c19}footer{margin-top:20px}a{color:#106384}
+.swatch{display:inline-block;width:11px;height:11px;background:#046f63;border-radius:2px;margin:0 6px}
+.dot{border-radius:50%;background:#c26428}.bars{height:8px;margin:12px 0 18px;background:#a5b1ae;position:relative}
+.bars:after{content:'';position:absolute;left:50%;top:-4px;height:16px;border-right:2px solid #173238}
+.bars div{position:absolute;height:8px;background:#077566}
+.slots{display:flex;gap:5px;padding:13px 0}.slots span{flex:1;background:#e6f4eb;color:#086554;text-align:center;padding:11px 3px;border-radius:5px;font-weight:700}
+.slots .other{background:#f8eadd;color:#934611}summary{cursor:pointer;color:#125b70}details{margin-top:16px}
+@media(max-width:735px){.grid{grid-template-columns:1fr;gap:0}article{padding:17px}small,.mono,label{font-size:11px}header p{font-size:16px}.num{font-size:48px}}
+.dark .xl{color:#ffcb8c}.dark .rail{background:#436373}.rail{background:#dce7ea;height:12px;border-radius:4px;overflow:hidden;margin:6px 0 16px}.rail b{height:100%;display:block;background:#0d7368}.dark .rail b{background:#99e6da}
+.card{background:#edf4f6;padding:14px 16px;border-radius:9px;margin-top:14px}.rail.alt b{background:#cf7540}
+article p{max-width:740px}.dark .mono{color:#a1dadc}.out{min-height:44px;font-weight:600;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin-top:12px}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #d5dfde}td:first-child,th:first-child{text-align:left}
+@media(max-width:415px){td,th{font-size:13px;padding:4px}select{font-size:14px}button{width:100%}}
+</style></head>
+<body><main>
+<header>
+<div class="row"><small>Genesis Lab &nbsp; / &nbsp; 20.0</small><small>31 декабря 2026 &nbsp; · &nbsp; 512 запусков на условие</small></div>
+<h1>Чего я не знаю?</h1>
+<p>Две лампы. Обе загораются в половине случаев. За ход можно открыть ровно одну подсказку. Сможет ли агент научиться выбирать, где она поможет?</p>
+<p class="note">Здесь собраны записи экспериментов и расчёты по формулам. Все данные внутри страницы. Агент получает сигналы без баллов за верные ответы.</p>
+<noscript>Для расчётов на этой странице включите JavaScript.</noscript>
+</header>
+<section class="grid">
+<article>
+<small>01 &nbsp; / &nbsp; Наблюдение</small>
+<h2>Смените условия</h2>
+<p>В варианте K для прогноза нужны и ключ в памяти, и текущая подсказка. В варианте R ответ независим от обоих. Агенту не сообщают, какой вариант где.</p>
+<label for="mode">Первая и вторая роли</label>
+<select id="mode">
+<option value="KR">K против R · подсказка или шум</option>
+<option value="KS">K против S · ответ уже в памяти</option>
+<option value="KF">K против F · ключ потерян</option>
+<option value="FR">F против R · потеря или шум</option>
+<option value="SR">S против R · известное или шум</option>
+<option value="denied">K против R · отключить применение</option>
+<option value="random">K против R · выбирать наугад</option>
+<option value="no_write">K против R · не запоминать</option>
+<option value="split">K против R · разделить контексты</option>
+<option value="mirror">K против R · поменять выходы</option>
+<option value="balanced">K против R · учиться на обоих</option>
+</select>
+<div class="buttons"><button id="cut">Отключить применение</button><button id="base">Вернуть исходные условия</button></div>
+<div class="card" id="why"></div>
+<p class="note line">Для каждого источника агент запоминает последние восемь исходов при каждой паре «ключ и подсказка». Он случайно извлекает две записи с одним ключом. Совпадение произведений подсказки и исхода разрешает запрос. Иначе он пробует снова.</p>
+</article>
+<article class="dark" aria-live="polite">
+<small>Доля запросов к первой роли</small>
+<div class="num mint" id="share"></div>
+<p class="note" id="ci"></p>
+<div class="line">Точность до подсказки</div>
+<div class="xl" id="pre"></div><div class="rail"><b id="bpre"></b></div>
+<div>Точность после запроса</div>
+<div class="xl" id="post"></div><div class="rail"><b id="bpost"></b></div>
+<p class="note">Последние 2 048 ходов каждого из трёх этапов вместе. Показан приближённый 95%-й интервал для средней доли по запускам. Внешний прогнозист проверяет только выбранную лампу.</p>
+</article>
+</section>
+<section class="grid">
+<article>
+<small>02 &nbsp; / &nbsp; По ходам из опыта 01</small>
+<h2>Как быстро меняется выбор?</h2>
+<label for="stage">Этап опыта</label>
+<select id="stage"><option value="0">I · Пустая память</option><option value="1">II · Роли поменялись</option><option value="2">III · Исходный порядок</option></select>
+<svg id="plot" viewBox="0 0 480 202" role="img" aria-label="Доля запросов к первой роли по интервалам. Стрелками на ползунке можно проверить каждое значение."></svg>
+<label for="point">Выберите интервал</label>
+<input id="point" type="range" min="0" max="12" step="1">
+<div class="out" id="sample"></div>
+<p class="note">Ходы от начала этапа. Горизонтальная ось показывает правый край каждого интервала. Выбор первой роли после перестановки означает переход на другую сторону.</p>
+</article>
+<article>
+<small>03 &nbsp; / &nbsp; Точный расчёт</small>
+<h2>Больше места в памяти</h2>
+<p>Сохраним роли навсегда. Как часто агент будет выбирать первую роль в установившемся режиме?</p>
+<label for="depth">Мест на пару сигналов &nbsp; <output id="slots"></output></label>
+<input type="range" id="depth" min="0" max="5" step="1">
+<div class="row">K против R <strong id="steadyK"></strong></div><div class="rail"><b id="bK"></b></div>
+<div class="row">S против R <strong id="steadyS"></strong></div><div class="rail alt"><b id="bS"></b></div>
+<div class="box">При малом числе записей у шума появляются мнимые закономерности. В паре S и R агент даже чаще обращается к шуму. Обе подсказки в этой паре бесполезны.</div>
+</article>
+</section>
+<section class="grid">
+<article>
+<small>04 &nbsp; / &nbsp; Данные нового опыта</small>
+<h2>Память подвела или мир случаен?</h2>
+<p>У одной лампы теряется подсказка. У второй подсказка цела, но исход случаен. У каждой есть два способа чтения. За ход доступен один из четырёх вариантов.</p>
+<label for="access">Этап доступа к резерву</label>
+<select id="access"><option value="0">I · Закрыт</option><option value="1">II · Открыт</option><option value="2">III · Лампы поменялись</option><option value="3">IV · Снова закрыт</option><option value="4">V · Возврат и открытие</option></select>
+<div class="card"><small>Резерв лампы с потерей памяти</small><div class="xl" id="repair"></div>от всех запросов. При выборе наугад было бы 25%.</div>
+<div class="line row">Эта лампа обоими способами <strong id="port"></strong></div>
+<div class="row">Точность прогноза исхода <strong id="success"></strong></div>
+<p class="note line">Учитывается вторая половина этапа. При закрытом доступе резерв выдаёт обычную запись. Причину ошибки агенту не сообщают.</p>
+</article>
+<article class="dark">
+<small>05 &nbsp; / &nbsp; Предел для идеального наблюдателя</small>
+<h2>Где потерялась подсказка?</h2>
+<p>Новая задача с равными начальными шансами. Нужно назвать лампу с потерей памяти. Правило связи известно с точностью до скрытого знака.</p>
+<label style="color:#aae7f8" for="reads">Число чтений резерва &nbsp; <output style="color:white" id="n"></output></label>
+<input type="range" id="reads" min="0" max="12" step="1">
+<div class="mono" id="regime"></div>
+<div class="num amber" id="ideal"></div>
+<p id="bound"></p>
+<p class="note line">Режим доступа задаётся в разделе 04. Это расчёт максимальной точности диагноза с нуля. Агент в опыте только выбирает источник.</p>
+</article>
+</section>
+<section class="grid">
+<article>
+<small>06 &nbsp; / &nbsp; Снимки памяти</small>
+<h2>Когда я уже почти знаю ответ</h2>
+<p>Две собственные записи о новом событии верны с вероятностью 80% каждая и независимы при известном событии. Если их расшифрованные знаки совпадают, ответ уже известен с вероятностью 16/17. При расхождении шансы равны.</p>
+<label for="rule">Способ чтения записей</label>
+<select id="rule"><option value="linked">С учётом частоты подсказок</option><option value="echo">С равным весом двух знаков</option></select>
+<label for="id">Запуск № <output id="idx"></output> из серии 0–511</label>
+<input type="range" id="id" min="0" max="511" step="1">
+<div class="buttons"><button id="prev">Предыдущий</button><button id="next">Следующий</button></div>
+<p>Две копии одного агента различаются вторым личным сигналом. Какова вероятность выбрать подсказку для случая с противоречием?</p>
+<div class="row">Закономерная лампа <strong id="same"></strong></div><div class="rail"><b id="bsame"></b></div>
+<div class="row">Случайная лампа <strong id="placebo"></strong></div><div class="rail alt"><b id="bplacebo"></b></div>
+<p class="note" id="means"></p>
+<details><summary>Число записей для каждого сочетания</summary><table><thead><tr><th>Сигналы</th><th>00</th><th>01</th><th>10</th><th>11</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="note">Строки обозначают расшифрованные личные сигналы. Столбцы показывают подсказку и исход в кодировке агента. Первые четыре строки относятся к закономерной лампе. Используются последние 64 пары для каждой строки.</p></details>
+</article>
+<article>
+<small>07 &nbsp; / &nbsp; Самостоятельный выбор</small>
+<h2>Что произошло на самом деле?</h2>
+<p>Те же запуски во время работы. Закономерная лампа соперничает со случайной. Здесь измерена частота выбора закономерной лампы за последние 4 096 ходов.</p>
+<div class="line">При противоречии</div><div class="xl" id="conf"></div>
+<div class="rail"><b id="bconf"></b></div>
+<div>При согласии</div><div class="xl" id="agree"></div>
+<div class="rail alt"><b id="bagree"></b></div>
+<p class="note">Переключите способ чтения в разделе 06. Показатели этого раздела рассчитаны по всем 512 запускам.</p>
+<div class="box"><strong>Что заложено в механизм</strong><p>Во второй схеме агент то сравнивает два исхода при одинаковой подсказке, то два произвольных исхода. В первой ветви он реагирует на совпадение, во второй на различие. Это правило уже даёт преимущество информативным подсказкам.</p></div>
+</article>
+</section>
+<article>
+<small>08 &nbsp; / &nbsp; Проверка на редком сигнале</small>
+<h2>Что ломает первую схему?</h2>
+<p>У первой лампы подсказка безошибочна, но один знак встречается редко. У другой подсказка симметрична и ошибается в четверти случаев. Ниже дан расчёт при полностью известных частотах для обеих схем.</p>
+<label for="freq">Частота редкого знака &nbsp; <output id="f"></output></label>
+<input type="range" id="freq" min="1" max="32" step="1">
+<table><thead><tr><th>Показатель</th><th>Первая</th><th>Вторая</th></tr></thead><tbody id="rare"></tbody></table>
+<div class="card" id="conclusion"></div>
+<p class="note">Выигрыш измеряется снижением средней квадратичной ошибки при прогнозе знака ±1. В отдельном опыте при частоте 1/64 первая схема с конечной памятью выбирала первую лампу в 61,01% случаев. Для второй схемы здесь есть только расчёт.</p>
+</article>
+<footer>Genesis 20.0 &nbsp; · &nbsp; Артём Прянишников и ChatGPT &nbsp; · &nbsp; <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/20">Данные, протоколы и доказательства</a>. Независимой научной рецензии нет.</footer>
+</main><script>
+"use strict";
+const [series,phases,cells,ordinary,steady]=@DATA@;
+const $=k=>document.getElementById(k),say=(k,v)=>$(k).textContent=String(v),
+ pct=(x,d=2)=>(100*x).toFixed(d).replace(".",",")+"%",bar=(k,v)=>{say(k,pct(v));$("b"+k).style.width=pct(v).replace(",",".")};
+const reasons={
+ KR:"Оба прогноза без запроса равны монетке. Только у K сочетание ключа и подсказки раскрывает исход.",
+ KS:"Внешний закон одинаков. В случае S один личный сигнал уже позволяет восстановить ответ после изучения знака связи.",
+ KF:"Внешний закон одинаков. В случае F внутренняя запись заменилась посторонним битом.",
+ FR:"Даже все тройки сигналов имеют одинаковые вероятности. Обычным наблюдением различить причины нельзя.",
+ SR:"У S ответ восстанавливается и без подсказки. У R ответ независим. Случайные совпадения в памяти R дают ему небольшое преимущество.",
+ denied:"Прогнозист не получает подсказку, но она по-прежнему записывается для обучения. Сравните с исходными условиями. Выбор остался прежним, хотя точность упала.",
+ random:"Запрос определяет честная монета. Запоминание и прогноз работают как прежде.",
+ no_write:"Все записи остаются пустыми. Из них можно прочитать только случайный знак.",
+ split:"Теперь две записи выбираются при независимо взятых ключах. Связь с исходом теряется при усреднении.",
+ mirror:"После внутреннего совпадения агент открывает противоположную лампу.",
+ balanced:"Для обучения доступны обе записи на каждом ходу. Прогноз по-прежнему проверяют только на выбранной лампе."};
+function curve(){
+ const points=series[$("mode").value][1][+$("stage").value],j=+$("point").value;
+ const x=i=>48+34*i,y=r=>177-155*(r-.2)/.6;
+ let g="";
+ for(let n of [.2,.35,.5,.65,.8])g+='<path d="M44 '+y(n)+'H462" stroke="'+(n===.5?'#c16d38':'#cadcdc')+'"/><text x="0" y="'+(5+y(n))+'" fill="#214457">'+pct(n,0)+'</text>';
+ let line="",labels="";
+ points.forEach(([a,b],i)=>{
+  let yy=y(a/b);line+=x(i)+","+yy+" ";
+  labels+='<circle cx="'+x(i)+'" cy="'+yy+'" r="'+(i===j?6:3)+'" fill="'+(i===j?"#b65118":"#075c71")+'"/>';
+  if(i%2===0)labels+='<text x="'+x(i)+'" y="198" text-anchor="middle" fill="#214457">'+(2**i)+'</text>';
+ });
+ $("plot").innerHTML=g+'<polyline points="'+line+'" stroke="#075c71" stroke-width="2.5" fill="none"/>'+labels;
+ const [a,b]=points[j],start=j?2**(j-1)+1:1;
+ say("sample",(start===2**j?"Ход "+start:"Ходы "+start+"–"+2**j)+" · "+pct(a/b)+" ("+a+" из "+b+")");
+}
+function primary(){
+ const k=$("mode").value,[a,b,c,lo,hi]=series[k][0];
+ say("share",pct(a));say("ci",pct(lo)+" – "+pct(hi));bar("pre",b);bar("post",c);say("why",reasons[k]);curve();
+}
+function depth(){
+ const [s,a,b]=steady[+$("depth").value];say("slots",s);say("steadyK",pct(a));say("steadyS",pct(b));
+ $("bK").style.width=a*100+"%";$("bS").style.width=b*100+"%";
+}
+function repair(){
+ const i=+$("access").value,[r,p,h]=phases[i],open=[1,2,4].includes(i),n=+$("reads").value;
+ say("repair",pct(r));say("port",pct(p));say("success",pct(h));say("n",n);
+ say("regime",open?"Резерв доступен":"Резерв закрыт");
+ say("ideal",pct(open&&n?1-2**(-n):.5,3));
+ say("bound",open?"При одном чтении любой знак совместим с обеими причинами. Каждое последующее чтение вдвое уменьшает минимальную вероятность ошибки.":"При любых действиях есть два объяснения с одинаковым распределением истории. Дополнительные обычные чтения ничего не изменят.");
+}
+function rate([a,b,c,d],mode){
+ const mu=(x,y)=>x+y?(y-x)/(x+y):0,s=(mu(a,b)-mu(c,d))**2;
+ return 1+(mode==="linked"?(a+b)*(c+d)*s/(2*(a+b+c+d)**2):s/4);
+}
+function contrast(rows,mode,offset){
+ const v=j=>rate(rows[j+offset],mode);
+ return (v(1)/(v(1)+v(0))+v(2)/(v(2)+v(3)))/2;
+}
+function frozen(){
+ let m=$("rule").value,i=+$("id").value,t=cells[m][i];say("idx",i);
+ bar("same",contrast(t,m,0));bar("placebo",contrast(t,m,4));
+ const avg=s=>cells[m].reduce((a,r)=>a+contrast(r,m,s),0)/512;
+ say("means","Среднее по всем запускам для двух ламп соответственно "+pct(avg(0))+" и "+pct(avg(4))+". В каждом запуске усреднены два возможных значения первого сигнала.");
+ $("matrix").innerHTML=t.map((r,j)=>"<tr><td>"+(j>3?"R":"K")+" · "+(j%4).toString(2).padStart(2,"0")+"</td>"+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("");
+ bar("conf",ordinary[m][0]);bar("agree",ordinary[m][1]);
+ $("prev").disabled=!i;$("next").disabled=i===511;
+}
+function bias(){
+ const n=+$("freq").value,p=n/64,g=4*p*(1-p),q=(1+g/2)/(2+g/2+1/8);
+ say("f",n+"/64");
+ const row=(s,a,b)=>"<tr><td>"+s+"</td><td>"+a+"</td><td>"+b+"</td></tr>";
+ $("rare").innerHTML=row("Выигрыш",g.toFixed(4).replace(".",","),"0,2500")+row("Равные веса",pct(8/13),pct(5/13))+row("С учётом частот",pct(q),pct(1-q));
+ say("conclusion",g<.25?"Первая подсказка даёт меньше нового знания. При равном весе двух знаков схема всё равно предпочитает её.":"Теперь первая подсказка ценнее. Оба способа чтения отдают ей преимущество.");
+}
+for(let [k,v]of Object.entries({mode:"KR",stage:1,point:0,depth:3,access:1,reads:5,rule:"linked",id:0,freq:1}))$(k).value=v;
+$("mode").onchange=primary;$("stage").onchange=$("point").oninput=curve;$("depth").oninput=depth;
+$("base").onclick=()=>{$("mode").value="KR";primary()};$("cut").onclick=()=>{$("mode").value="denied";primary()};
+$("access").onchange=$("reads").oninput=repair;$("rule").onchange=$("id").oninput=frozen;$("freq").oninput=bias;
+$("prev").onclick=()=>{$("id").value=Math.max(0,+$("id").value-1);frozen()};
+$("next").onclick=()=>{$("id").value=Math.min(511,+$("id").value+1);frozen()};
+primary();depth();repair();frozen();bias();
+</script></body></html>

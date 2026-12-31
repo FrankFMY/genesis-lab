@@ -1,0 +1,4 @@
+mode,starts,epochs,proposals,matched_rows,matched_tape
+KR,512,6291456,8256486,1536,0
+KS,512,6291456,8416698,1536,12288
+KF,512,6291456,8255792,1536,0
