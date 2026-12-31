@@ -2,11 +2,19 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/18/README.md) · [Mathematical note](studies/18/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/19/README.md) · [Mathematical note](studies/19/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
 
-Genesis is a collection of 18 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+Genesis is a collection of 19 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
 
 **Open questions for reviewers** · [Clock memory](review/14.md) · [Cycle sampling](review/15.md) · [Behavioural controls](review/controls.md) · [Three-page PDF](review/Genesis-14-15-Review.pdf)
+
+## Genesis 19 · When to reconsider
+
+The same history, 001, calls for three different decisions in three hidden worlds. The worlds have identical stationary frequencies of bits, pairs and triples. In **190 of 192 starts** a controller with a designed memory learned to retain its old position, check both possibilities or adopt the other position according to the current world. It received observations without a score. A separate hidden return test gave **189 of 192** complete passes.
+
+In a different experiment, 43 of one million starts acquired a fixed recursive rule by neutral fixation. The frequency is consistent with chance. A three-state counter can reproduce it exactly while forgetting what it used to believe. The experiments distinguish forms of behaviour and leave subjective doubt open.
+
+[First protocol](studies/19/PLAN.md) · [Second design](studies/19/FOLLOWUP.md) · [Proofs and audit](studies/19/REVIEW.md) · [Russian report](studies/19/Genesis-19-Report.pdf) · [Offline lab](studies/19/Genesis-19-Lab.html) · [Code and data](studies/19/README.md)
 
 ## Genesis 18 · When to stop checking
 
@@ -49,14 +57,14 @@ Of 4,782,969 three-state rules in one fixed family, 426 consistently signal on e
 Python 3.12 with the standard library suffices for the first two commands.
 
 ```sh
-python studies/18/certificate.py
+python studies/19/certificate.py
 python scripts/check.py
 ```
 
-The second command checks the archived contents, four recent manifests and small certificates for studies 14 to 18. To regenerate the data for study 18, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 17 rebuilds the respective data.
+The second command checks the archived contents, five recent manifests and small certificates for studies 14 to 19. To regenerate the data for study 19, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 18 rebuilds the respective data.
 
 ```sh
-cd studies/18
+cd studies/19
 python run.py --data
 ```
 
@@ -84,6 +92,7 @@ For earlier studies the original scripts, reports and labs are readable in place
 | [16](studies/16/README.md) | Can a memoryless system favour more options without testing cycle parity? | [PDF](studies/16/Genesis-16-Report.pdf) | [HTML](studies/16/Genesis-16-Lab.html) |
 | [17](studies/17/README.md) | Can a controller learn to favour control over its next action without rewards or faster routes? | [PDF](studies/17/Genesis-17-Report.pdf) | [HTML](studies/17/Genesis-17-Lab.html) |
 | [18](studies/18/README.md) | Can a controller learn when to check its own control without a curiosity reward? | [PDF](studies/18/Genesis-18-Report.pdf) | [HTML](studies/18/Genesis-18-Lab.html) |
+| [19](studies/19/README.md) | Can a controller learn when to reconsider a decision without rewards or penalties? | [PDF](studies/19/Genesis-19-Report.pdf) | [HTML](studies/19/Genesis-19-Lab.html) |
 
 Download the HTML before opening it locally. GitHub's file viewer displays the source.
 

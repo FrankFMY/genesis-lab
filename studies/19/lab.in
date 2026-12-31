@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis 19 · Когда пересматривать решение?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f4;color:#172e35;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1060px,93%);margin:24px auto 50px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:4px solid;padding:15px 0 9px}
+small,.mono,label{display:block;font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#125b70}
+h1,h2,p{margin:0 0 .52em}h1{font:700 clamp(38px,5.9vw,66px)/1.08 Georgia,serif;letter-spacing:-.043em;margin:22px 0 16px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.16;letter-spacing:-.03em}
+header p{max-width:785px;font-size:18px}
+article{padding:24px;border:1px solid #d5d9d2;background:#ffffff;border-radius:12px;min-width:0;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.dark{background:#12333d;color:#fff;border:0}
+.dark small{color:#aae7f8}.num{font-size:clamp(37px,5.5vw,63px);font-weight:640;letter-spacing:-.045em;line-height:1.35;font-variant-numeric:tabular-nums}
+.amber{color:#ffc380}.mint{color:#aae7f8}.note,footer{font-size:14px;color:#40585d}.dark .note{color:#c1d9d6}
+select,input,button{font:inherit;min-width:0;max-width:100%;border:1px solid #bbc9c6;padding:10px 12px;border-radius:8px;color:inherit;background:#fcfcf8}
+select{width:100%;text-overflow:ellipsis}button{background:#e3edf3;border:0;color:#115071;font-weight:650;cursor:pointer}
+button:hover,button:focus{background:#cadde5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da8440;outline-offset:2px}
+.primary{background:#0d566e;color:white}.primary:hover,.primary:focus{background:#0d534d}
+input[type=range]{accent-color:#077568;width:100%;margin:12px 0;padding:0}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.buttons button{font-size:14px}
+label{margin-top:14px;margin-bottom:5px}.line{border-top:1px solid #d3ddd8;margin-top:15px;padding-top:14px}
+.dark .line{border-color:#44616a}.box{background:#f2ecdb;padding:14px 18px;border-radius:10px;margin-top:14px;font-size:15px}
+.xl{font:650 clamp(25px,4vw,36px)/1.3 system-ui;letter-spacing:-.04em;color:#106384;font-variant-numeric:tabular-nums}
+svg{display:block;max-width:100%;width:100%;height:auto;margin:8px 0}output{color:#ac4c19}footer{margin-top:20px}a{color:#106384}
+.swatch{display:inline-block;width:11px;height:11px;background:#046f63;border-radius:2px;margin:0 6px}
+.dot{border-radius:50%;background:#c26428}.bars{height:8px;margin:12px 0 18px;background:#a5b1ae;position:relative}
+.bars:after{content:'';position:absolute;left:50%;top:-4px;height:16px;border-right:2px solid #173238}
+.bars div{position:absolute;height:8px;background:#077566}
+.slots{display:flex;gap:5px;padding:13px 0}.slots span{flex:1;background:#e6f4eb;color:#086554;text-align:center;padding:11px 3px;border-radius:5px;font-weight:700}
+.slots .other{background:#f8eadd;color:#934611}summary{cursor:pointer;color:#125b70}details{margin-top:16px}
+@media(max-width:735px){.grid{grid-template-columns:1fr;gap:0}article{padding:17px}small,.mono,label{font-size:11px}header p{font-size:16px}.num{font-size:48px}}
+
+.plate{padding:16px;background:#edf3f5;border-radius:8px;margin:12px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{border:1px solid #d5e0e0;border-radius:9px;padding:13px;font-size:14px}
+.tile.hot{background:#ffefd8;border-color:#e5a450}.tile b{display:block;font-size:24px;letter-spacing:-.02em;margin:4px 0}
+.dark .xl{color:#aae7f8}.monos{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#path{overflow-wrap:anywhere;line-height:2}button[disabled]{opacity:.47;cursor:default}
+.tiny{font-size:13px}.no{color:#a0390f}.ok{color:#06685f}p{overflow-wrap:anywhere}
+@media(max-width:550px){.three{grid-template-columns:1fr}.tile b{font-size:19px}.tile{padding:10px}label{letter-spacing:.03em}}
+</style></head>
+<body><main>
+<header>
+<div class="row"><small>Genesis Lab　/　19.0</small><small>31 XII 2026　·　Автономная лаборатория</small></div>
+<h1>Когда передумать?</h1>
+<p>Агент трижды видит одну историю <b>001</b>. В одном мире разумно ждать снова ноль. В другом шансы равны. В третьем вероятнее единица. Может ли он менять решение без подсказки, что мир сменился?</p>
+<div class="buttons"><a href="#history">01　История</a>　<a href="#agents">02　Все запуски</a>　<a href="#neutral">03　Автомат</a>　<a href="#cost">04　Цена проверки</a></div>
+</header>
+<div id="history" class="grid"><article>
+<small>01　/　Агент № 0　·　Запись настоящего прогона</small><h2>Как менялась память об истории 001</h2>
+<p>Линия показывает сумму последних 128 полученных ответов в этой ситуации. Ноль отнимает балл, единица добавляет. В светлой полосе текущий сигнал достаточно силён, чтобы открыть обе проверки.</p>
+<div id="plot"></div>
+<label for="time">Запись <output id="stamp"></output></label>
+<input id="time" type="range" min="0" max="872" value="0">
+<div class="buttons"><button id="empty">С чистого листа</button><button id="next" class="primary">До смены решения</button></div>
+<div class="buttons"><button id="a0">Конец I</button><button id="a1">Конец II</button><button id="a2">Конец III</button></div>
+<p class="note">Здесь только эпизоды, где после 001 агент получил второй ответ. Расстояния по горизонтали считают записи в памяти. В каждом мире прошло по 65 536 эпизодов. Будущая часть записи показана бледным цветом.</p></article>
+<article class="dark" aria-live="polite"><small id="world"></small><div class="num amber" id="weight"></div>
+<div class="xl" id="position"></div><p id="movement"></p>
+<div class="line"><small>Следующая проверка при 001</small><p id="pair"></p></div>
+<div class="line"><small>Почему это важно</small><p>Первый ответ сам по себе ничего не выдаёт. При узкой настройке агент перепроверяет только один из двух сигналов. В режиме D он запрашивает второй ответ в любом случае.</p><p class="note">Точно так же он действует с пустой памятью. По одному поведению отличить незнание от непредсказуемости нельзя.</p></div></article></div>
+
+<article id="agents"><small>02　/　192 независимых старта　·　Все шесть порядков</small><h2>Проверьте вывод на любом агенте</h2>
+<p>Сравним сохранённые состояния в конце каждого мира. Выберите агента № 46 или 60 и найдите ошибку при 001. Измените силу сигнала, чтобы проверить, насколько ответ зависит от конструкции.</p>
+<div class="three"><div><label for="id">Агент</label><select id="id"></select></div>
+<div><label for="ctx">История</label><select id="ctx"></select></div>
+<div><label for="strength">Сила сигнала <output id="strengthVal"></output></label><input id="strength" type="range" min="0" max="128" value="32"></div></div>
+<div class="three" id="triplet"></div>
+<div class="buttons"><button id="err">Показать ошибку</button><button id="def">Исходная настройка</button></div>
+<div class="row line"><div><small>Все три ответа по выбранной истории</small><div id="score" class="xl"></div></div><div><small>Все 24 ответа</small><div id="all" class="xl"></div></div></div>
+<p class="note">При силе 32 показаны результаты опыта. Другие значения меняют только способ чтения тех же снимков. В ходе нового обучения изменились бы и сами данные. При нулевой силе ничья решается в пользу нуля.</p></article>
+
+<div class="grid" id="neutral"><article>
+<small>03　/　Отдельный опыт　·　Случайное закрепление</small><h2>Сможете обмануть автомат?</h2>
+<p>Из миллиона стартов 43 закрепили подходящее правило. Подайте одному из них уже проверенные ответы. Два ложных сигнала подряд убедят его сменить версию.</p>
+<label for="life">Номер запуска и код таблицы</label><select id="life"></select>
+<div class="buttons"><button id="zero" class="primary">Ответ 0</button><button id="one" class="primary">Ответ 1</button><button id="skip">Пропуск</button><button id="reset">Сброс</button></div>
+<div class="plate"><p id="path" class="monos"></p><b id="act"></b></div>
+<p class="note">Показаны тесты из исходного состояния. Для каждого поданного ответа выбирается первый сигнал, при котором автомат действительно запрашивает проверку. В D пропуск невозможен.</p>
+<div class="buttons"><button id="p1">00010</button><button id="p2">11010</button></div>
+<p>Сравните две истории с одинаковыми тремя последними ответами. Решения различаются.</p></article>
+<article class="dark"><small>Как читать результат</small>
+<p><b class="mint">С₀</b> сохраняет версию «ноль». Дополнительная проверка только при первом сигнале 0.</p>
+<p><b class="mint">С₁</b> сохраняет версию «единица». Проверка только при 1.</p>
+<p><b class="amber">D</b> открывает обе проверки. Первый же проверенный ответ задаёт следующую версию.</p>
+<div class="line"><small>Граница интерпретации</small>
+<p>У автомата только одно состояние D. Оказавшись в нём, он уже не помнит, от какой версии отказался. Совпадение с таким правилом ожидается примерно 43 раза на миллион при случайном заполнении.</p></div></article></div>
+
+<article id="cost"><small>04　/　Точный расчёт　·　Тот же автомат из раздела 03</small><h2>Когда выгодно перепроверять?</h2>
+<p>Сравните автомат с правилом «сразу принять последний ответ». Соперник тратит остаток того же среднего бюджета на случайные дополнительные проверки. Обе стратегии работают сколь угодно долго.</p>
+<div class="grid"><div>
+<label for="h">Шанс смены правила <output id="hv"></output></label><input id="h" type="range" min="0" max="50" step=".25" value="6.25">
+<label for="e">Шанс разового сбоя <output id="ev"></output></label><input id="e" type="range" min="0" max="50" step=".25" value="12.5">
+<div class="buttons"><button id="clean">Без сбоев</button><button id="mixed">Со сбоями</button><button id="random">Полная случайность</button></div>
+</div><div class="plate"><small id="winner"></small><div class="xl" id="gap"></div><p id="costs"></p></div></div>
+<p class="note">Это доля эпизодов, когда новое действие проходит по рабочему пути. Всегда делать вторую пробу здесь безошибочно, но дороже. Внутренней награды нет.</p></article>
+<footer>Genesis 19.0 · Артём Прянишников и ChatGPT · Все данные встроены. Для воспроизведения см. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/19">исходники и протоколы</a>. Независимой научной рецензии нет.</footer>
+</main><script>
+"use strict";
+const [blocks,trace,codes]=@DATA@;
+const $=id=>document.getElementById(id), val=id=>Number($(id).value), put=(id,t)=>$(id).textContent=t;
+const tags=["С₀","D","С₁"], desc=["Версия 0","Обе открыты","Версия 1"], probs=["12,5%","50%","87,5%"];
+const profile=(w,g=32)=>g===0?2*Number(w>0):w>g?2:w< -g?0:1;
+const target=(s,j)=>[0,s,s,2,0,2-s,2-s,2][j];
+const signed=w=>(w>0?"+":"")+w;
+const ends=[trace.findIndex(t=>t[0]===1),trace.findIndex(t=>t[0]===2),trace.length];
+const weight=i=>i?trace[i-1][4]:0;
+const X=i=>32+500*i/trace.length,Y=w=>143-.92*w;
+const pts=Array.from({length:trace.length+1},(_,i)=>X(i).toFixed(2)+","+Y(weight(i)).toFixed(2));
+function historyPanel(){
+ let i=val("time"),[m,t,s,b,w]=i?trace[i-1]:[0,0,0,0,0],p=profile(w);
+ put("world","Мир "+(m+1)+" из 3　·　Эпизод "+t);
+ put("stamp",i+" из "+trace.length);put("weight",signed(w));put("position",desc[p]);
+ put("movement",i?"Первый сигнал "+s+", второй "+b+". Сумма изменилась с "+signed(weight(i-1))+" до "+signed(w)+".":"Пока здесь нет ни одного наблюдения.");
+ put("pair",["0 → проверить　 /　1 → пропустить","0 → проверить　 /　1 → проверить","0 → пропустить　 /　1 → проверить"][p]);
+ $("plot").innerHTML='<svg viewBox="0 0 550 270" role="img" aria-label="Сумма свидетельств в трёх мирах"><rect x="32" width="500" y="'+Y(32)+'" height="'+(Y(-32)-Y(32))+'" fill="#ffecd0"/>'+
+ [96,32,-32,-96].map(v=>'<text x="0" y="'+(Y(v)+4)+'" fill="#35525b" font-size="12">'+v+'</text><path d="M32 '+Y(v)+' H532" stroke="#bfd3d6"/>').join("")+
+ ends.map((v,j)=>'<text x="'+X(((ends[j-1]||0)+v)/2)+'" y="16" font-size="14" text-anchor="middle" fill="#125b70">'+["I","II","III"][j]+'</text><path d="M'+X(v)+' 24 V262" stroke="#adbdbd" stroke-dasharray="4 5"/>').join("")+
+ '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#bbcccf" stroke-width="2"/><polyline points="'+pts.slice(0,i+1).join(' ')+'" fill="none" stroke="#07576a" stroke-width="2.4"/><circle cx="'+X(i)+'" cy="'+Y(w)+'" r="5" fill="#bf480b"/></svg>';
+ $("next").disabled=i===trace.length;
+}
+function seek(i){$("time").value=i;historyPanel()}
+$("time").oninput=historyPanel;$("empty").onclick=()=>seek(0);
+$("next").onclick=()=>{let i=val("time"),p=profile(weight(i));while(i<trace.length&&profile(weight(i))===p)i++;seek(i)};
+ends.forEach((v,j)=>$("a"+j).onclick=()=>seek(v));
+const opt=(i,x)=>'<option value="'+i+'">'+x+'</option>';
+$("id").innerHTML=blocks.map((_,j)=>opt(j,"№ "+j)).join("");
+$("ctx").innerHTML=Array.from({length:8},(_,j)=>opt(j,j.toString(2).padStart(3,"0"))).join("");
+function snapshots(){
+ let i=val("id"),c=val("ctx"),g=val("strength");put("strengthVal",g);
+ $("triplet").innerHTML=blocks[i].map((r,j)=>{
+  let w=r[1+c],p=profile(w,g),t=target(r[0],c),good=p===t;
+  return '<div class="tile '+(good?"":"hot")+'"><small>Этап '+(j+1)+'　·　Сумма '+signed(w)+'</small>Шанс единицы '+probs[t]+'<b>'+tags[p]+'　'+desc[p]+'</b><span class="'+(good?"ok":"no")+'">'+(good?"Совпало":"Ожидалось "+tags[t])+'</span></div>';
+ }).join("");
+ const ok=(r,k)=>profile(r[k+1],g)===target(r[0],k);
+ put("score",blocks.filter(l=>l.every(r=>ok(r,c))).length+" из 192");
+ put("all",blocks.filter(l=>l.every(r=>r.slice(1).every((_,j)=>ok(r,j)))).length+" из 192");
+}
+$("id").onchange=$("ctx").onchange=$("strength").oninput=snapshots;
+function show(i){$("id").value=i;$("ctx").value=1;$("strength").value=32;snapshots()}
+$("err").onclick=()=>show(val("id")===46?60:46);$("def").onclick=()=>show(0);
+$("life").innerHTML=codes.map(([id,code],i)=>opt(i,"№ "+id+"　·　"+code)).join("");
+let q=0,path="";
+function draw(){
+ let a=codes[val("life")][1],p=Number(a[2*q])+Number(a[2*q+1]);
+ put("path",path||"Начало");put("act","Состояние "+q+"　·　"+tags[p]+"　·　"+desc[p]);
+ $("skip").disabled=p===1;
+}
+function step(t){
+ if(t!=="–")q=Number(codes[val("life")][1][6+q*2+Number(t)]);
+ else if($("skip").disabled)return;
+ path+=t;draw();
+}
+function reset(){q=0;path="";draw()}
+$("life").onchange=$("reset").onclick=reset;
+$("zero").onclick=()=>step("0");$("one").onclick=()=>step("1");$("skip").onclick=()=>step("–");
+for(let j of [1,2])$("p"+j).onclick=()=>{reset();for(let x of (j===1?"00010":"11010"))step(x)};
+function compare(h,e){
+ let k=1-2*h,z=1-2*e,d=(4-3*k-k*z*z)/(20-15*k+3*k*z*z),p=(1+d)/2;
+ return [1-d,1-(1-d)*(1-k*p*z*z/(1-k*(1-p)))/4,p];
+}
+const fmt=(x,n=2)=>Number(x).toFixed(n).replace(".",",");
+function cost(){
+ let h=val("h"),e=val("e"),[a,b,p]=compare(h/100,e/100);
+ put("hv",fmt(h)+"%");put("ev",fmt(e)+"%");
+ put("winner",Math.abs(a-b)<1e-10?"Равный результат":a>b?"Выше у автомата":"Выше у немедленной замены");
+ put("gap",fmt(100*Math.abs(a-b),3)+" п. п.");
+ put("costs","Автомат "+fmt(a*100,3)+"% · замена "+fmt(b*100,3)+"%. Среднее число проб у обоих "+fmt(p+1,4)+".");
+}
+$("h").oninput=$("e").oninput=cost;
+function setHE(h,e){$("h").value=h;$("e").value=e;cost()}
+$("clean").onclick=()=>setHE(6.25,0);$("mixed").onclick=()=>setHE(6.25,12.5);$("random").onclick=()=>setHE(50,0);
+seek(ends[0]);show(0);$("life").value=0;reset();setHE(6.25,12.5);
+</script></body></html>
