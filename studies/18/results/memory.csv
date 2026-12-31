@@ -1,0 +1,5 @@
+colours,worlds,unresolved,states,edges,distinguished_pairs,free_min
+1,4,5,7,16,10,5
+2,8,25,27,160,300,5
+3,16,125,127,1200,7750,5
+4,32,625,627,8000,195000,5

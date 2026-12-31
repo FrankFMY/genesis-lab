@@ -1,0 +1,13 @@
+model,colours,worlds,nonterminal,minimum_states,witness_configurations,edges,terminal_configurations,monitor_only
+independent,1,4,5,7,9,16,4,0
+faithful,1,3,3,5,8,10,5,0
+shared,1,4,5,7,9,16,4,0
+independent,2,8,25,27,65,160,40,0
+faithful,2,5,9,11,39,60,30,0
+shared,2,6,17,19,57,112,40,8
+independent,3,16,125,127,425,1200,300,0
+faithful,3,9,27,29,162,270,135,0
+shared,3,10,53,55,281,528,228,72
+independent,4,32,625,627,2625,8000,2000,0
+faithful,4,17,81,83,621,1080,540,0
+shared,4,18,161,163,1169,2144,1008,368

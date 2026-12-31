@@ -2,11 +2,19 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/17/README.md) · [Mathematical note](studies/17/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/18/README.md) · [Mathematical note](studies/18/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
 
-Genesis is a collection of 17 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+Genesis is a collection of 18 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
 
 **Open questions for reviewers** · [Clock memory](review/14.md) · [Cycle sampling](review/15.md) · [Behavioural controls](review/controls.md) · [Three-page PDF](review/Genesis-14-15-Review.pdf)
+
+## Genesis 18 · When to stop checking
+
+A controller can test a wire, then route its next motor command. It starts with blank action rules and permanently keeps any instruction drawn twice in succession at the same memory state. It gets no reward or answer key. In a restricted binary task, **9 of 200 million** starts acquired a policy that probes, asks again only on an ambiguous reply, and selects the right route after every allowed history. An estimate from chance fixation predicted 8.606.
+
+These policies use 1.75 probes on average for certain control. A schedule whose length is fixed before the replies reaches at most 93.75% at the same mean. The advantage disappears if a working wire can be inverted with probability 1/6. The behaviour is compatible with neutral habit formation. An intrinsic motive remains unestablished.
+
+[Main protocol](studies/18/PLAN.md) · [Follow-up design](studies/18/FOLLOWUP.md) · [Proofs and audit](studies/18/REVIEW.md) · [Russian report](studies/18/Genesis-18-Report.pdf) · [Offline lab](studies/18/Genesis-18-Lab.html) · [Code and data](studies/18/README.md)
 
 ## Genesis 17 · Who controls the next action?
 
@@ -41,14 +49,14 @@ Of 4,782,969 three-state rules in one fixed family, 426 consistently signal on e
 Python 3.12 with the standard library suffices for the first two commands.
 
 ```sh
-python studies/17/certificate.py
+python studies/18/certificate.py
 python scripts/check.py
 ```
 
-The second command checks the archived contents, three recent manifests and small certificates for studies 14 to 17. To regenerate the data for study 17, use a writable checkout with a C++17 compiler. The same command in studies/15 or studies/16 rebuilds that study’s data.
+The second command checks the archived contents, four recent manifests and small certificates for studies 14 to 18. To regenerate the data for study 18, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 17 rebuilds the respective data.
 
 ```sh
-cd studies/17
+cd studies/18
 python run.py --data
 ```
 
@@ -75,6 +83,7 @@ For earlier studies the original scripts, reports and labs are readable in place
 | [15](studies/15/README.md) | Can parity imitate a preference for future options? | [PDF](studies/15/Genesis-15-Report.pdf) | [HTML](studies/15/Genesis-15-Lab.html) |
 | [16](studies/16/README.md) | Can a memoryless system favour more options without testing cycle parity? | [PDF](studies/16/Genesis-16-Report.pdf) | [HTML](studies/16/Genesis-16-Lab.html) |
 | [17](studies/17/README.md) | Can a controller learn to favour control over its next action without rewards or faster routes? | [PDF](studies/17/Genesis-17-Report.pdf) | [HTML](studies/17/Genesis-17-Lab.html) |
+| [18](studies/18/README.md) | Can a controller learn when to check its own control without a curiosity reward? | [PDF](studies/18/Genesis-18-Report.pdf) | [HTML](studies/18/Genesis-18-Lab.html) |
 
 Download the HTML before opening it locally. GitHub's file viewer displays the source.
 
