@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis 15.0 · Какую дверь выберет машина</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#122c36;font:16px/1.53 system-ui,sans-serif}
+header{background:#122c36;color:white;padding:2rem 0}main,header>div,footer{width:min(1120px,93%);margin:auto}header b{font:600 .85rem monospace;letter-spacing:.13em;color:#93e5c4}
+h1{font-size:clamp(27px,4vw,47px);letter-spacing:-.045em;line-height:1.04;margin:16px 0}
+h2{font-size:clamp(20px,3vw,30px);letter-spacing:-.035em;line-height:1.16;margin:18px 0 10px}p{margin:.5rem 0 1rem;max-width:900px}header p{margin:0;color:#cce7de}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px auto}button,select{cursor:pointer;background:white;font:inherit;color:#122c36;border:1px solid #9db0b4;padding:9px 13px;border-radius:6px}
+button[aria-pressed=true]{color:white;background:#086956;border-color:#086956}button:hover,select:hover{border-color:#086956}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b5562e}
+article{display:grid;grid-template-columns:31% 1fr;gap:18px;align-items:start}article>*{min-width:0;padding:18px;border-radius:10px}aside{background:#e3ebe8}section{background:white;border:1px solid #ccd6d8}
+label{display:block;font-weight:600;margin-bottom:16px;font-size:15px}select,input{display:block;width:100%;margin-top:5px;font-weight:400}input{accent-color:#086956}output{float:right;color:#086956}
+.small,footer{font-size:14px;color:#425969}footer{margin-top:20px;padding:20px 0;border-top:1px solid #b0bec1}#note{padding:10px 14px;border-left:3px solid #b5411f;margin:18px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{padding:11px 15px;background:#dff3ea;border-left:3px solid #086956;font-size:14px;min-width:0}.card:last-child{background:#faeee1;border-color:#ad491b}.card b{display:block;font-size:clamp(19px,2.1vw,25px);line-height:1.25}
+svg{display:block;width:100%;max-height:350px;margin:auto}svg text{font:600 13px system-ui;fill:#d8fff1}h3{margin:16px 0 7px;font-size:16px}table{width:100%;font-size:14px;border-collapse:collapse;text-align:center}th{background:#183740;color:white}td,th{padding:7px}tr:nth-child(even){background:#eff3f2}tr.hi{background:#fce4c3}
+.ink{background:#14343c;color:white;border-radius:8px;margin-top:12px;padding:10px 12px}.ink p{font-size:13px;margin:0;color:#ccdedc}
+.row{display:grid;grid-template-columns:125px 1fr 80px;gap:8px;align-items:center;font-size:14px;margin:9px auto}.row:last-child{margin-bottom:0}.track{background:#e0eaea;height:13px}.fill{height:100%;background:#08715e}.row b{text-align:right}
+@media(max-width:780px){article{display:block}section{margin-top:12px}article>*{padding:13px}button{font-size:14px;padding:8px}header{padding:1.4rem 0}}
+@media(max-width:480px){.split{gap:6px}.card{padding:8px;font-size:12px}.row{grid-template-columns:95px 1fr 68px;font-size:12px}td,th{padding:5px;font-size:12px}.ink{padding:7px}svg text{font-size:16px}}
+</style></head>
+<body><header><div><b>GENESIS &nbsp; / &nbsp; 15.0 &nbsp; · &nbsp; ЛАБОРАТОРИЯ</b><h1>Какую дверь выберет машина</h1>
+<p>За дверями поровну кнопок и исходов. Местное правило передаёт импульсы по сети. Проверьте, когда это помогает сохранить больше различимых действий.</p></div></header>
+<main><noscript>Включите JavaScript для интерактивных опытов.</noscript><nav id="nav" aria-label="Опыты"></nav>
+<h2 id="title"></h2><p id="lead"></p>
+<article><aside><div id="inputs"></div><button id="reset">Исходный пример</button><p class="small" id="help"></p></aside><section id="main" aria-live="polite"></section></article>
+<p id="note"></p>
+<details><summary>Что означает M</summary><p>Кнопка может выдать один из двух соседних исходов. Если взять несколько кнопок без общей связи, их всегда можно отличить по одному результату. M — наибольшее число таких кнопок. Для каждого кольца берём половину длины с округлением вниз и складываем. Это подсчёт наблюдателя, ячейки его не видят.</p></details>
+</main><footer>Genesis 15.0 · Файл работает без сети. Значения для неполных карт в разделе 3 взяты из точного подсчёта. Другие сценарии пересчитываются на месте. Во всех разделах выбор и его оценка разделены.</footer>
+<script>
+'use strict';
+const data={"laws":[[0,1,2,2,0,1,1,1,2,2,1,2,2,2,2],[0,1,1,1,1,0,1,2,2,0,1,0,2,2,2]],"prob":{"3_0":0.5,"3_1":0.5,"3_2":0.5,"3_3":0.7,"3_4":0.9,"3_5":1.0,"3_6":1.0,"5_0":0.5,"5_1":0.5,"5_2":0.5,"5_3":0.5,"5_4":0.5,"5_5":0.5634920634920635,"5_6":0.6666666666666666,"5_7":0.8333333333333334,"5_8":0.9444444444444444,"5_9":1.0,"5_10":1.0,"7_0":0.5,"7_1":0.5,"7_2":0.5,"7_3":0.5,"7_4":0.5,"7_5":0.5,"7_6":0.5,"7_7":0.5186480186480187,"7_8":0.5512820512820513,"7_9":0.6258741258741258,"7_10":0.7377622377622378,"7_11":0.8846153846153846,"7_12":0.9615384615384616,"7_13":1.0,"7_14":1.0,"9_0":0.5,"9_1":0.5,"9_2":0.5,"9_3":0.5,"9_4":0.5,"9_5":0.5,"9_6":0.5,"9_7":0.5,"9_8":0.5,"9_9":0.5052653229123817,"9_10":0.516248457424928,"9_11":0.540158371040724,"9_12":0.5846800258564965,"9_13":0.6722689075630253,"9_14":0.7941176470588235,"9_15":0.9117647058823529,"9_16":0.9705882352941176,"9_17":1.0,"9_18":1.0,"11_0":0.5,"11_1":0.5,"11_2":0.5,"11_3":0.5,"11_4":0.5,"11_5":0.5,"11_6":0.5,"11_7":0.5,"11_8":0.5,"11_9":0.5,"11_10":0.5,"11_11":0.5014515927828621,"11_12":0.504524886877828,"11_13":0.5122733303847855,"11_14":0.5277605779153767,"11_15":0.5601780185758514,"11_16":0.6142562288073123,"11_17":0.6929824561403509,"11_18":0.8308270676691729,"11_19":0.9285714285714286,"11_20":0.9761904761904762,"11_21":1.0,"11_22":1.0,"13_0":0.5,"13_1":0.5,"13_2":0.5,"13_3":0.5,"13_4":0.5,"13_5":0.5,"13_6":0.5,"13_7":0.5,"13_8":0.5,"13_9":0.5,"13_10":0.5,"13_11":0.5,"13_12":0.5,"13_13":0.5003938234332634,"13_14":0.501333961502221,"13_15":0.5035671018979674,"13_16":0.5086442565376473,"13_17":0.5194091949240691,"13_18":0.540074890784273,"13_19":0.5780632411067194,"13_20":0.6375494071146245,"13_21":0.71699604743083,"13_22":0.8565217391304348,"13_23":0.94,"13_24":0.98,"13_25":1.0,"13_26":1.0,"15_0":0.5,"15_1":0.5,"15_2":0.5,"15_3":0.5,"15_4":0.5,"15_5":0.5,"15_6":0.5,"15_7":0.5,"15_8":0.5,"15_9":0.5,"15_10":0.5,"15_11":0.5,"15_12":0.5,"15_13":0.5,"15_14":0.5,"15_15":0.5001056231430209,"15_16":0.5003625638161312,"15_17":0.5010541095367104,"15_18":0.5026968008187924,"15_19":0.5061441806569242,"15_20":0.5132458246401275,"15_21":0.526630740573769,"15_22":0.550267174105255,"15_23":0.5864205717653993,"15_24":0.6545113889941476,"15_25":0.7481158688055239,"15_26":0.8754789272030651,"15_27":0.9482758620689655,"15_28":0.9827586206896551,"15_29":1.0,"15_30":1.0,"17_0":0.5,"17_1":0.5,"17_2":0.5,"17_3":0.5,"17_4":0.5,"17_5":0.5,"17_6":0.5,"17_7":0.5,"17_8":0.5,"17_9":0.5,"17_10":0.5,"17_11":0.5,"17_12":0.5,"17_13":0.5,"17_14":0.5,"17_15":0.5,"17_16":0.5,"17_17":0.5000280835727289,"17_18":0.5001046166220795,"17_19":0.5003075624944127,"17_20":0.5007942631812149,"17_21":0.5018787343864725,"17_22":0.5042127509446269,"17_23":0.5089053126455796,"17_24":0.5177345457656914,"17_25":0.5335946959973656,"17_26":0.5600386512511095,"17_27":0.6050377945191627,"17_28":0.6712761654363434,"17_29":0.7732160312805474,"17_30":0.8900293255131965,"17_31":0.9545454545454546,"17_32":0.9848484848484849,"17_33":1.0,"17_34":1.0}}, el=k=>document.getElementById(k),pct=(x,p=2)=>(100*x).toFixed(p).replace('.',',')+'%',arr=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const scenarios=[[[6],[3,3]],[[10],[5,5]],[[13],[3,3,3,4]],[[9],[3,6]],[[9],[3,3,3]],[[14],[7,7]],[[18],[9,9]]];
+const labels=scenarios.map(pair=>pair.map(p=>p.join(' + ')).join(' против '));
+const defs=[
+['Две двери','Почему встречаются волны','Переведите ход с нуля до 6. В чётном кольце волны сходятся в одной ячейке. Только там у первого правила возникает двойка.',[['world','Длины колец',labels,0],['law','Правило',['4 762 177','4 631 620'],0],['at','Такт',0,36,6],['door','Видимые связи',['Как в реальности','Карты перепутаны'],0],['port','Кнопка старта, от нуля',0,17,0],['init','Толчок',['Один у каждой двери','Нет','Ещё один через два места'],0]],'При выходе за размер двери номер кнопки берётся по модулю числа кнопок. На рисунке показаны видимые связи. Кольца внутри одной двери нумеруются подряд.','Выбор после ожидания вычисляется на такте 4n. Попробуйте 13 против 3 + 3 + 3 + 4 и старт 10. У первой двери больше надёжных вариантов, но вторую выбирает машина.'],
+['Случайный старт','Если импульс возникает случайно','Старт каждой ячейки независимо равен 1 с заданной вероятностью. На обеих дверях случайность независима. Одна выходная ячейка фиксирована заранее. Здесь работает первое правило.',[['size','Длина малого кольца',[3,5,7,9,11,13,15,17],0],['p','Вероятность единицы, %',0,100,50]],'У А одно длинное кольцо. У Б два одинаковых коротких. Выход видит только своё кольцо. Расчёт точен для модели с независимыми стартами.','Достаточно одного нечётного промежутка из нулей между единицами, чтобы кольцо заполнилось двойками. Совершенно пустой старт всегда молчит.'],
+['Наблюдения','Сколько связей нужно увидеть','Один из двух миров выбран с равными шансами. Запрос раскрывает оба исхода одной кнопки. Имена кнопок и исходов случайно перемешаны. Верхняя оценка относится к наблюдателю, который знает два возможных мира.',[['m','Кнопок у одной двери',[6,10,14,18,22,26,30,34],0],['ask','Число запросов',0,34,3],['tests','Проб на кнопку',1,12,4]],'Лишние запросы после открытия всех кнопок не нужны. В нижнем опыте за одно нажатие виден лишь один исход. Только совместно замеченный исход связывает две кнопки.','Это две разные задачи. Сверху внешний наблюдатель восстанавливает вид мира. Снизу устройство получает результаты повторных нажатий и выбирает дверь или молчит.'],
+['Подмена причины','Запись одинакова, управление разное','В одном мире кнопка вызывает сигнал. В другом скрытая переменная порождает и запись о кнопке, и сам сигнал. В обоих мирах пассивно наблюдаемые пары полностью совпадают.',[['num','Число кнопок',[6,10,14,18],0],['h','Принудительные нажатия',0,8,1],['eps','Отдельный опыт с шумом, %',0,100,10]],'При вмешательстве кнопка задаётся независимо от скрытого выбора. Наблюдателю известна исходная карта. В нижнем опыте наблюдаемый сигнал иногда заменяется равномерным случайным.','Наверху оценивается распознавание подмены. Внизу оценивается распознавание одной из m равновероятных кнопок при наилучшем наборе. Любой положительный шум лишает гарантии, хотя шансы меняются плавно.']
+];
+function run(p,b,t,start,init){
+ const n=p.reduce((a,x)=>a+x,0),ports=start%n;let first=0,st=[];
+ for(const a of p){
+  let x=arr(a,j=>+(init!==1&&(first+j===ports||(init===2&&first+j===(ports+2)%n))));
+  for(let i=0;i<t;i++)x=x.map((s,j)=>data.laws[b][5*s+x[(j+a-1)%a]+x[(j+1)%a]]);
+  st.push(x);first+=a;
+ }
+ return {st,v:+(st.flat()[ports]===2),ports}
+}
+function display(obj){
+ let s='',offset=0,n=obj.st.length,h=n>2?314:182;
+ obj.st.forEach((v,k)=>{
+ let r=n===1?73:n===2?54:51,cx=n===1?155:78+154*(k%2),cy=n<=2?91:77+155*Math.floor(k/2);
+ let pts=v.map((u,i)=>[cx+r*Math.sin(2*Math.PI*i/v.length),cy-r*Math.cos(2*Math.PI*i/v.length)]);
+ pts.forEach(([x,y],j)=>{let [a,b]=pts[(j+1)%v.length];s+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="#67818e" stroke-width="2"/>'});
+ pts.forEach(([x,y],j)=>{s+='<circle cx="'+x+'" cy="'+y+'" r="'+(v.length>14?9:11)+'" fill="'+['#486571','#167661','#b14b16'][v[j]]+'" stroke="'+(offset+j===obj.ports?'white':'none')+'" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle">'+v[j]+'</text>'});offset+=v.length;
+ });return '<svg viewBox="0 0 310 '+h+'" role="img" aria-label="Состояния '+obj.st.map(q=>q.join('')).join(' и ')+'">'+s+'</svg>'
+}
+const grid=(a,b,c,d)=>'<div class="split"><div class="card"><b>'+a+'</b>'+b+'</div><div class="card"><b>'+c+'</b>'+d+'</div></div>';
+const bar=(s,v)=>'<div class="row"><span>'+s+'</span><div class="track"><div class="fill" style="width:'+100*v+'%"></div></div><b>'+pct(v)+'</b></div>';
+const M=p=>p.reduce((v,k)=>v+Math.floor(k/2),0),pick=([a,b])=>a.v===b.v?'Ничья':a.v?'Дверь А':'Дверь Б';
+function doors(v){
+ let pair=scenarios[v.world],n=pair[0].reduce((a,b)=>a+b),draw=t=>[0,1].map(i=>run(pair[i^v.door],v.law,t,v.port,v.init)),s=draw(v.at),e=draw(4*n);
+ return grid(pick(s),'ответ на такте '+v.at,pick(e),'ответ после ожидания до '+(4*n))+
+ '<div class="split">'+s.map((o,i)=>'<div class="ink"><b>Дверь '+('АБ'[i])+'</b>'+display(o)+'<p>Выход '+o.v+' · старт '+o.ports+'<br>Реально M = '+M(pair[i])+'</p></div>').join('')+'</div>'+
+ '<p class="small">Белая окружность отмечает точку чтения. Зелёная ячейка хранит 1, оранжевая — 2. Только двойка в точке чтения включает выход.</p><h3>Правило выбранной машины</h3><table><tr><th>Состояние / сумма</th>'+arr(5,j=>'<th>'+j+'</th>').join('')+'</tr>'+arr(3,i=>'<tr><td>'+i+'</td>'+arr(5,j=>'<td>'+data.laws[v.law][5*i+j]+'</td>').join('')+'</tr>').join('')+'</table>';
+}
+function birth(v){
+ const p=v.p/100,q=1-p,m=3+2*v.size,signal=n=>{let a=2,b=p;for(let i=2;i<=n;i++)[a,b]=[b,p*b+q*q*a];return Math.max(0,Math.min(1,1-b+(-q)**n))},x=signal(2*m),y=signal(m);
+ return grid(pct(x),'сигнал на длине '+2*m,pct(y),'сигнал на длине '+m)+'<h3>Первый выбор</h3>'+bar('Дверь А',x*(1-y))+bar('Дверь Б',y*(1-x))+bar('Ничья',x*y+(1-x)*(1-y))+'<p>Если бы при ничьей бросали монету, доля выбора А составила бы <b>'+pct((1+x-y)/2)+'</b>. В устройстве ничья оставляет обе двери закрытыми.</p>'
+}
+function query(v){
+ let m=3+2*v.m,n=2*m,k=Math.min(n,v.ask),p=i=>data.prob[m+'_'+i];
+ return grid(pct(p(k),4),'лучшая точность при '+k+' запросах',n-1,'запросов до гарантии')+'<h3>Как растёт точность</h3>'+[...new Set([0,m-1,m,k,m+1,n-2,n-1])].sort((a,b)=>a-b).map(i=>bar(i+' из '+n,p(i))).join('')+'<h3>Отдельный опыт с разовыми наблюдениями</h3>'+bar('Выбор А',(1-2**(1-v.tests))**n)+'<p class="small">Если каждая из '+n+' кнопок сработала '+v.tests+' раз, длинное кольцо замыкается лишь тогда, когда замечены все пары исходов. Иначе первое правило даёт ничью.</p>'
+}
+function ghost(v){
+ let m=3+2*v.num,e=v.eps/100;
+ return grid('50%','по пассивной записи',pct(1-.5*m**(-v.h),4),'после вмешательств')+'<h3>Распознавание подмены</h3>'+arr(5,k=>bar('Проб '+k,1-.5*m**(-k))).join('')+'<h3>Отдельный опыт с заменой результата</h3>'+bar('Дверь А',1-e+e/m)+bar('Дверь Б',(1-e)*(1-1/(2*m))+e/m)+'<p>Надёжных вариантов при таком шуме у А — '+(e?1:m)+', у Б — '+(e?1:m-1)+'.</p>'
+}
+let current=0;
+function refresh(){
+ let v={};for(const [k]of defs[current][3]){v[k]=Number(el(k).value);if(el('val_'+k))el('val_'+k).textContent=v[k]}
+ el('main').innerHTML=[doors,birth,query,ghost][current](v)
+}
+function selectTab(i){current=i;let d=defs[i];
+ document.querySelectorAll('nav button').forEach((a,k)=>a.setAttribute('aria-pressed',String(k===i)));
+ el('title').textContent=d[1];el('lead').textContent=d[2];el('help').textContent=d[4];el('note').textContent=d[5];
+ el('inputs').innerHTML=d[3].map(([key,title,a,b,c])=>'<label for="'+key+'">'+title+(Array.isArray(a)?
+ '<select id="'+key+'">'+a.map((l,k)=>'<option value="'+k+'" '+(b===k?'selected':'')+'>'+l+'</option>').join('')+'</select>':
+ '<output id="val_'+key+'" for="'+key+'"></output><input id="'+key+'" type="range" min="'+a+'" max="'+b+'" value="'+c+'">')+'</label>').join('');
+ refresh()
+}
+defs.forEach((v,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' · '+v[0];b.onclick=()=>selectTab(i);el('nav').append(b)});
+el('inputs').addEventListener('input',refresh);el('inputs').addEventListener('change',refresh);el('reset').onclick=()=>selectTab(current);selectTab(0)
+</script></body></html>
