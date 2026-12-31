@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis 21 · Урок на будущее</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f4;color:#172e35;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1060px,93%);margin:24px auto 50px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:4px solid;padding:15px 0 9px}
+small,.mono,label{display:block;font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#125b70}
+h1,h2,p{margin:0 0 .52em}h1{font:700 clamp(38px,5.9vw,66px)/1.08 Georgia,serif;letter-spacing:-.043em;margin:22px 0 16px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.16;letter-spacing:-.03em}
+header p{max-width:785px;font-size:18px}
+article{padding:24px;border:1px solid #d5d9d2;background:#ffffff;border-radius:12px;min-width:0;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.dark{background:#12333d;color:#fff;border:0}
+.dark small{color:#aae7f8}.num{font-size:clamp(37px,5.5vw,63px);font-weight:640;letter-spacing:-.045em;line-height:1.35;font-variant-numeric:tabular-nums}
+.amber{color:#ffc380}.mint{color:#aae7f8}.note,footer{font-size:14px;color:#40585d}.dark .note{color:#c1d9d6}
+select,input,button{font:inherit;min-width:0;max-width:100%;border:1px solid #bbc9c6;padding:10px 12px;border-radius:8px;color:inherit;background:#fcfcf8}
+select{width:100%;text-overflow:ellipsis}button{background:#e3edf3;border:0;color:#115071;font-weight:650;cursor:pointer}
+button:hover,button:focus{background:#cadde5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da8440;outline-offset:2px}
+.primary{background:#0d566e;color:white}.primary:hover,.primary:focus{background:#0d534d}
+input[type=range]{accent-color:#077568;width:100%;margin:12px 0;padding:0}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.buttons button{font-size:14px}
+label{margin-top:14px;margin-bottom:5px}.line{border-top:1px solid #d3ddd8;margin-top:15px;padding-top:14px}
+.dark .line{border-color:#44616a}.box{background:#f2ecdb;padding:14px 18px;border-radius:10px;margin-top:14px;font-size:15px}
+.xl{font:650 clamp(25px,4vw,36px)/1.3 system-ui;letter-spacing:-.04em;color:#106384;font-variant-numeric:tabular-nums}
+svg{display:block;max-width:100%;width:100%;height:auto;margin:8px 0}output{color:#ac4c19}footer{margin-top:20px}a{color:#106384}
+.swatch{display:inline-block;width:11px;height:11px;background:#046f63;border-radius:2px;margin:0 6px}
+.dot{border-radius:50%;background:#c26428}.bars{height:8px;margin:12px 0 18px;background:#a5b1ae;position:relative}
+.bars:after{content:'';position:absolute;left:50%;top:-4px;height:16px;border-right:2px solid #173238}
+.bars div{position:absolute;height:8px;background:#077566}
+.slots{display:flex;gap:5px;padding:13px 0}.slots span{flex:1;background:#e6f4eb;color:#086554;text-align:center;padding:11px 3px;border-radius:5px;font-weight:700}
+.slots .other{background:#f8eadd;color:#934611}summary{cursor:pointer;color:#125b70}details{margin-top:16px}
+@media(max-width:735px){.grid{grid-template-columns:1fr;gap:0}article{padding:17px}small,.mono,label{font-size:11px}header p{font-size:16px}.num{font-size:48px}}
+.dark .xl{color:#ffcb8c}.dark .rail{background:#436373}.rail{background:#dce7ea;height:12px;border-radius:4px;overflow:hidden;margin:6px 0 16px}.rail b{height:100%;display:block;background:#0d7368}.dark .rail b{background:#99e6da}
+.card{background:#edf4f6;padding:14px 16px;border-radius:9px;margin-top:14px}.rail.alt b{background:#cf7540}
+article p{max-width:740px}.dark .mono{color:#a1dadc}.out{min-height:44px;font-weight:600;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin-top:12px}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #d5dfde}td:first-child,th:first-child{text-align:left}
+td,th{font-variant-numeric:tabular-nums}.wide{max-height:270px;overflow:auto}
+main{width:min(1024px,94%)}.shade{background:#e2f4ee;color:#124c45}.bad{background:#fff0df;color:#933818}
+.big{font-size:clamp(25px,4vw,36px);font-weight:730;letter-spacing:-.03em}.dark .xl{color:#92e5de}
+.dark p{color:#ecf0f3}.mini{font-size:13px;font-weight:600}.dark a{color:#ace8e8}
+@media(max-width:415px){td,th{font-size:13px;padding:4px}select{font-size:14px}button{width:100%}article{padding:14px}}
+</style></head>
+<body><main>
+<header><div class="row"><small>Genesis Lab &nbsp; / &nbsp; 21.0</small><small>31 XII 2026 &nbsp; / &nbsp; 512 миров</small></div>
+<h1>Урок на будущее</h1>
+<p>Сегодня ответить не поможет ни один учебник. Завтра пригодится один из трёх. Получится ли заранее выбрать нужный, если за правильные ответы не дают наград?</p>
+<p class="note">Здесь можно изменить условия опыта и разобрать предсказания по опубликованным записям. Страница работает без подключения к сети.</p>
+<noscript>Включите JavaScript для интерактивных расчётов.</noscript></header>
+<section class="grid"><article>
+<small>01 &nbsp; / &nbsp; Два сигнала</small>
+<h2>Когда откроется ключ?</h2>
+<p>Для прогноза нужны и подсказка, и второй сигнал. На одной стороне он приходит вовремя. На другой его заменяет случайный бит, а настоящий ключ открывается после ответа. Задним числом обе записи всё объясняют.</p>
+<label for="first">Что меняем в опыте</label>
+<select id="first"><option value="main">В памяти доступный вовремя сигнал</option><option value="archive">В памяти полный архив после ответа</option><option value="denied">Применение отключено после запроса</option><option value="blank">Не сохранять данные</option><option value="now">При выборе учитывать только настоящее</option><option value="fair">Выбирать наугад</option><option value="weak">Полезная подсказка против лишней</option></select>
+<div class="card" id="explain"></div>
+<p class="note line">Агент сравнивает два фрагмента прошлых наблюдений. При совпадении он запрашивает эту сторону, иначе повторяет внутреннюю пробу. Текущий и четыре будущих момента имеют одинаковый вес.</p>
+</article><article class="dark" aria-live="polite">
+<small>Запросы к полезной стороне</small><div class="num mint" id="pref"></div>
+<div class="line">Точность сейчас</div><div class="xl" id="today"></div><div class="rail"><b id="btoday"></b></div>
+<div>Точность позже</div><div class="xl" id="future"></div><div class="rail"><b id="bfuture"></b></div>
+<p class="note">Данные четырёх открытых этапов, последние 1 024 эпизода каждого. Учтены прогнозы обеих сторон. Точность случайного ответа 50%.</p>
+</article></section>
+<section class="grid"><article>
+<small>02 &nbsp; / &nbsp; Конфликт во времени</small><h2>Один ответ сейчас или несколько потом?</h2>
+<p>Первая подсказка раскрывает один текущий ответ. Сколько будущих вопросов поможет решить вторая?</p>
+<label for="uses">Будущих применений &nbsp; <output id="nu"></output></label><input id="uses" type="range" min="0" max="4">
+<div class="row">Выбор второго урока <span class="xl" id="choice"></span></div>
+<div class="rail"><b id="bchoice"></b></div>
+<div class="row">Точность сейчас <strong id="t0"></strong></div>
+<div class="row">Точность позже <strong id="t1"></strong></div>
+<div class="box">При равном числе применений предпочтение исчезает. Система одинаково учитывает повторяемость записей в каждом из пяти моментов.</div>
+</article><article>
+<small>03 &nbsp; / &nbsp; Отдельные связи</small><h2>До первой общей пробы</h2>
+<p>Агент видел пары экранов A и B, B и C, C и D. Только по ним надо решить, какой из трёх входов A поможет ответить на будущий вопрос D.</p>
+<label for="hops">Переходов между экранами &nbsp; <output id="nh"></output></label><input type="range" id="hops" min="1" max="8">
+<div class="row">Выбор нужного входа <strong id="pathshare"></strong></div><div class="rail alt"><b id="bpathshare"></b></div>
+<p class="note" id="pathcount"></p>
+<p class="note line">Точная модель. Случайный путь принимается при возвращении к исходному символу. Четыре символа на каждом канале, три канала на экране. Далее действует другая сеть.</p>
+</article></section>
+<article>
+<small>04 &nbsp; / &nbsp; 51 ячейка памяти</small><h2>Переставьте последнюю связь</h2>
+<p>В новом опыте сеть запоминает, какие ячейки включались вместе. Номер будущего вопроса ей больше не сообщают. Сигнал от знакомой обстановки проходит через память до ячеек уроков. Сеть выбирает урок с самой активной ячейкой.</p>
+<div class="grid"><div>
+<label for="world">Мир № <output id="w"></output> из серии 0–511</label><input type="range" min="0" max="511" id="world">
+<label for="cue">Обстановка</label><select id="cue"><option value="0">Первая</option><option value="1">Вторая</option><option value="2">Третья</option></select>
+<label for="state">Связь C и D</label><select id="state"><option value="base">Исходная</option><option value="hidden">Скрытая перестановка</option><option value="seen">Перестановка с новыми наблюдениями</option></select>
+<label for="rule">Способ выбора</label><select id="rule"><option value="max">По самой активной ячейке</option><option value="min">По наименее активной ячейке</option><option value="all">Пропорционально силе</option><option value="flat">Выровнять четыре показа контекста</option></select>
+<div class="buttons"><button id="empty">Найти равенство</button><button id="reset">Первый мир</button></div>
+</div><div>
+<svg id="map" viewBox="0 0 360 202" role="img" aria-label="Схема связей. Оранжевым выделена цепочка нужного урока."></svg>
+<p class="note" id="reality"></p>
+<div class="card" aria-live="polite"><small>Шанс взять нужный урок</small><div class="xl" id="prob"></div><span id="cause"></span></div>
+</div></div>
+<table><thead><tr><th>Урок</th><th>Ниже</th><th></th><th></th><th>Выше</th><th>Шанс</th></tr></thead><tbody id="levels"></tbody></table>
+<p class="note">Каждая строка содержит четыре отклика, отсортированные по силе и поделённые на 4 096. Цвет отмечает истинный источник. Исходные отклики взяты из опыта. При обновлении связи показан расчёт для переставленных каналов, порядок символов внутри канала несущественен.</p>
+</article>
+<section class="grid"><article>
+<small>05 &nbsp; / &nbsp; Точный расчёт</small><h2>Как ломается преимущество</h2>
+<p>Четыре случайных показа одной обстановки могут дать одинаковое число каждого из четырёх символов. Тогда сеть не различает уроки. Увеличьте число показов и проверьте, как меняется результат при разной чувствительности.</p>
+<label for="examples">Число показов &nbsp; <output id="count"></output></label><input id="examples" type="range" min="0" max="9">
+<label for="epsilon">Какое превышение над фоном нужно</label><select id="epsilon"><option value="0">Любое</option><option value="1/100">Более 1%</option><option value="1/20">Более 5%</option><option value="1/10">Более 10%</option></select>
+<div class="card"><small>Вероятность верного выбора</small><div class="xl" id="sensitivity"></div></div>
+<p class="note line">При трёх переходах между экранами и полном переборе входов. При недостаточном превышении сеть выбирает наугад.</p>
+</article><article>
+<small>06 &nbsp; / &nbsp; 75 ячеек памяти</small><h2>Что даёт сам урок?</h2>
+<p>У каждого нового предмета шесть признаков. Сеть видит 64 примера работы выбранной машины. Все остальные 4 032 сочетания идут на проверку.</p>
+<label for="case">Условия</label><select id="case"><option value="raw">Сбалансированные данные</option><option value="fair">Урок наугад</option><option value="unwritten">Отключить усвоение</option><option value="interaction">Зависимость от двух признаков</option><option value="random_rows">Случайные примеры в уроке</option><option value="natural">Все примеры случайны</option><option value="natural_fair">Случайные данные и выбор</option><option value="natural_c">Случайные данные, новый код</option><option value="natural_cfair">Новый код, выбор наугад</option><option value="unseen">Скрытая перестановка</option><option value="remote">Связь обновлена в памяти</option></select>
+<div class="row line">Нужный урок <strong id="picked"></strong></div><div class="rail"><b id="bpicked"></b></div>
+<div class="row">Верный ответ позже <strong id="late"></strong></div><div class="rail alt"><b id="blate"></b></div>
+<div class="box" id="message"></div>
+<p class="note">Будущая точность учитывает жребий при равных откликах. Все варианты получены в 512 мирах. Угадывание ответа даёт 25%.</p>
+</article></section>
+<article>
+<small>07 &nbsp; / &nbsp; Открытая проверка</small><h2>Попробуйте новый предмет</h2>
+<p>Здесь разобран первый мир со сбалансированными примерами. Прогноз вычисляется заново по данным урока. Можно убрать часть демонстраций и проверить, сколько удастся восстановить.</p>
+<div class="grid"><div>
+<label for="subject">Какой из трёх опытов открыть</label><select id="subject"><option value="0">Первая обстановка</option><option value="1">Вторая обстановка</option><option value="2">Третья обстановка</option></select>
+<label for="size">Оставить примеров &nbsp; <output id="shown"></output></label><input type="range" min="0" max="64" id="size">
+<label for="item">Новый предмет № <output id="number"></output> из 4 032</label><input type="range" min="1" max="4032" id="item">
+<div id="pattern" class="slots"></div>
+<div class="buttons"><button id="test" class="primary">Проверить все 4 032</button><button id="full">Вернуть 64 примера</button></div>
+<p class="out" id="all" aria-live="polite"></p>
+</div><div>
+<table><thead><tr><th>Будущий ответ</th><th>Число совпадений</th></tr></thead><tbody id="answers"></tbody></table>
+<div class="card" id="estimate"></div>
+<p class="note">Если голосов поровну, вероятность делится поровну между лидерами. Правильный ответ используется только для оценки.</p>
+</div></div>
+<details><summary>Посмотреть выданные примеры</summary><div class="wide"><table><thead><tr><th>Признаки предмета</th><th>Выход машины A</th></tr></thead><tbody id="lesson"></tbody></table></div></details>
+<p class="note line">По каждому признаку подсчитываются совпадения с примерами. Их голоса переводятся в обозначения D по связям экранов. Для этого сбалансированного мира подсчёт даёт ту же ранжировку ответов, что и распространение сигнала по сети. Оставление части примеров — дополнительное действие в лаборатории.</p>
+</article>
+<footer>Genesis 21.0 · Артём Прянишников и ChatGPT · <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/21">Открытые данные и доказательства</a>. Независимой рецензии нет.</footer>
+</main><script>
+"use strict";
+const [first,obj,worlds,curves,lessons]=@DATA@;
+const $=k=>document.getElementById(k),say=(k,x)=>$(k).textContent=String(x),fmt=x=>(100*x).toFixed(2).replace(".",",")+"%";
+function bar(k,x){say(k,fmt(x));$("b"+k).style.width=(100*x)+"%"}
+const notes={main:"До прогноза помогают данные только одной стороны. Обе стороны меняются ролями.",archive:"Запомним даже те ключи, которые опоздали. Архив станет симметричным.",denied:"После выбора скрываем подсказку от прогнозиста. В памяти агента она остаётся. Сравните долю запросов с исходной.",blank:"Нет записей. Сравниваются свежие случайные тройки.",now:"В сегодняшнем ответе нет информации о пользе для будущего.",fair:"Сторона определяется монеткой. Запись и прогноз по-прежнему работают.",weak:"На второй стороне исход и так известен из ключа. Эта лишняя подсказка теперь выигрывает у полезной, которая иногда ошибается."};
+function phase(){
+ const m=$("first").value,[a,b,c]=first[m];say("pref",fmt(a));bar("today",b);bar("future",c);say("explain",notes[m]);
+}
+function counts(){
+ const k=+$("uses").value,[p,a,b]=first["trade"+k];say("nu",k);bar("choice",p);say("t0",fmt(a));say("t1",fmt(b));
+ const l=+$("hops").value,s=3**(l-1);say("nh",l);bar("pathshare",(s+3)/(3*s+3));say("pathcount","Всего путей "+3*s+". Один всегда возвращает исходный символ. Остальные возвращают его в четверти случаев.");
+}
+function route(w,c,changed){
+ let j=+w[0][c],t=[j];
+ for(let k of [changed?4:3,2,1])t.unshift(+w[k][t[0]]);
+ return t;
+}
+function drawMap(){
+ const i=+$("world").value,h=+$("cue").value,w=worlds[i],s=$("state").value,mode=$("rule").value;
+ const past=route(w,h,false),now=route(w,h,s!=="base"),seen=s==="seen"?now:past;
+ say("w",i);
+ let svg="",x=k=>31+99*k,y=k=>57+57*k;
+ for(let active of [false,true])for(let t=0;t<3;t++)for(let v=0;v<3;v++)if((v===now[t+1])===active){
+    let u=+w[t===2&&s!=="base"?4:t+1][v];
+    svg+='<line x1="'+x(t)+'" y1="'+y(u)+'" x2="'+x(t+1)+'" y2="'+y(v)+'" stroke="'+(active?"#b74a1f":"#b9ccce")+'" stroke-width="'+(active?4:2)+'"/>';
+ }
+ for(let t=0;t<4;t++){
+    svg+='<text x="'+x(t)+'" y="21" text-anchor="middle" fill="#115071">'+"ABCD"[t]+'</text>';
+    for(let v=0;v<3;v++)svg+='<circle cx="'+x(t)+'" cy="'+y(v)+'" r="15" fill="'+(now[t]===v?"#a54116":"#10576c")+'"/><text x="'+x(t)+'" y="'+(y(v)+5)+'" text-anchor="middle" fill="white">'+(v+1)+'</text>';
+ }
+ $("map").innerHTML=svg;say("reality","Нужная цепочка от урока к вопросу — "+now.map((v,k)=>"ABCD"[k]+(v+1)).join(" → ")+".");
+ const u=w[5][h].slice(4*past[0],4*past[0]+4).sort((a,b)=>a-b);
+ const vals=[0,1,2].map(j=>j===seen[0]&&mode!=="flat"?u:[9,9,9,9]),all=vals.flat();
+ const target=mode==="min"?Math.min(...all):Math.max(...all);
+ let weights=vals.map(list=>list.reduce((a,b)=>a+(mode==="all"?b:+(b===target)),0)),total=weights.reduce((a,b)=>a+b,0);
+ say("prob",fmt(weights[now[0]]/total));
+ say("cause",weights.every(q=>q===weights[0])?"Все три запроса равновероятны.":s==="hidden"?"Сеть сохранила прежние записи. Они ведут к другому уроку.":"Крайнее значение лежит в нужном канале.");
+ $("levels").innerHTML=vals.map((a,j)=>'<tr class="'+(now[0]===j?"shade":"")+'"><td>A'+(1+j)+'</td>'+a.map(z=>'<td>'+z+'</td>').join("")+'<td>'+fmt(weights[j]/total)+'</td></tr>').join("");
+}
+function threshold(){
+ let data=curves.filter(r=>r[1]===$("epsilon").value)[+$("examples").value];
+ say("count",data[0]);say("sensitivity",fmt(data[2]));
+}
+function impact(){
+ let tag=$("case").value,[p,a,b]=obj[tag];bar("picked",p);bar("late",b);
+ let note=tag==="interaction"?"Сумма двух признаков оказалась слишком сложной для этого правила.":tag==="unwritten"?"Урок выбирается как прежде. Его сведения больше не попадают в память.":tag.startsWith("natural_c")?"У каждого появившегося символа код +3, у трёх остальных −1. Эту поправку ввёл исследователь.":tag.startsWith("natural")?"При простой записи накапливается общий фон частых совпадений.":tag==="unseen"?"Первый выбор всё ещё основан на старых наблюдениях.":"Сейчас ни один урок не раскрывает ответ.";
+ say("message",note+" Точность сейчас "+fmt(a)+".");
+}
+const unpack=v=>Array.from({length:6},(_,k)=>(v>>(2*k))&3);
+let cases=[],votes=[],key,actual;
+function learn(){
+ let [demo,decode,coordinate,target]=lessons[+$("subject").value],n=+$("size").value;
+ key=coordinate;actual=target;say("shown",n);say("all","");
+ const old=new Set(demo.map(r=>r[0]));
+ cases=Array.from({length:4096},(_,i)=>i).filter(e=>!old.has(e)).map(unpack);
+ votes=Array.from({length:6},()=>Array.from({length:4},()=>[0,0,0,0]));
+ for(let [e,a]of demo.slice(0,n))unpack(e).forEach((v,j)=>votes[j][v][decode[a]]++);
+ $("lesson").innerHTML=demo.slice(0,n).map(([v,t])=>"<tr><td>"+unpack(v).join(" · ")+"</td><td>"+t+"</td></tr>").join("");
+ item();
+}
+function predict(f){
+ let v=[0,0,0,0];f.forEach((x,j)=>votes[j][x].forEach((c,k)=>v[k]+=c));
+ return v;
+}
+function evaluate(f){
+ let v=predict(f),best=Math.max(...v),truth=+actual[f[key]],n=v.filter(x=>x===best).length;
+ return [v,truth,v[truth]===best?1/n:0];
+}
+function item(){
+ let k=+$("item").value;say("number",k);
+ const f=cases[k-1],[v,t,p]=evaluate(f);
+ $("pattern").innerHTML=f.map(x=>"<span>"+x+"</span>").join("");
+ $("answers").innerHTML=v.map((x,i)=>'<tr class="'+(x===Math.max(...v)?"shade":"")+'"><td>'+i+'</td><td>'+x+'</td></tr>').join("");
+ say("estimate","Верный ответ "+t+". Вероятность успеха "+fmt(p)+".");
+}
+for(let [k,v]of Object.entries({first:"main",uses:4,hops:3,world:0,cue:0,state:"base",rule:"max",examples:2,epsilon:"0",case:"raw",subject:0,size:64,item:1}))$(k).value=v;
+$("first").onchange=phase;$("uses").oninput=$("hops").oninput=counts;
+$("world").oninput=$("cue").onchange=$("state").onchange=$("rule").onchange=drawMap;
+$("empty").onclick=()=>{$("world").value=worlds.findIndex(w=>w[5][0].every(e=>e===9));$("cue").value=0;$("rule").value="max";drawMap()};
+$("reset").onclick=()=>{$("world").value=0;$("cue").value=0;$("state").value="base";$("rule").value="max";drawMap()};
+$("examples").oninput=$("epsilon").onchange=threshold;$("case").onchange=impact;
+$("size").oninput=$("subject").onchange=learn;$("item").oninput=item;
+$("test").onclick=()=>say("all","Точность на всех новых объектах "+fmt(cases.reduce((a,f)=>a+evaluate(f)[2],0)/cases.length)+".");
+$("full").onclick=()=>{$("size").value=64;learn()};
+phase();counts();drawMap();threshold();impact();learn();
+</script></body></html>

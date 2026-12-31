@@ -2,11 +2,19 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/20/README.md) · [Mathematical note](studies/20/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/21/README.md) · [Mathematical note](studies/21/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
 
-Genesis is a collection of 20 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+Genesis is a collection of 21 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
 
 **Open questions for reviewers** · [Clock memory](review/14.md) · [Cycle sampling](review/15.md) · [Behavioural controls](review/controls.md) · [Three-page PDF](review/Genesis-14-15-Review.pdf)
+
+## Genesis 21 · A lesson for later
+
+Choose one lesson today, before seeing its contents. None helps with the present question. One can teach a rule for 4,032 new cases. A network that records which signals occurred together selected the relevant lesson in **94.40%** of probes under balanced training. Later accuracy reached **95.80%**, compared with **49.51%** under a fair lesson schedule.
+
+The result depends on the task and the code used to represent observations. With random examples at both stages the initial design lost its advantage. A supplied contrast code restored it. A two-feature rule defeated the original design. The memory is invariant under reordering the training events, so the preference can be explained without a representation of future time.
+
+[Four designs, code and results](studies/21/README.md) · [Proofs and audit](studies/21/REVIEW.md) · [Russian report](studies/21/Genesis-21-Report.pdf) · [Offline lab](studies/21/Genesis-21-Lab.html) · [Short certificate](studies/21/certificate.py)
 
 ## Genesis 20 · Where would another observation help?
 
@@ -65,14 +73,14 @@ Of 4,782,969 three-state rules in one fixed family, 426 consistently signal on e
 Python 3.12 with the standard library suffices for the first two commands.
 
 ```sh
-python studies/20/certificate.py
+python studies/21/certificate.py
 python scripts/check.py
 ```
 
-The second command checks the archived contents, six recent manifests and small certificates for studies 14 to 20. To regenerate the data for study 20, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 19 rebuilds the respective data.
+The second command checks the archived contents, seven recent manifests and small certificates for studies 14 to 21. To regenerate the data for study 21, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 20 rebuilds the respective data.
 
 ```sh
-cd studies/20
+cd studies/21
 python run.py --data
 ```
 
@@ -102,6 +110,7 @@ For earlier studies the original scripts, reports and labs are readable in place
 | [18](studies/18/README.md) | Can a controller learn when to check its own control without a curiosity reward? | [PDF](studies/18/Genesis-18-Report.pdf) | [HTML](studies/18/Genesis-18-Lab.html) |
 | [19](studies/19/README.md) | Can a controller learn when to reconsider a decision without rewards or penalties? | [PDF](studies/19/Genesis-19-Report.pdf) | [HTML](studies/19/Genesis-19-Lab.html) |
 | [20](studies/20/README.md) | Can an agent learn which uncertainty it can reduce without rewards? | [PDF](studies/20/Genesis-20-Report.pdf) | [HTML](studies/20/Genesis-20-Lab.html) |
+| [21](studies/21/README.md) | Can an agent learn to request a lesson useful only later without rewards? | [PDF](studies/21/Genesis-21-Report.pdf) | [HTML](studies/21/Genesis-21-Lab.html) |
 
 Download the HTML before opening it locally. GitHub's file viewer displays the source.
 
