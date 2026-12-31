@@ -1,0 +1,7 @@
+# Follow-up decision · 31 December 2026
+
+This is an exploratory extension after the primary experiments. Its truthful-live-link world and habit process were developed during the study. An initial three million lives (three settings) yielded 3,170 stable free passes and no full history passes. Conditional sampling at eight ticks suggested a history-pass rate of 0.004517 / 104976, about one in 23 million.
+
+Before the direct follow-up, fix the final unused seed in seeds.txt, a separate 32-bit MT19937 generator (low 32 seed bits), 200,000,000 unconditioned lives at eight ticks, at most 512 episodes per life. Use both address and recorded bit relative to the cue, a clean faithful live link, fair H, fair independent fixed polarity within a passive episode, no reward or instructor. On two identical successive visits to a local memory state (in the subsequence of its visits), the same six-way instruction must have been drawn twice consecutively to freeze it. Frozen instructions never change.
+
+The outcome is full consolidation of the correct rule on all eight required states, covering either starting direction, any repeated commands before resolution and both possible terminal routes. Count each starting draw in the denominator. Stop simulating a life on an irrevocable violation or full success. Log the complete event histories through the first success of each successful life, including unfinished episodes before that one. Report the total even if zero. This confirms or challenges a model-specific numerical estimate, not the existence of a motive.
