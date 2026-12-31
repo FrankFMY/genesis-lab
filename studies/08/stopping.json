@@ -1,0 +1,13 @@
+{
+  "critical": "1/78",
+  "loss": "129/700",
+  "maximum_affordable_setup": "11/700",
+  "bits": 0.5310044064107188,
+  "sim": {
+    "trials": 100000,
+    "errors": 13057,
+    "average_samples": 5.56744,
+    "max_samples": 45,
+    "average_loss": 0.18624439999999998
+  }
+}

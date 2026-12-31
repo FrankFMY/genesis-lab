@@ -1,0 +1,4 @@
+group,source,reported,sd,bound,arithmetic_ratio,rounded_term_sum
+Guo et al.,https://arxiv.org/pdf/2506.20516,1.807,0.01,1.75,5.7,1.807
+Richter et al.,https://arxiv.org/pdf/2506.16949,1.8328,0.0045,1.75,18.4,
+Qu et al.,https://arxiv.org/pdf/2508.04643,1.809,0.0024,1.75,24.58333,1.8089

@@ -1,0 +1,13 @@
+test_closed_twin (__main__.Lab.test_closed_twin) ... ok
+test_delay (__main__.Lab.test_delay) ... ok
+test_digest (__main__.Lab.test_digest) ... ok
+test_draw (__main__.Lab.test_draw) ... ok
+test_protocol (__main__.Lab.test_protocol) ... ok
+test_rare (__main__.Lab.test_rare) ... ok
+test_rerun (__main__.Lab.test_rerun) ... ok
+test_shift (__main__.Lab.test_shift) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.922s
+
+OK

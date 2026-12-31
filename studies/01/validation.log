@@ -1,0 +1,17 @@
+[[4, 'A_only', 1136, 22, 0, 228, 6.2903440245233435], [4, 'all_moves', 1136, 960, 952, 71, 0.872511441633877], [4, 'all_moves_mark', 1136, 1136, 1136, 1, 0.0]]
+('correct', 1047, 138, 908, 8)
+periods 548
+challenge [1, 997]
+degree Counter({128: 288, 32: 192, 192: 120, 8: 64, 352: 48, 288: 24, 744: 8})
+[[6, 1048576, 907032, 384, 21, 23], [8, 16777216, 15826176, 7320, 32, 34]]
+test_beacon (test_genesis.Test.test_beacon) ... ok
+test_covers (test_genesis.Test.test_covers) ... ok
+test_directed_all (test_genesis.Test.test_directed_all) ... ok
+test_partition (test_genesis.Test.test_partition) ... ok
+test_summary (test_genesis.Test.test_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.807s
+
+OK
+Strongly connected directed four-site tables: 20958

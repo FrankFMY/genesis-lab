@@ -1,0 +1,13 @@
+source,mechanism,batches,naive_reject,robust_reject
+uniform,ordinary,100000,89,0
+uniform,target,100000,100000,99995
+uniform,noisy,100000,100000,25984
+uniform,leaked,100000,100000,99995
+raw,ordinary,100000,96769,0
+raw,target,100000,100000,35186
+raw,noisy,100000,100000,28
+raw,leaked,100000,100000,35186
+rare,ordinary,100000,100000,0
+rare,target,100000,100000,1
+rare,noisy,100000,100000,0
+rare,leaked,100000,100000,1

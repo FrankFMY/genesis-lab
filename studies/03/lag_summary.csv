@@ -1,0 +1,13 @@
+pairs,policy,n,hits,false,true_correct_delay,forced_null_rejections
+16,passive,600,46,46,46,invalid_null
+16,periodic,600,48,0,0,valid_null
+16,randomized,600,48,2,47,valid_null
+32,passive,600,402,402,401,invalid_null
+32,periodic,600,404,0,0,valid_null
+32,randomized,600,399,0,395,valid_null
+64,passive,600,600,600,600,invalid_null
+64,periodic,600,596,0,0,valid_null
+64,randomized,600,599,5,599,valid_null
+128,passive,600,600,600,600,invalid_null
+128,periodic,600,600,0,0,valid_null
+128,randomized,600,600,0,600,valid_null

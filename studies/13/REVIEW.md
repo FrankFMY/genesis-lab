@@ -1,0 +1,33 @@
+# Genesis 13.0 · Notes for a technical check
+
+The scope is finite dynamics. No objective occurs in a transition. The investigator specifies a family, interventions and filters. A change in the outcome restored after a disturbance is measurable. An experienced desire, subjective value or reward representation is not identified by these measurements.
+
+## Dynamics and law space
+
+The visible state q is a two-bit ownership mask. A single act is a pause or the toggle of one token. Wiring m selects the bijection from buttons L,R to effects X,Y. The policy P(h,q) cannot see m. The memory M(h,button,effect) cannot see q. There is no update for a participant that did not act. For a pair the second view is 3 XOR q. Synchronous actions read the old state and both toggles apply.
+
+Under reflection, tokens swap, wiring flips, buttons stay unchanged and hidden labels swap within (0,1) and (2,3) while 4 stays fixed. P has 20 inputs, two fixed, giving 11 free trits. Of 25 inputs of M, only (4,pause) is fixed. Its output must be 4, leaving 12 free base-five digits. Sampling is uniform over these labelled tables. Each sampling batch uses std::mt19937 initialized via seed_seq with the stream seed and zero-based batch number. The last 32-bit integer is rejected before reduction modulo 3 or 5. Batch size is 10,000.
+
+## Conditions and counting
+
+For each wiring, inputs (0,4) and (3,4) must have the same visible mask after their first act and reach distinct fixed points with masks 1 and 2 within eight steps. From each such point any of the three nonempty visible XOR masks, keeping its memory, must return to the same full point within eight steps (D). The points cannot share a memory, nor use label 4. A settled label must act at every other q because the pause would preserve that label. Both starting actions are active and different. Otherwise visible merger in one step is impossible. The next memories at these two starts must differ as well.
+
+At one wiring fix the label of X. The other label is either its mirror (weight four) or belongs to the other pair (weight eight). The first implementation in tree.cpp works in wiring zero. It propagates two starts and six probes by depth-first expansion of partially defined tables. A required unknown trit or base-five digit partitions completions into three or five equal classes. An inconsistent path contributes zero. The weight of an accepted partial table includes assignments to cells left unread. In the visible-detour subset all remaining entries are expanded for the joint test. In count2.cpp the implemented wiring is one, the labels differ, and eight trajectories advance together. The second version also checks transfer directly via outputs. The two solvers agree before weights within each stratum.
+
+A detour requires a single toggle disturbance for which the autonomous first act increases visible distance from one to two, followed by recovery, while forcing the other active button gives instant visible success but fails to recover the full point. For the stronger visible criterion the limiting cycle of the alternative must avoid the original mask entirely. These counterfactuals normally update both motion and memory. A separate hybrid control isolates them.
+
+J adds the visible criterion somewhere in the individual probes and a strict switch in the joint AB trajectory with mA=0, mB=1, qA=3 and both memories 4. Compare the two solo predictions from their own initial conditions. They conflict. A joint terminal state must consist of two previously certified solo fixed points. The changing party must have actually occupied its original solo point immediately before or after its own turn. An unchanged frame after a block of nonzero actions does not count as rest. J4 additionally checks all four mixed-wiring extreme starts. Reflection reduces these to two checks. A detour need not occur within the interacting trajectory.
+
+## Schedule checks
+
+For J, fix the full terminal state selected by AB. Start K with each of the three possible disturbances to that allocation, retaining both memories. AB, BA, AABB and simultaneous repeated blocks are tested separately. Exchanging participants and reflecting the tokens maps the set of these three tests for AB onto the BA tests. The final state is invariant since the two certified solo terminal labels are mirror images. The original conflict need not be invariant.
+
+For kRandom and kFair also include the original conflict. This gives four starts, with an edge for each possible single actor. For any independent constant positive probabilities of the two actors, almost-sure arrival at the specified terminal state from all starts is equivalent to reachability of that state from each reachable vertex. Otherwise a finite prefix to a bad vertex has positive probability. If every reachable vertex has a path, finiteness gives a positive uniform lower bound on success in a bounded block. The first solver finds closed strongly connected components. The second computes backward reachability.
+
+A fair infinite word here contains infinitely many occurrences of each actor. A fair avoiding word exists exactly when some reachable strongly connected component away from the target has an internal edge of each type. Connect the two edges by paths in the component and repeat. Conversely the recurrent vertices of any such word give the necessary component. The second implementation instead iterates the greatest fixed point of the existential predecessor for nonempty runs of A followed by nonempty runs of B, excluding the target. An arbitrary finite prefix is allowed.
+
+**Short obstruction.** Let the changing party go first for eight turns, then the other party for eight, repeating. The first reaches its original isolated fixed point in the first block. The second can change only its visible input. Each subsequent block of eight own turns returns it to its original point. It therefore cannot settle at the changed point. This proves zero for kFair without enumeration. The same proof works with any finite common upper bound on isolated settling and restoration time. The argument does not assume that the other party's memory resets.
+
+## What to try to falsify
+
+The main witness is fully specified in certificate.py. Its natural detour is compatible with a repeated button, and its success can be reproduced by combining the alternative visible outcome with natural memory. A stronger demonstration of value would have to generalize an alteration in outcome consequences to several distinct routes before new feedback, with controls for mere state switching, motor remapping and investigator selection. No such demonstration is claimed here.

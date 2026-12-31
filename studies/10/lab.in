@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis 10 · Мир, который записал себя</title>
+<style>
+:root{--ink:#112b3d;--paper:#f6f5ee;--sea:#006b64;--a:#e69237;--sky:#6ae1c2;--grey:#486271;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.49 system-ui,sans-serif}
+header{background:#102839;color:white;padding:28px 0 32px}.wrap,main,footer{width:min(1120px,93%);margin:auto}
+header h1{font-size:clamp(29px,4.7vw,49px);line-height:1.04;letter-spacing:-.04em;margin:19px 0 13px}header p{max-width:780px;color:#d4ede6;margin:0}
+.over{font:650 13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--sky)}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}button,select{background:white;color:var(--ink);border:1px solid #aebfbd;font:inherit;padding:9px 13px;border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e69237;outline-offset:3px}
+button[aria-pressed=true],button.action{background:var(--sea);color:white;border-color:var(--sea)}button:disabled{opacity:.5;cursor:default}
+article{display:grid;grid-template-columns:29% 1fr;gap:16px;align-items:start}article>*{border-radius:11px;min-width:0;padding:19px}
+article>aside{background:#e2eee8}article>section{border:1px solid #d5dfda;background:white}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 13px}
+h3{font-size:18px;margin:17px 0 6px}p{margin:9px 0 14px}small,footer,.small{color:var(--grey);font-size:14px;line-height:1.5}
+#lead{max-width:920px;color:#36505b}label{display:block;font-size:15px;margin-bottom:17px}output{color:var(--sea);font-weight:700;float:right}
+input,select{display:block;width:100%;margin-top:7px}input{accent-color:var(--sea);cursor:pointer}select{font-size:15px;padding:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:5px 0 14px}.metric{border-left:3px solid var(--sea);padding:11px 13px;background:#eff6f0;font-size:14px}
+.metric:nth-child(even){border-color:#b8541d;background:#fbefe0}.metric b{display:block;font-size:clamp(19px,3vw,32px);line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+svg{display:block;width:100%;margin:12px auto;border-radius:5px}.bits{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:6px 0 14px}
+.bits button{font:600 clamp(13px,1.6vw,19px) monospace;padding:9px 0;min-width:0;border-color:#acc4bf}
+.ledger{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center;margin-top:8px}
+.ledger div{background:#e7eeed;font:13px/1.6 ui-monospace,monospace;padding:4px 0}.ledger b{display:block;font-size:17px;color:var(--sea)}
+.mono{overflow-wrap:anywhere;font:16px/1.5 ui-monospace,monospace;background:#102839;color:#b1f1dc;padding:11px 14px;border-radius:5px}
+#note{margin:17px 0 24px;max-width:970px;border-left:3px solid var(--a);padding:4px 12px}
+#reset{font-size:14px}footer{border-top:1px solid #c7d4d1;padding:13px 0 34px}
+@media(max-width:760px){article{display:block}aside{margin-bottom:13px}article>*{padding:14px}button{padding:8px;font-size:14px}header{padding:22px 0}.metric{padding:9px}.bits{gap:2px}.ledger div{font-size:11px}svg text{font-size:18px}label{margin-bottom:12px}}
+</style></head>
+<body><header><div class="wrap"><div class="over">GENESIS &nbsp; / &nbsp; 10.0 &nbsp; · &nbsp; Лаборатория</div>
+<h1>Мир, который записал себя</h1><p>На кольце 48 клеток. Одна из них за 16 шагов записывает в точности слово, из которого возник весь узор. Измените один бит и посмотрите, останется ли эта способность.</p>
+</div></header>
+<main><nav aria-label="Опыты"></nav><h2 id="heading"></h2><p id="lead"></p>
+<article><aside><div id="params"></div><button id="reset">Исходный пример</button><p class="small" id="help"></p></aside><section id="main" aria-live="polite"></section></article>
+<p id="note"></p></main>
+<footer>Genesis 10.0 · 31 декабря 2026 г. Расчёты выполняются на устройстве. Опыты 1–3 и 5 пересчитываются на месте. Опыт 4 использует таблицы проверенных пределов и конечных поколений из исследовательского архива. Все модели условны.</footer>
+<script>
+'use strict';
+const data=__DATA__, el=id=>document.getElementById(id);
+const defs=[
+['Дневник','Как одна клетка записывает мир','По горизонтали расположены клетки кольца, по вертикали — последовательные состояния. Бирюзовый квадрат означает единицу. Янтарная полоса отмечает наблюдателя. Его след читается сверху вниз.',
+ [['j','Место наблюдения',0,47,0],['t','Завершено переходов',1,16,16],['mode','Начало дневника',['С указанного кадра','Минимальное вращение'],0]],
+ 'Каждый новый бит равен 1, если его левый и правый соседи различны. Состояние наблюдателя перед переходом попадает в дневник. Все восемь типов троек позволяют восстановить закон целиком.',
+ 'При запуске потомка программа использует найденное правило и дневник. Само кольцо не запускает новые программы. Умение собирать таблицу и запускать следующую среду заранее встроено в эксперимент.'],
+['Часы','Который сейчас момент?','В начальном кадре первый блок пуст, два других содержат одну и ту же запись. Сравните текущий кадр и кадр через восемь шагов.',
+ [['phase','Фаза',0,15,3],['anchor','Пространственная метка',['Есть','Положение неизвестно'],1]],
+ 'При неизвестном начале окружности разрешено совместить две картины поворотом на пол-оборота. Стрелка времени и начальная фаза цикла — разные вопросы.',
+ 'На полном кольце с выделенным началом в этом примере различимы 16 фаз. При свободном повороте остаются восемь. Результат относится к этой записи и этому способу наблюдения.'],
+['Копии','Почему копии исчезают?','На общей прямой начальный пакет делится. Когда два вклада равны единице и встречаются, их сумма по модулю два равна нулю. Проверьте переход от 31-го раунда к 32-му.',
+ [['k','Раунд',1,32,31]],
+ 'Раунд состоит из 16 шагов. В графике один квадрат обозначает целый пакет из 16 битов. Горизонтальное расстояние условно.',
+ 'При раздельном хранении копий число мест удваивается на каждом раунде. Это дополнительное условие. Общая лента не выделяет столько места.'],
+['Потомки','Когда сохраняется хотя бы одна линия?','В каждом мире делаются две попытки передать закон и запись. Для каждой выбирается ведущая клетка. Соседи делятся наблюдениями, если включён обмен. Первоначальное слово равновероятно выбирается из всех 65 536.',
+ [['group','Источников сведений',['Один','Два соседа','Всё кольцо'],1],['mode','Начало записи',['С указанного кадра','Минимальное вращение'],0],['model','Устройство ветвей',['Независимые','Полностью синхронные','Хранить одну удачу'],0],['d','Поколений',1,64,16]],
+ 'При независимости каждая ветвь выбирает позицию отдельно. При синхронизации одно случайное место используется сразу всеми. В третьем режиме хранится только первый удачный потомок.',
+ 'Предельные вероятности относятся к математической модели с неограниченными ресурсами для независимых ветвей. При фиксированном конечном числе мест и тех же случайных правилах вероятность бесконечной родословной равна нулю.']
+,['Два кольца','Когда память удваивает период','Источник — пример со словом 26 156. Приёмник начинает с пустого кольца. Оба обновляются одним правилом. Выберите, в какие клетки приёмника попадает текущий бит источника.',
+ [['slot','Место сигнала',0,47,0],['link','Связь',['Отключена','Только в место 0','В места 0, 16, 32'],1],['frame','Кадр в цикле',0,15,0]],
+ 'Динамика пересчитывается до первого совпадения обоих колец. На входе используется сложение по модулю 2. Сравните один и три контакта.',
+ 'Этот опыт обходится без таблицы обучения. В схеме с одним контактом входной сигнал оставляет устойчивый след. При трёх симметричных контактах его долгосрочный вклад исчезает.']
+];
+let tab=0,word=26156;
+const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),bit=(x,i)=>(x>>i)&1,txt=(x,n)=>arr(n,i=>bit(x,i)).join(''),pct=x=>x>0&&x<.00001?(100*x).toExponential(2)+'%':(x*100).toLocaleString('ru-RU',{maximumFractionDigits:4})+'%';
+const grid=(a,b,c,d)=>'<div class="grid"><div class="metric"><b>'+a+'</b>'+b+'</div><div class="metric"><b>'+c+'</b>'+d+'</div></div>',mono=s=>'<div class="mono">'+s+'</div>';
+function cycle(p){
+ let x=arr(48,i=>i<16?0:bit(p,i%16)),a=[];
+ for(let t=0;t<16;t++){a.push(x);x=x.map((_,i)=>x[(i+47)%48]^x[(i+1)%48])}return a;
+}
+function read(p,j,t,canon){
+ const A=cycle(p),m=Array(8).fill(null);let z=0;
+ for(let i=0;i<t;i++){let x=A[i],code=4*x[(j+47)%48]+2*x[j]+x[(j+1)%48];m[code]=A[(i+1)%16][j];z|=x[j]<<i}
+ const raw=z;if(canon&&t===16)z=Math.min(...arr(16,i=>((raw<<i)|(raw>>(16-i)))&65535));
+ return {A,m,z,raw,n:m.filter(x=>x!==null).length};
+}
+function picture(rows,observer=-1,time=rows.length){
+ let dx=720/rows[0].length,dy=rows.length<4?30:Math.min(16,dx+2);
+ let svg='<svg role="img" aria-label="Состояния клеток" viewBox="0 0 744 '+(24+dy*rows.length)+'" style="background:#102839">';
+ rows.forEach((row,t)=>row.forEach((v,i)=>{let color=observer===i?(v?'#ffbf6a':'#83502e'):(v?'#73e1bd':'#213f51');
+ svg+='<rect x="'+(12+i*dx)+'" y="'+(12+t*dy)+'" width="'+(dx-1.6)+'" height="'+(dy-1.6)+'" rx="0.9" fill="'+color+'" opacity="'+(t<time?1:.22)+'"/>'}));return svg+'</svg>'
+}
+function graph(ds,d){
+ let s='<svg viewBox="0 0 705 236" role="img" aria-label="Вероятность сохранения по поколениям">';const X=x=>62+628*x/64,Y=v=>201-184*v;
+ for(let a of [0,.25,.5,.75,1])s+='<path d="M62 '+Y(a)+' H690" stroke="#cdded9"/><text x="54" y="'+(Y(a)+5)+'" text-anchor="end" fill="#435a65" font-size="15">'+Math.round(a*100)+'%</text>';
+ for(let a of [0,8,16,24,32,40,48,56,64])s+='<text x="'+X(a)+'" y="225" text-anchor="middle" fill="#435a65" font-size="15">'+a+'</text>';
+ return s+'<polyline fill="none" stroke="#007068" stroke-width="3.2" points="'+ds.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/><path d="M'+X(d)+' 13 V201" stroke="#566970" stroke-dasharray="3 4"/><circle cx="'+X(d)+'" cy="'+Y(ds[d])+'" r="6" fill="#bf541f"/></svg>'
+}
+function rings(j,links){
+ let x=cycle(26156)[0],y=Array(48).fill(0),trail=[],seen=new Map(),initial=null,period=null;
+ const step=a=>a.map((_,k)=>a[(k+47)%48]^a[(k+1)%48]);
+ for(let t=0;t<96;t++){
+   const k=x.join('')+'/'+y.join('');
+   if(initial===null&&seen.has(k)){initial=seen.get(k);period=t-initial}
+   seen.set(k,t);trail.push({x,y});const bit=x[j];x=step(x);y=step(y);
+   if(links>0)y[0]^=bit;if(links===2){y[16]^=bit;y[32]^=bit}
+ }
+ return {initial,period,trail}
+}
+function displayRings(v){
+ const {initial,period,trail}=rings(v.slot,v.link);
+ const a=trail[initial+v.frame],b=trail[initial+v.frame+16],changed=a.y.filter((x,i)=>x!==b.y[i]).length;
+ return grid(period,'шагов в общем цикле',changed,'отличий в приёмнике через 16 шагов')+
+ '<h3>Источник · теперь и через 16 шагов</h3>'+picture([a.x,b.x],v.slot)+
+ '<h3>Приёмник · теперь и через 16 шагов</h3>'+picture([a.y,b.y])+
+ '<p>До начала цикла прошло '+initial+' шагов. В обеих парах первая строка показывает выбранный кадр, вторая — состояние через 16 шагов.</p>'+
+ mono('Сигнал за 16 шагов &nbsp; '+trail.slice(initial+v.frame,initial+v.frame+16).map(r=>r.x[v.slot]).join(''))+
+ '<p>'+(period===32?'Источник повторился. Приёмник помнит след и вернётся в ту же фазу лишь на следующем обороте.':'Оба кольца через 16 шагов вернулись в то же состояние.')+'</p>'
+}
+function show(i,v){
+ if(i===4)return displayRings(v);
+ if(i===0){
+ let {A,m,z,raw,n}=read(word,v.j,v.t,v.mode),ready=n===8&&v.t===16;
+ return 'Слово № '+word+' · нажмите на бит для изменения<div class="bits">'+arr(16,k=>'<button data-bit="'+k+'" aria-label="Бит '+k+'" aria-pressed="'+!!bit(word,k)+'">'+bit(word,k)+'</button>').join('')+'</div>'+
+ picture(A,v.j,v.t)+grid(n+' / 8','увидено типов троек',v.t<16?'Запись идёт':n<8?'Нет закона':z===word?'Совпало':'Другое слово','готовность потомка')+
+ mono('Дано &nbsp; '+txt(word,16)+'<br>След &nbsp; '+txt(raw,v.t)+(v.mode&&v.t===16?'<br>Итог &nbsp; '+txt(z,16):''))+
+ '<div class="ledger">'+m.map((k,j)=>'<div>'+j.toString(2).padStart(3,'0')+'<b>'+(k===null?'?':k)+'</b></div>').join('')+'</div>'+
+ '<p>'+(ready?(z===word?'Следующий мир точно повторяет родительское состояние.':'Можно запустить потомка с записью № '+z+'.'):v.t<16?'Передвиньте ползунок до конца периода.':'Среда повторяется, но данных для полного восстановления закона не хватило.')+'</p>'+
+ '<button id="next" class="action" '+(ready?'':'disabled')+'>Перейти к потомку</button>'}
+ if(i===1){
+ const a=cycle(26156),x=a[v.phase],z=a[(v.phase+8)%16],y=v.anchor?z.slice(24).concat(z.slice(0,24)):z;
+ return grid(v.anchor?8:16,'различимых фаз',v.anchor?'50%':'100%','лучший шанс узнать номер при равном выборе')+
+ '<h3>Фаза '+v.phase+'</h3>'+picture([x])+'<h3>Фаза '+((v.phase+8)%16)+(v.anchor?' после поворота':' без поворота')+'</h3>'+picture([y])+
+ '<p>'+(x.join('')===y.join('')?'Изображения совпадают. Без пространственной метки различить их по одному снимку нельзя.':'Начало кольца задано. Эти два наблюдения различны.')+'</p>'}
+ if(i===2){
+ const a=arr(33,k=>arr(65,x=>Math.abs(x-32)<=k&&(x-32+k)%2===0&&(((x-32+k)/2)&~k)===0?1:0));
+ return grid(a[v.k].reduce((x,y)=>x+y,0),'пакетов на общей ленте',(2**v.k).toLocaleString('ru-RU'),'при разделении ветвей')+picture(a,-1,v.k+1)+
+ '<p>По вертикали показаны раунды от 0 до 32. Число пакетов на общей ленте равно двойке в степени, равной числу единиц в двоичной записи номера раунда.</p>'+mono('Раунд '+v.k+' &nbsp; → &nbsp; '+v.k.toString(2)+' в двоичной записи')}
+ const item=data[v.mode*3+v.group],ds=item.series[v.model],lim=v.model===0&&v.group>0?item.limit:0;
+ return grid(pct(ds[v.d]),'через '+v.d+' поколений',pct(lim),'при бесконечном продолжении')+graph(ds,v.d)+
+ '<p>По горизонтали — поколение. Вероятность продолжения означает существование хотя бы одной цепочки успешных запусков такой длины.</p>'+
+ (v.model===0?mono('Порог числа попыток на мир &nbsp; '+item.K):'<p>Совпадение всех ветвей или ограничение одним местом исключают бессрочное продолжение в этом опыте.</p>')
+}
+function redraw(){
+ const v={};for(const [k] of defs[tab][3]){v[k]=Number(el(k).value);if(el('val_'+k))el('val_'+k).textContent=v[k]}
+ el('main').innerHTML=show(tab,v);
+ document.querySelectorAll('[data-bit]').forEach(b=>b.onclick=()=>{word^=1<<Number(b.dataset.bit);redraw()});
+ if(el('next'))el('next').onclick=()=>{const r=read(word,v.j,v.t,v.mode);if(r.n===8&&v.t===16){word=r.z;redraw()}};
+}
+function pick(i){tab=i;word=26156;const def=defs[i];
+ document.querySelectorAll('nav button').forEach((el,k)=>el.setAttribute('aria-pressed',k===i));
+ el('heading').textContent=def[1];el('lead').textContent=def[2];el('help').textContent=def[4];el('note').textContent=def[5];
+ el('params').innerHTML=def[3].map(([key,title,a,b,c])=>'<label for="'+key+'">'+title+(Array.isArray(a)?
+ '<select id="'+key+'">'+a.map((l,k)=>'<option value="'+k+'" '+(b===k?'selected':'')+'>'+l+'</option>').join('')+'</select>':
+ '<output id="val_'+key+'" for="'+key+'"></output><input id="'+key+'" type="range" min="'+a+'" max="'+b+'" value="'+c+'">')+'</label>').join('');
+ redraw()
+}
+defs.forEach((t,i)=>{const e=document.createElement('button');e.textContent=(i+1)+' · '+t[0];e.onclick=()=>pick(i);document.querySelector('nav').append(e)});
+el('params').addEventListener('input',redraw);el('params').addEventListener('change',redraw);el('reset').onclick=()=>pick(tab);pick(0)
+</script></body></html>

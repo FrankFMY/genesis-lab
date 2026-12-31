@@ -1,0 +1,142 @@
+{
+  "word": [
+    2,
+    7,
+    0,
+    4,
+    7,
+    5,
+    4,
+    7,
+    1,
+    0,
+    6,
+    4,
+    5,
+    3,
+    5,
+    1,
+    2,
+    0,
+    7,
+    1,
+    2,
+    4,
+    1,
+    6,
+    0,
+    2,
+    1,
+    6,
+    3,
+    3,
+    5,
+    7,
+    2,
+    6,
+    3,
+    4
+  ],
+  "restart": 1,
+  "iteration": 4834,
+  "ranks": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "checks": [
+    {
+      "first": 0,
+      "second": 1,
+      "bit": 0,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 0,
+      "second": 2,
+      "bit": 1,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 0,
+      "second": 4,
+      "bit": 2,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 1,
+      "second": 3,
+      "bit": 1,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 1,
+      "second": 5,
+      "bit": 2,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 2,
+      "second": 3,
+      "bit": 0,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 2,
+      "second": 6,
+      "bit": 2,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 3,
+      "second": 7,
+      "bit": 2,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 4,
+      "second": 5,
+      "bit": 0,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 4,
+      "second": 6,
+      "bit": 1,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 5,
+      "second": 7,
+      "bit": 1,
+      "readings": 9,
+      "seen_both": 255
+    },
+    {
+      "first": 6,
+      "second": 7,
+      "bit": 0,
+      "readings": 9,
+      "seen_both": 255
+    }
+  ]
+}

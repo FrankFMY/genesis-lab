@@ -1,0 +1,38 @@
+Protocol matches frozen copy
+pilot 0
+target better, worse, delta, 95% interval, McNemar p 4 0 0.13333333333333333 0.03333333333333333 0.23333333333333334 0.125
+test 0
+test 1000
+test 2000
+test 3000
+test 4000
+test 5000
+test 6000
+test 7000
+test 8000
+test 9000
+test 10000
+test 11000
+target better, worse, delta, 95% interval, McNemar p 46 4 0.058333333333333334 0.04027777777777778 0.0763888888888889 4.461782054931973e-10
+failures Counter({'cycle14': 39, 'cycle12': 22, 'random_long': 21, 'target': 8})
+fresh Counter({'cycle14': 600, 'cycle12': 534, 'random_long': 502, 'target': 359})
+[['pairs', 'policy', 'n', 'hits', 'false', 'true_correct_delay', 'forced_null_rejections'], [16, 'passive', 600, 46, 46, 46, 'invalid_null'], [16, 'periodic', 600, 48, 0, 0, 'valid_null'], [16, 'randomized', 600, 48, 2, 47, 'valid_null'], [32, 'passive', 600, 402, 402, 401, 'invalid_null'], [32, 'periodic', 600, 404, 0, 0, 'valid_null'], [32, 'randomized', 600, 399, 0, 395, 'valid_null'], [64, 'passive', 600, 600, 600, 600, 'invalid_null'], [64, 'periodic', 600, 596, 0, 0, 'valid_null'], [64, 'randomized', 600, 599, 5, 599, 'valid_null'], [128, 'passive', 600, 600, 600, 600, 'invalid_null'], [128, 'periodic', 600, 600, 0, 0, 'valid_null'], [128, 'randomized', 600, 600, 0, 600, 'valid_null']]
+continuous 6 100 0.64265625 0
+continuous 10 100 0.63455078125 0
+continuous 14 100 0.6317205810546875 0
+6 0.40260416666666665
+10 0.4010416666666667
+14 0.3997751871744792
+test_closed_twin (__main__.Lab.test_closed_twin) ... ok
+test_delay (__main__.Lab.test_delay) ... ok
+test_digest (__main__.Lab.test_digest) ... ok
+test_draw (__main__.Lab.test_draw) ... ok
+test_protocol (__main__.Lab.test_protocol) ... ok
+test_rare (__main__.Lab.test_rare) ... ok
+test_rerun (__main__.Lab.test_rerun) ... ok
+test_shift (__main__.Lab.test_shift) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.912s
+
+OK

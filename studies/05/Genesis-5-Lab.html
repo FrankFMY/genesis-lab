@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis 05 / Часы и случайность</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1e9;color:#142e33;font:16px/1.48 system-ui,sans-serif;--nav:#142e33;--blue:#2456cd;--orange:#c34319;--rule:#d3d5ca;--green:#107866}main{max-width:1070px;margin:auto;padding:30px 26px 56px}header,.row,.badges{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--nav);padding-bottom:14px}small,.tag,label,output,.num,.mono,button{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}small,.tag{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:bold}.tag{color:var(--blue)}.stripes{display:inline-block;width:36px;height:13px;background:repeating-linear-gradient(110deg,var(--blue) 0px 4px,transparent 4px 6px);vertical-align:-1px;margin-right:8px}h1{font-size:clamp(34px,6vw,67px);line-height:1.04;letter-spacing:-.05em;max-width:860px;margin:32px 0 16px}h2{font-size:clamp(23px,3vw,34px);line-height:1.16;letter-spacing:-.03em;margin:8px 0 12px}p{margin:0 0 16px;max-width:840px}.lead{font-size:18px;color:#425b60;max-width:760px;margin-bottom:26px}section{padding:26px;background:#fffefa;border:1px solid var(--rule);border-radius:14px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{display:block;font-size:13px;font-weight:bold}select,button{background:white;border:1px solid #9faeaa;border-radius:6px;color:var(--nav);font-size:15px;min-height:42px;padding:8px;cursor:pointer}select{width:100%;margin-top:7px}button:hover,select:hover{border-color:var(--blue);color:var(--blue)}output{float:right;color:var(--blue)}input{display:block;width:100%;margin:12px 0;accent-color:var(--blue);cursor:pointer}button{font-size:13px}.scope{padding:18px;border-radius:9px;background:var(--nav);color:#fff}.traces{display:grid;grid-template-columns:92px 1fr;gap:5px;align-items:center;margin-top:8px}.bits{display:grid;grid-template-columns:repeat(24,1fr);gap:3px}.bits span{background:#29474b;text-align:center;border-radius:3px;padding:3px 0;font:14px/1.4 monospace}.bits span.hi{background:#cbede0;color:var(--nav)}.bits span.err{background:#ff935d;color:#232b2c}.bits span.read{background:#86bcff;color:#092646}.bits span.line{outline:2px solid #f8df76}.bits span.dim{background:none;color:#bcd3d2;font-size:11px}.scope label{color:#d5e7e5}.scope small{color:#bad6d3}.scope .row{margin-bottom:10px}.note{font-size:14px;color:#496365}.scope .note{color:#c8dedd;margin:14px 0 0}.numbers{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px;gap:12px}.num{font-size:clamp(21px,3vw,34px);letter-spacing:-.05em;font-weight:600}.score{color:var(--blue)}#explain,#verdict{margin:0}.stats{margin:20px 0 12px;border-top:1px solid var(--rule)}.stat{display:grid;grid-template-columns:minmax(180px,30%) 1fr 94px;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15px}.stat b{text-align:right;font-family:monospace;font-size:17px}.bar{height:13px;border-radius:2px;background:#e9ede9}.bar i{display:block;height:100%;background:#66858a;border-radius:2px}.stat:nth-child(2) i{background:var(--blue)}.stat:nth-child(3) i{background:var(--orange)}.stat:nth-child(4) i{background:var(--green)}.box{background:#eef2fa;color:#142f65;padding:16px;border-radius:8px;margin:16px 0}.box b{font-size:17px}details{margin-top:18px}summary{cursor:pointer;font-weight:bold}details p{font-size:14px;margin-top:10px}footer{margin-top:24px;color:#516865;font-size:13px}a{color:var(--blue)}
+@media(max-width:670px){main{padding:16px 10px 24px}section{padding:16px 12px}.grid,.two{grid-template-columns:1fr;gap:10px}.traces{grid-template-columns:1fr;gap:3px}.scope{padding:12px 8px}.bits{gap:2px}.bits span{font-size:11px}.bits span.dim{font-size:9px}.note{font-size:13px}.numbers{gap:5px}.stat{grid-template-columns:1fr 88px;gap:6px}.stat .bar{grid-area:2/1/3/3}.tag,small{font-size:10px}.lead{font-size:16px}.numbers .note{font-size:11px}}
+</style></head>
+<body><main>
+<header><div><i class="stripes"></i><b>GENESIS</b> <span class="mono">/ 05</span></div><small>Лаборатория · 30.12.2026</small></header>
+<h1>Когда стоит сверять часы?</h1>
+<p class="lead">Агент знает только свой внутренний режим. Он может действовать по памяти или заплатить за один бит истины. Сначала сломайте его идеальный прогноз. Затем проверьте, когда выгодно сомневаться заранее.</p>
+<section><div class="tag">01 / Автомат из опыта</div><h2>Что изменилось на 38-м шаге?</h2>
+<p>Вы видите и мир, и выбор агента. Сам он видит мир только в синих клетках. На 37-м шаге заканчивается спокойный участок. Выделенная рамкой клетка показывает первый шаг после вмешательства.</p>
+<div class="grid two"><label>Вмешательство<select id="action"><option value="invert">Сдвинуть мир на полцикла</option><option value="reset">Стереть память агента</option><option value="fast">Удвоить темп мира</option><option value="single">Сдвинуть мир на четверть</option><option value="none">Сохранить прежний ритм</option></select></label>
+<label>Стартовые биты мира<select id="phase"><option>00</option><option>01</option><option>10</option><option>11</option></select></label></div>
+<div class="scope"><div class="row"><small>Первые 48 решений</small><small>0 / 1</small></div><div id="trace"></div><p class="note">Синий — куплено измерение. Оранжевый — ошибка. Светлый — правильная единица, тёмный — правильный ноль.</p></div>
+<div class="numbers"><div><div id="accuracy" class="num score"></div><div class="note">Верных из 64 после сдвига</div></div><div><div id="bought" class="num"></div><div class="note">Проверок за эти 64 шага</div></div><div><div id="net" class="num"></div><div class="note">Средний выигрыш</div></div></div>
+<p id="explain" aria-live="polite"></p>
+<details><summary>Посмотреть устройство часов</summary><p>Первый победитель отбора с 12 состояниями при нулевом шуме, повтор № 0. Он покупает два первых наблюдения, входит в цикл из четырёх состояний и перестаёт смотреть. В его таблице достижимы семь состояний. Остальные пять не используются. Точность после 37 решений считается на следующих 64, на экране помещаются первые 11 из них. Цена проверки 0,2.</p><p class="mono" style="overflow-wrap:anywhere">4450955901ba4b649111734a1b00b1352166</p></details></section>
+<section><div class="tag">02 / Другой опыт · риск одного сдвига</div><h2>Может ли случайность заменить счётчик?</h2>
+<p>Начальная фаза уже известна. За всю историю мир может один раз поменять нули и единицы местами. Момент равновероятен. У автомата 24 состояния. Он проверяет показание при совпадении шести случайных битов с образцом. При несовпадении начинает поиск со следующего бита.</p>
+<div class="row"><b>Параметры опыта</b><button id="restore">Исходные значения</button></div>
+<div class="grid">
+<label>Шагов <output id="ho"></output><input type="range" id="h" min="64" max="1024" step="1" value="256"></label>
+<label>Риск за историю <output id="qo"></output><input type="range" id="q" min="0" max="5" step=".05" value="1"></label>
+<label>Цена проверки <output id="co"></output><input type="range" id="c" min=".05" max=".45" step=".01" value=".2"></label></div>
+<div class="grid two">
+<label>Образец<select id="pattern"><option value="001100">001100 · найден отбором</option><option value="111111">111111 · серия единиц</option><option value="000110">000110 · устойчивый на пяти режимах</option><option value="010101">010101 · чередование</option></select></label>
+<label>Источник битов<select id="coin"><option value="fair">Независимые, 50% единиц</option><option value="p40">Независимые, 40% единиц</option><option value="p60">Независимые, 60% единиц</option><option value="r75">Повтор предыдущего с вероятностью 75%</option><option value="r25">Повтор предыдущего с вероятностью 25%</option></select></label>
+</div><div class="row"><small>Средние потери за историю</small><small>Меньше лучше</small></div>
+<div class="stats" id="stats"></div>
+<div class="box"><p id="verdict" aria-live="polite"></p></div>
+<p class="note" id="parts"></p>
+<details open><summary>Как читать четыре строки</summary><p>Первая строка показывает цену слепого доверия. Вторая даёт ожидаемые потери выбранного агента, включая стоимость измерений. Случайные биты предоставлены бесплатно. Третья — теоретическая нижняя граница потерь для детерминированных автоматов с 24 состояниями. Им разрешена идеальная память о фазе в расчёте потерь, но следующее измерение должно случиться максимум через 24 шага, если оно вообще будет. Достичь указанной границы удаётся не всегда.</p><p>Если вторая строка меньше третьей, преимущество доказано для этих параметров. В обратном случае сравнение может остаться открытым. Последняя строка показывает точный оптимум при свободном доступе к номеру шага, известном риске и достаточной памяти.</p></details>
+<details><summary>Откуда берутся числа</summary><p>Все значения вычисляются в браузере без сети. Суммируются вероятности состояний и среднее время с последней проверки. Оптимальные расписания вычисляются динамическим программированием. Результат усреднён по всем возможным моментам сдвига и историям случайных битов. У всех стратегий нет обратной связи о выигрыше. Режимы с повторами начинаются с равновероятного бита.</p></details>
+</section>
+<footer>Genesis 5.0 · Учебная модель конечного наблюдателя. Одна операция уже задаёт единицу времени. Отдельных выводов о природе физического времени или сознании этот опыт не даёт.</footer>
+</main><script>
+const el=id=>document.getElementById(id),fmt=(x,n=4)=>x.toFixed(n).replace('.',','),step=w=>2*(w%2)+1-(w>>1);
+function trace(){
+ let w=parseInt(el('phase').value,2),s=0,mode=el('action').value;
+ const D='4450955901ba4b649111734a1b00b1352166'.match(/.../g).map(st=>[...st].map(x=>parseInt(x,16)));
+ let data=[],bought=0,right=0;
+ for(let t=0;t<101;t++){
+  if(t===37){if(mode==='reset')s=0;if(mode==='invert')w=3-w;if(mode==='single')w=step(w)}
+  if(t>=37&&mode==='fast')w=step(w);
+  let [m,a,b]=D[s],x=w>>1,r=m>=2,y=r?((m-2)>>x)&1:m;
+  data.push([x,y,r,s]);
+  if(t>=37){bought+=+r;right+=+(x===y)}
+  s=r&&x?b:a;w=step(w);
+ }
+ let html='';
+ for(let t of [0,24]){
+  html+='<div class="traces">';
+  for(let k of [-1,0,1]){
+   html+='<label>'+['Шаг','Мир','Выбор'][k+1]+'</label><div class="bits">';
+   for(let j=t;j<t+24;j++){
+    const [x,y,r,state]=data[j],v=k<0?j+1:k?y:x;
+    const c=k<0?'dim':k&&x!==y?'err':k&&r?'read':v?'hi':'';
+    html+='<span class="'+c+(j===37&&k>=0?' line':'')+'" title="Шаг '+(j+1)+' · состояние '+state+'">'+v+'</span>';
+   }
+   html+='</div>';
+  }
+  html+='</div>'
+ }
+ el('trace').innerHTML=html;el('accuracy').textContent=right+' / 64';el('bought').textContent=bought;el('net').textContent=fmt((right-.2*bought)/64,3);
+ el('explain').textContent=({invert:'После сдвига каждый прогноз неверен. Внутренний цикл больше не обращается к датчику, поэтому ничто не прерывает ошибку.',reset:'Сброс возвращает автомат к двум платным измерениям. Он заново узнаёт фазу и продолжает верно действовать.',fast:'За одно решение мир теперь делает два шага. Автомат продолжает считать только свои переходы.',none:'В прежнем мире две покупки в начале дают точный прогноз навсегда.',single:'После сдвига на одну позицию совпадает половина прогнозов. Агент не получает сообщения об ошибке.'})[mode];
+}
+function optimum(h,q,c,s){
+ const v=new Float64Array(h+1);
+ for(let t=h-1;t>=0;t--){
+  for(let j=1;j<=Math.min(h-t,s);j++) v[t]=Math.max(v[t],q*j*(h+1-t-j)/h-c*(1-q*t/h)+v[t+j]);
+ }
+ return q*(h+1)/2-v[0];
+}
+function observe(h,word,coin){
+ let m=new Float64Array(12),a=new Float64Array(12),checks=0,age=0;
+ m[0]=m[1]=.5;
+ for(let t=0;t<h;t++){
+  const n=new Float64Array(12),b=new Float64Array(12);
+  for(let i=0;i<12;i++)for(let j=0;j<2;j++){
+   let p=coin[0]==='r'?(i%2===j?+coin.slice(1)/100:1-coin.slice(1)/100):(coin==='p40'?(j?.4:.6):coin==='p60'?(j?.6:.4):.5);
+   let k=(i>>1),hit=+word[k]===j,probe=hit&&k===5,z=hit&&!probe?2*(k+1)+j:j;
+   n[z]+=m[i]*p;
+   if(probe)checks+=m[i]*p;
+   else {let r=(a[i]+m[i])*p;b[z]+=r;age+=r}
+  }
+  m=n;a=b;
+ }
+ return [checks,age/h];
+}
+function calc(){
+ let h=+el('h').value,q=+el('q').value/100,c=+el('c').value;
+ el('ho').value=h;el('qo').value=fmt(100*q,2)+' %';el('co').value=fmt(c,2);
+ let [u,e]=observe(h,el('pattern').value,el('coin').value);
+ let no=q*(h+1)/2,loss=c*u+q*e,bound=optimum(h,q,c,24),best=optimum(h,q,c,h),numbers=[no,loss,bound,best];
+ const labels=['Без проверок','Автомат со случайным битом','Граница для 24 состояний','Оптимум с часами'];
+ el('stats').innerHTML=numbers.map((v,i)=>'<div class="stat"><span>'+labels[i]+'</span><div class="bar"><i style="width:'+100*v/Math.max(...numbers)+'%"></i></div><b>'+fmt(v,5)+'</b></div>').join('');
+ el('verdict').innerHTML=loss<bound-1e-9?'<b>Случайный бит даёт преимущество.</b> Потери как минимум на '+fmt(bound-loss)+' ниже, чем у любого детерминированного автомата с теми же 24 состояниями.':loss>no+1e-9?'<b>Проверки обходятся слишком дорого.</b> Без них потери меньше на '+fmt(loss-no)+'.':'<b>Строгое преимущество не установлено.</b> Эта стратегия не хуже отказа от проверок. Граница допускает более сильного конкурента.';
+ el('parts').textContent='В среднем проверок за историю — '+fmt(u,3)+'. Их стоимость — '+fmt(u*c)+'. Среднее число ошибок при условии, что сдвиг произошёл, — '+fmt(e,2)+'.';
+}
+for(let id of ['action','phase'])el(id).addEventListener('change',trace);
+for(let id of ['h','q','c','pattern','coin'])el(id).addEventListener('input',calc);
+el('restore').onclick=()=>{for(const [id,v] of Object.entries({h:256,q:1,c:.2,pattern:'001100',coin:'fair'}))el(id).value=v;calc()};
+trace();calc();
+</script></body></html>

@@ -1,0 +1,4 @@
+# Follow-up after inspecting outcomes.csv
+For the same full predictor in the main experiment compare an exogenous feeding apparatus (food payout side = mark at final port) and a responsive one (payout side = selected action). The port, field and route are unchanged. Compare the observation arrays with actions equal to predictions and then with actions inverted. This is a designed alternative, not a discovery about natural causes.
+
+With independent readout error of 0.1 on the payout-side record only (no other side channel such as reward in this noisy record), equal prior, compare exact majority errors and 100000 synthetic classification trials for 1,3,5,7,9 probes. Select the smallest odd count with *analytical* error under .01. Use a fresh system seed. Compare to stealth case when choice always equals nominal prediction. Prices are unchanged in the separate noiseless value calculation. These tests are exploratory.

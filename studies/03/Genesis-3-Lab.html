@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis 3 · Скрытая память</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b22;color:#e8f1f0;font:17px/1.53 system-ui}main{max-width:970px;margin:auto;padding:36px 5%}small,b{color:#8fdec8}small{letter-spacing:.14em}h1{font-size:clamp(28px,5vw,47px);line-height:1.13;margin:14px 0}p{max-width:750px}section{border-top:1px solid #41616a;margin-top:24px;padding-top:20px}.flex{display:flex;flex-wrap:wrap;gap:14px;align-items:end}select,button,input{display:block;font:inherit;border:0;border-radius:6px;padding:8px 12px;margin-top:6px;background:#def4ee;color:#12242b}button{background:#ffd18c;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}#cells{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0}.box{padding:9px 0;text-align:center;background:#284650;border-radius:5px;font:15px monospace}.pair{background:#8fdec8;color:#0c2b26}.seen{background:#8c662c;color:white}.hit{outline:2px solid #ff7560;outline-offset:-1px}#result{color:#ffd18c;font-size:1.2em}#range{width:100%;padding:0;accent-color:#ffd18c}#trail{display:block;overflow-wrap:anywhere;letter-spacing:2px;margin:10px 0}#detail{color:#c6d9df} @media(max-width:600px){#cells{grid-template-columns:repeat(4,1fr)}main{padding:24px 4%}}
+</style>
+<main><small>GENESIS / 03　•　ОДНА ИСТОРИЯ</small>
+<h1>Сколько шагов помнит мир?</h1>
+<p>Агент проверяет, достаточно ли последних четырёх команд для предсказания лампы. Есть одно исключение длиной пять бит. Вы знаете его, агент видит только команды и ответы. Выберите порядок опыта и двигайте ползунок.</p>
+<div class="flex"><label>Порядок команд<select id="order"><option value="repeat">Повторить полный цикл</option><option value="random">Случайная строка</option><option value="longer">Проверить и пятый бит</option></select></label><label>Исключение<select id="fault"></select></label><button id="roll">Новый жребий</button></div>
+<section><div class="flex"><b id="progress"></b><span id="seed"></span></div>
+<input aria-label="Число шагов" id="range" type="range" min="5" max="36" value="36">
+<code id="trail"></code><div class="flex"><button id="restart">К началу</button><button id="step">Ещё шаг</button><button id="end">До конца</button></div></section>
+<section><b id="pairs"></b><div id="cells"></div>В каждой ячейке — последние четыре команды. Синий — ещё нет опыта. Охра — проверен один предшествующий бит. Мятный — проверены оба. Контур отмечает место исключения.</section>
+<section><strong id="result"></strong><p id="detail"></p>
+<p>Сравните «Повторить полный цикл» и «Проверить и пятый бит» при 36 командах. В обоих случаях вы увидите все 16 четырёхбитных окончаний. Только второй план гарантированно сравнит их с разным прошлым.</p>
+<small>ОГРАНИЧЕНИЯ</small><p>Детерминированное правило, нет шума, одно исключение. Обычный ответ — последний бит. Исключение инвертирует его. Первые четыре шага — прогрев. Агенту не дано обычное правило. Наличие ещё более длинной памяти этот опыт исключить не может.</p></section></main>
+<script>
+const $=id=>document.getElementById(id), bits=(x,n)=>x.toString(2).padStart(n,'0')
+function db(n){
+ let a=Array(n+1).fill(0),out=''
+ function visit(t,p){if(t>n){if(n%p==0)out+=a.slice(1,p+1).join('');return}
+ a[t]=a[t-p];visit(t+1,p);if(!a[t-p]){a[t]=1;visit(t+1,t)}}
+ visit(1,1);return out
+}
+function analyze(w,f){
+ let states=Array.from({length:16},()=>new Map()),bad=false
+ for(let i=4;i<w.length;i++){let p=w.slice(i-4,i+1),s=parseInt(p,2)&15;
+ states[s].set(p[0],Number(p[4])^Number(p==f))}
+ for(let m of states)if(m.size==2&&m.get('1')!=m.get('0'))bad=true
+ return {states,bad,count:states.filter(m=>m.size==2).length}
+}
+let seed=3026
+function render(){
+ let x=seed, rnd=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x>>>31}
+ let a=db(4),b=db(5),t=+$('range').value,
+ w=({repeat:a+a+a.slice(0,4),random:Array.from({length:36},rnd).join(''),longer:b+b.slice(0,4)})[$('order').value].slice(0,t)
+ let f=$('fault').value,{states,bad,count}=analyze(w,f)
+ $('trail').textContent=w;$('progress').textContent=t+' / 36 команд';$('seed').textContent='Жребий '+seed
+ $('step').disabled=t==36
+ $('pairs').textContent='Сравнимых пар '+count+' из 16'
+ $('cells').innerHTML=states.map((m,i)=>'<div class="box '+(['','seen','pair'][m.size])+(bits(i,4)==f.slice(1)?' hit':'')+'">'+bits(i,4)+'</div>').join('')
+ $('result').textContent=bad?'Четырёх шагов недостаточно.':'Противоречий пока нет.'
+ let u=f.slice(1),m=states[parseInt(u,2)]
+ $('detail').textContent=bad?'Для 0'+u+' лампа дала '+m.get('0')+', для 1'+u+' — '+m.get('1')+'. Одинаковое окончание привело к разным ответам.':'Остаются совместимыми и короткое правило, и более длинное. Доля раскрываемых исключений при этом плане — '+(100*count/16).toFixed(2)+'%.'
+}
+for(let i=0;i<32;i++)$('fault').add(new Option(bits(i,5),bits(i,5)))
+$('fault').value='10101'
+$('range').oninput=$('order').onchange=$('fault').onchange=render
+$('roll').onclick=()=>{let [a,b]=crypto.getRandomValues(new Uint32Array(2));seed=a;$('fault').value=bits(b%32,5);render()}
+for(let id of ['step','restart','end'])$(id).onclick=()=>{$('range').value=id=='step'?+$('range').value+1:id=='end'?36:5;render()}
+render()
+</script></html>

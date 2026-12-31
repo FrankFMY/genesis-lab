@@ -1,0 +1,5 @@
+valid_tables 744
+input_triples 141705216
+observable_memory 140961960
+static_behaviour 743256
+errors 0

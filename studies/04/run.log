@@ -1,0 +1,42 @@
+1 8 -0.2916666666666667 -0.4583333333333333 -0.125 0.0390625
+18 368 -0.3888888888888889 -0.4177777777777778 -0.36 5.041163459179168e-86
+['cycle_event', 96, 1, 'all', 900, 456, 714, 0.9144444444444444]
+['cycle_event', 96, 2, 'all', 900, 700, 714, 1.6555555555555554]
+['cycle_event', 96, 6, 'all', 900, 700, 714, 2.097777777777778]
+['cycle_event', 160, 2, 'all', 900, 854, 749, 1.6566666666666667]
+['cycle_event', 224, 2, 'all', 900, 900, 750, 1.6566666666666667]
+['random_event', 96, 6, 'all', 900, 674, 692, 2.0044444444444443]
+['target_event', 96, 1, 'all', 900, 459, 711, 0.9011111111111111]
+['target_event', 96, 2, 'all', 900, 712, 711, 1.6366666666666667]
+['target_event', 96, 6, 'all', 900, 712, 711, 2.1755555555555555]
+['target_fixed', 96, 6, 'all', 900, 452, 700, 6]
+['target_now', 96, 6, 'all', 900, 81, 715, 5.943333333333333]
+Counter({('shared', 'world', False, 0, 1): 395, ('shared', 'meter', False, 1, 1): 355, ('long', 'world', True, 0, 0): 309, ('long', 'meter', True, 0, 0): 278, ('long', 'world', False, 1, 1): 86, ('long', 'meter', False, 1, 1): 77})
+Counter({(3, 3): 128})
+uniform one [433, 0, 467]
+uniform erase [900, 0, 0]
+uniform vote [900, 0, 0]
+positive one [494, 0, 404]
+positive erase [898, 0, 0]
+positive vote [900, 0, 0]
+one sample 900 288 750
+min frequency in final window 1
+imposed 0 750 587 587 2540
+imposed 1 750 750 750 2540
+free 1 300 300 300 2538
+imposed 0 750 587 587 1772
+imposed 1 750 750 750 1772
+free 1 300 300 300 1782
+test_catalog (__main__.Audit.test_catalog) ... ok
+test_contexts (__main__.Audit.test_contexts) ... ok
+test_direct (__main__.Audit.test_direct) ... ok
+test_full (__main__.Audit.test_full) ... ok
+test_guarantee (__main__.Audit.test_guarantee) ... ok
+test_hash_and_random (__main__.Audit.test_hash_and_random) ... ok
+test_rows (__main__.Audit.test_rows) ... ok
+test_shared (__main__.Audit.test_shared) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.549s
+
+OK

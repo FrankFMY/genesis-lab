@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Genesis 4 · Цена проверки</title>
+<style>
+*{box-sizing:border-box}body{background:#101b22;color:#e8f1f0;font:16px/1.5 system-ui;margin:auto;max-width:980px;padding:3vw}small,b{color:#8fdec8}small{letter-spacing:.13em}h1{font-size:clamp(28px,5vw,47px);line-height:1.1;margin:.4em 0}section{border-top:1px solid #41616a;margin-top:22px;padding-top:16px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}select,button{font:inherit;border:0;border-radius:6px;padding:9px 14px;background:#def4ee;color:#12242b;max-width:100%}button{background:#ffd18c;font-weight:bold;cursor:pointer}input[type=range]{width:100%;accent-color:#ffd18c}#truth{color:#ffd18c}h3{margin:0 0 6px;font-size:17px}p{max-width:760px}svg{display:block;width:100%;background:#1b303a;border-radius:5px;margin:6px 0}.note{font-size:14px;color:#b1c6ca}button:hover{background:#ffe5bd}label{cursor:pointer}.small{font-size:14px}strong{color:#ffd18c}
+</style>
+<small>GENESIS / 04　·　96 МИРОВ</small><h1>Когда потратить пробу?</h1>
+<p>Один прибор видит отклонения, но может ошибиться. Второй показывает физическое состояние и расходуется. Четыре агента исследуют один мир разными действиями. Прочитайте их вывод до раскрытия истины.</p>
+<div class="row"><select id="pick" aria-label="Номер мира"></select><button id="roll">Новый жребий</button><label><input id="show" type="checkbox"> Показать истину</label></div>
+<p id="truth"></p><div class="row"><b id="time"></b><button id="start">1</button><button id="middle">96</button><button id="end">224</button></div>
+<input type="range" min="1" max="224" value="96" aria-label="Шаг" id="range">
+<p class="note">Зелёные штрихи — отклонение от обычного сигнала. Оранжевые точки — контрольные пробы. При раскрытии вертикальная линия показывает момент изменения. Шкала всегда до 224.</p>
+<div id="cases"></div>
+<section><b>Как читать результат</b><p>«Точно» означает единственную модель в заданном наборе. В этих запусках истинная модель гарантированно находится внутри. «Сдвиг доказан» означает, что одна ошибка уже не объясняет историю. «Открыто» означает, что допустима и стабильность. При стабильности момент изменения не определён.</p>
+<p class="note">Это просмотр записанных опытов с новыми семенами. Жребий выбирает один из 96 готовых миров. У каждой стратегии свой маршрут. Целевой поиск при 224 шагах здесь продлён для сравнения. Эти примеры не входят в основной тест.</p></section>
+<script>
+const data=DATA_MARKER
+const $=s=>document.getElementById(s)
+const names=['Проверять при первой неоднозначности · 6 проб','Проверять через каждые 16 шагов · 6 проб','Беречь пробы до отклонения · 2 пробы','Цикл из 64 команд и проверка отклонений · 2 пробы']
+function render(){
+ let i=+$('pick').value,t=+$('range').value,see=$('show').checked
+ let [f,start,bad,src,spec,logs]=data[i]
+ $('time').textContent='Шаг '+t+' / 224'
+ $('truth').textContent=see?({none:'Стабильный мир',world:'Изменился сам процесс',meter:'Изменился основной прибор'}[src]+(src=='none'?'':' с шага '+start)+'. Разовая ошибка: '+(bad||'нет')+'.'):'Истина скрыта. Сравните, сколько версий осталось.'
+ $('cases').innerHTML=logs.map((log,j)=>{
+ let [a,y,z,n,k,d]=log[t-1]
+ let m=n==1?'Точно':d?'Сдвиг доказан':'Открыто'
+ let chart='<svg viewBox="0 0 896 40" aria-label="Хронология опыта">'
+ for(let s=0;s<t;s++){
+  if(log[s][1])chart+='<rect x="'+(s*4+1)+'" y="1" width="2.4" height="19" fill="#8fdec8"/>'
+  if(log[s][2]!=null)chart+='<circle cx="'+(s*4+2)+'" cy="31" r="2" fill="#ffd18c"/>'
+ }
+ if(see&&src!='none')chart+='<path d="M'+(start*4-2)+' 0v40" stroke="#fd7c71" stroke-width="2"/>'
+ return '<section><h3>'+names[j]+'</h3><b>'+m+'</b> · Версий '+n+' · Проб израсходовано '+k+chart+'</svg></section>'
+ }).join('')
+}
+for(let i=0;i<data.length;i++)$('pick').add(new Option('Мир '+(i+1),i))
+$('pick').value='48'
+$('pick').onchange=$('range').oninput=$('show').onchange=render
+$('roll').onclick=()=>{$('pick').value=Math.floor(Math.random()*data.length);$('show').checked=false;render()}
+for(let [n,v] of [['start',1],['middle',96],['end',224]])$(n).onclick=()=>{$('range').value=v;render()}
+render()
+</script></html>

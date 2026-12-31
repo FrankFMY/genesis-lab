@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis 6 · Петля и причина</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#152f36;font:16px/1.49 system-ui,sans-serif;--ink:#152f36;--blue:#2456cd;--orange:#ba4218;--green:#006553;--line:#d6d9d3}main{max-width:1070px;margin:auto;padding:28px 24px 60px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--ink);padding-bottom:16px}.small,label,output,.big,button,.mono,input,select{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}header b{letter-spacing:.08em}.small{font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1.2px}.blue{color:var(--blue)}.mark{display:inline-block;width:36px;height:13px;background:repeating-linear-gradient(110deg,var(--blue) 0px 4px,transparent 4px 6px);vertical-align:-1px;margin-right:8px}h1{font-size:clamp(34px,6.1vw,65px);line-height:1.04;letter-spacing:-.05em;max-width:830px;margin:32px 0 16px}h2{font-size:clamp(23px,3vw,32px);line-height:1.15;letter-spacing:-.035em;margin:8px 0 14px}p{margin:0 0 15px;max-width:850px}.lead{font-size:18px;color:#425b60;max-width:780px}section{padding:26px;background:#fffefa;border:1px solid var(--line);border-radius:14px;margin:22px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}.dual{grid-template-columns:1fr 1fr}.label,label{display:block;font-size:13px;font-weight:600}select,button,input[type=text]{background:white;border:1px solid #9faeaa;border-radius:6px;color:var(--ink);font-size:15px;min-height:42px;padding:8px;cursor:pointer}select,input{width:100%;margin-top:7px;min-width:0}button:hover,select:hover{border-color:var(--blue);color:var(--blue)}button{font-size:13px}.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}.dark{border-radius:9px;background:var(--ink);padding:16px;color:#f8f6e8}.trail{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.node{background:#304c51;min-width:44px;padding:6px;border-radius:5px;text-align:center;font-size:14px}.node i{display:block;font-style:normal;font-size:11px;color:#bed3d9}.node.ok{background:#9befcf;color:var(--ink)}.node.ok i,.node.bad i{color:#33535a}.node.bad{background:#ffa37f;color:var(--ink)}.dark p{margin:0;font-size:14px}.note{font-size:14px;color:#496365}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 0;gap:10px;border-bottom:1px solid var(--line);margin-bottom:14px}.big{font-size:clamp(19px,3.2vw,33px);letter-spacing:-.06em;line-height:1.35;font-weight:bold}.box{background:#eef2fa;color:#142f65;padding:16px;border-radius:8px;margin:16px 0;font-size:15px}.box p:last-child,section p:last-child{margin-bottom:0}details{margin-top:16px}summary{cursor:pointer;font-weight:600;margin-bottom:12px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{border-bottom:1px solid var(--line);padding:9px 5px}input[type=range]{accent-color:var(--blue);cursor:pointer}output{color:var(--blue);float:right}.barwrap{display:grid;grid-template-columns:45px 1fr 65px;align-items:center;gap:10px;margin:10px 0}.barwrap i{height:15px;border-radius:3px;background:var(--blue)}.barwrap b{text-align:right;font-size:14px}footer{font-size:13px;color:#52666b}input[type=text]{text-transform:uppercase;cursor:text}#law{max-width:100%}.selectlaw{min-width:0}#implication{font-weight:550}
+@media(max-width:680px){main{padding:18px 10px 38px}section{padding:16px 13px}.grid,.dual{grid-template-columns:1fr;gap:11px}.cards .note{font-size:12px}.small{font-size:10px}.lead{font-size:16px}td,th{font-size:12px}.cards{gap:7px}.node{min-width:40px}.dark{padding:12px}.btns button{font-size:12px}.row button{margin-bottom:6px}}
+</style></head>
+<body><main>
+<header><div><i class="mark"></i><b>GENESIS</b> <span class="mono">/ 06</span></div><div class="small">Эксперименты · 30.12.2026</div></header>
+<h1>Единственное решение. Бесконечный цикл.</h1>
+<p class="lead">Может ли система иметь единственное согласованное состояние и никогда в него не попасть? Начните с примера Лугано. Затем поменяйте только порядок обновлений.</p>
+<section><span class="small blue">01 / Три участника</span><h2>Как выйти из цикла</h2>
+<p>Биты A, B и C обновляются по одному и тому же закону. Можно изменить все биты одновременно или пересчитывать по одному, сохраняя последние значения остальных. Вторая процедура тратит больше отдельных операций.</p>
+<div class="grid">
+<label class="selectlaw">Закон <select id="law"></select></label>
+<label>Старт в порядке ABC<select id="initial"></select></label>
+<label>Порядок обновления<input id="word" type="text" value="ABACABA" maxlength="24" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="btns"><button id="seven">ABACABA</button><button id="six">ABCABC</button><button id="short">ABACAB</button><button id="find">Найти контрпример</button><button id="restore">Начальный пример</button></div>
+<div class="dark">
+<div class="small">Все одновременно</div>
+<div id="all" class="trail"></div>
+<p id="allnote"></p>
+<div class="small" style="border-top:1px solid #496369;padding-top:16px;margin-top:16px">По одному в выбранном порядке</div>
+<div id="one" class="trail"></div><p id="onenote"></p>
+</div>
+<div class="cards">
+<div><div id="root" class="big blue"></div><div class="note">Решение для этого закона</div></div>
+<div><div id="good" class="big"></div><div class="note">Законов с успехом из всех стартов</div></div>
+<div><div id="miss" class="big"></div><div class="note">Неудачных стартов из 5 952</div></div>
+</div>
+<p class="note">Счётчики относятся к последовательному порядку. Зелёный цвет означает решение. Оранжевый отмечает возврат в цикл при одновременном обновлении.</p>
+<p id="implication" aria-live="polite"></p>
+<details><summary>Посмотреть таблицу закона и условия</summary>
+<table><thead><tr><th>Текущие биты</th><th>Следующие биты</th><th>Совпадение</th></tr></thead><tbody id="mapping"></tbody></table>
+<p class="note" style="margin-top:12px">Каталог содержит все 744 детерминированных закона, согласованных при любых разрешённых местных операциях. Первые 680 допускают первого участника. У остальных 64 его нет. Таблица здесь применяется с локальным копированием. Остальные локальные операции после композиции тоже дают одну из таблиц каталога.</p></details>
+</section>
+<section><span class="small blue">02 / Независимость настройки</span><h2>Как обычный порядок имитирует необычный</h2>
+<p>Разыгрываем одну из трёх настроек. Нужно правильно ответить сразу за всех. В схеме с первым участником можно выбрать, на какой из трёх настроек проиграть. Поэтому важнее всего частота самой редкой настройки.</p>
+<div class="grid dual">
+<div><label>Вероятность повторить бит <output id="ro"></output><input id="r" type="range" min="5" max="95" step="1" value="75"></label>
+<p class="note">Источник симметричен. В каждой тройке берём позицию отличающегося бита. Три одинаковых пропускаем до эксперимента.</p>
+<label>Что считывать<select id="source"><option value="raw">Сами биты</option><option value="delta">Изменения соседних битов</option></select></label>
+</div>
+<div id="bars" class="mono"></div>
+</div>
+<div class="cards">
+<div><div id="limit" class="big"></div><div class="note">Достижимо обычной схемой</div></div>
+<div><div id="mistake" class="big blue"></div><div class="note">Шанс ложного вывода за 120 раундов</div></div>
+<div><div id="price" class="big"></div><div class="note">В среднем битов на настройку</div></div>
+</div>
+<p class="note">Наивный тест ошибочно предполагает равные шансы и принимает 96 побед из 120 за свидетельство нарушения. Расчёт точен для указанного источника и лучшей обычной стратегии. Цена в пределе длинной серии.</p>
+<div class="box"><p id="risk"></p></div>
+<details><summary>Почему переходы помогают</summary><p>У выбранной модели каждое решение сменить бит или сохранить его независимо от предыдущих решений. В тройке таких решений, если она неоднородна, все три положения отличающегося бита равноправны. Для произвольного физического шума такой гарантии нет.</p></details>
+</section>
+<section><span class="small blue">03 / Скрытая подсказка</span><h2>Если сами настройки идеально равномерны</h2>
+<label>Желаемая вероятность победы обычной схемы <output id="so"></output><input id="success" type="range" min="0" max="1000" value="1000"></label>
+<div class="cards">
+<div><div id="info" class="big blue"></div><div class="note">Бит взаимной информации</div></div>
+<div><div id="er" class="big"></div><div class="note">Вероятность ошибки</div></div>
+<div><div id="expected" class="big"></div><div class="note">В среднем побед из 120</div></div>
+</div>
+<p>Если скрытой переменной заранее известно, какой настройки точно не будет, первый участник может выстроить схему, проигрывающую только на ней. В видимом журнале всё может выглядеть идеально. Ползунок показывает минимальную взаимную информацию для заданного результата в этой модели.</p>
+<p class="note">При идеальной подсказке значение равно log₂(3/2). Это мера зависимости, а не физическая длина одного сообщения. Она не устанавливает направление передачи информации.</p>
+</section>
+<footer>Genesis 6.0 · Расчёты выполняются локально. Порядок вычисления модели и физический порядок событий — разные вопросы. Лаборатория не посылает сигналы в прошлое.</footer></main>
+<script>
+const laws=DATA_LAWS, el=id=>document.getElementById(id),fmt=(x,k=2)=>x.toFixed(k).replace('.',','),pct=(x,k=2)=>fmt(100*x,k)+'%',abc=i=>[0,1,2].map(j=>(i>>j)&1).join('');
+el('law').innerHTML=laws.map((_,j)=>'<option value="'+j+'">'+(j===698?'№ 698 · Лугано':'№ '+j+' · '+(j<680?'есть первый':'нет первого'))+'</option>').join('');
+el('initial').innerHTML=Array.from({length:8},(_,x)=>'<option value="'+x+'">'+abc(x)+'</option>').join('');
+const change=(w,x,i)=>x^((x^w[x])&(1<<i));
+function audit(word){
+ let good=0,bad=0,example=null;
+ for(let j=0;j<744;j++){
+  const w=laws[j];let ok=true;
+  for(let start=0;start<8;start++){
+   let x=start;
+   for(const c of word)x=change(w,x,'ABC'.indexOf(c));
+   if(x!==w[x]){bad++;ok=false;if(!example)example=[j,start]}
+  }
+  good+=+ok;
+ }
+ return {good,bad,example}
+}
+const cell=(x,name,color)=>'<span class="mono node '+color+'"><i>'+name+'</i>'+abc(x)+'</span>';
+function show(find=false){
+ let word=el('word').value.toUpperCase().replace(/[^ABC]/g,'').slice(0,24);
+ el('word').value=word;
+ let a=audit(word);
+ if(find&&a.example){el('law').value=a.example[0];el('initial').value=a.example[1]}
+ let w=laws[+el('law').value],x=+el('initial').value,root=w.findIndex((v,i)=>v===i);
+ let obs=[],seen=new Map();
+ while(!seen.has(x)){seen.set(x,obs.length);obs.push(x);x=w[x]}
+ let period=obs.length-seen.get(x);
+ if(period>1)obs.push(x);
+ el('all').innerHTML=obs.map((v,i)=>cell(v,i?'×3':'старт',v===root?'ok':period>1&&i>=seen.get(x)?'bad':'')).join('');
+ el('allnote').textContent=period===1?'Система пришла к решению.':'Цикл длины '+period+'. Повторение прежнего действия не приведёт к решению.';
+ x=+el('initial').value;
+ let trail=cell(x,'старт',x===root?'ok':'');
+ for(const c of word){x=change(w,x,'ABC'.indexOf(c));trail+=cell(x,c,x===root?'ok':'')}
+ el('one').innerHTML=trail;
+ el('onenote').textContent=x===root?'После этой последовательности состояние согласовано.':'После последней команды результат всё ещё отличается от решения.';
+ el('root').textContent=abc(root);el('good').textContent=a.good+' / 744';el('miss').textContent=a.bad;
+ el('implication').textContent=a.bad?'Для этого порядка есть контрпример. Кнопка выше выберет первый из каталога.':'Для всех законов и всех стартов получено решение. Семь букв — минимальная длина универсальной последовательности.';
+ el('mapping').innerHTML=w.map((v,j)=>'<tr><td class="mono">'+abc(j)+'</td><td class="mono">'+abc(v)+'</td><td>'+(v===j?'Да':'—')+'</td></tr>').join('');
+}
+function tail(p){
+ let v=1,out=0;
+ for(let k=0;k<=120;k++){
+  if(k>=96)out+=v*Math.pow(p,k)*Math.pow(1-p,120-k);
+  v*= (120-k)/(k+1)
+ }
+ return Math.min(out,1)
+}
+function noise(){
+ let r=el('r').value/100,raw=el('source').value==='raw',p=raw?[r/(1+r),(1-r)/(1+r),r/(1+r)]:[1/3,1/3,1/3],s=1-Math.min(...p);
+ el('ro').value=pct(r,0);el('bars').innerHTML=p.map((v,i)=>'<div class="barwrap"><span>'+abc(1<<i)+'</span><i style="width:'+100*v+'%"></i><b>'+pct(v,1)+'</b></div>').join('');
+ el('limit').textContent=pct(s);el('mistake').textContent=pct(tail(s),3);el('price').textContent=fmt(raw?3/(1-r*r):1/(r*(1-r)));
+ el('risk').textContent=s>2/3+1e-10?'Даже при равной доле нулей и единиц положения в тройке неравновероятны. Граница 2/3 неприменима.':'Три настройки равновероятны. Граница 2/3 действует при отсутствии у устройства предварительной информации о текущей настройке.';
+}
+function leak(){
+ const d=(1-el('success').value/1000)/3,term=x=>x>0?x*Math.log2(x):0;
+ el('so').value=pct(1-d);el('er').textContent=pct(d);el('expected').textContent=fmt(120*(1-d),1);
+ el('info').textContent=fmt(Math.max(0,Math.log2(3)+term(d)+term(1-d)-(1-d)),5)
+}
+function restore(){el('law').value=698;el('initial').value=1;el('word').value='ABACABA';show()}
+el('restore').onclick=restore;el('find').onclick=()=>show(true);
+for(const [id,v] of [['seven','ABACABA'],['short','ABACAB'],['six','ABCABC']])el(id).onclick=()=>{el('word').value=v;show()};
+for(const x of ['word','law','initial'])el(x).addEventListener('input',()=>show());
+el('r').addEventListener('input',noise);el('source').addEventListener('change',noise);el('success').addEventListener('input',leak);
+restore();noise();leak();
+</script></body></html>

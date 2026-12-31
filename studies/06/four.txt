@@ -1,0 +1,6 @@
+root zero 346359 all 5541744
+12 tested 29525 rejected 29525 witnesses 55
+13 tested 88574 rejected 88574 witnesses 78
+14 tested 265721 rejected 265721 witnesses 98
+PASS ABACABADABACABA
+15 tested 92976 rejected 92975 witnesses 98

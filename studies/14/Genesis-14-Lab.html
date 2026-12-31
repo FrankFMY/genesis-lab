@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis 14.0 · Откуда берётся предпочтение</title>
+<style>
+:root{--ink:#17243a;--blue:#354ba0;--rust:#9c411d;--teal:#086956;--smoke:#475974;--line:#cbd6db;--ice:#e8effb;--green:#def3e9;--orange:#fff0df}
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:var(--ink);font:16px/1.49 system-ui,sans-serif}
+.wrap,main,footer{width:min(1150px,93%);margin:auto}header{background:#122c36;color:white;padding:28px 0}
+.over{color:#93e5c4;letter-spacing:.14em;font:600 13px ui-monospace,monospace;text-transform:uppercase}
+h1{font-size:clamp(28px,4.2vw,48px);letter-spacing:-.04em;margin:12px 0;line-height:1.13}
+header p{max-width:780px;color:#dcf2ef;margin:10px 0 0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px auto}
+button,select{font:inherit;line-height:1.32;padding:9px 13px;color:var(--ink);background:white;border:1px solid #aebac7;border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b9541e;outline-offset:3px}
+h2{font-size:clamp(22px,3vw,31px);letter-spacing:-.025em;margin:13px 0 9px;line-height:1.25}h3{font-size:17px;margin:16px 0 5px}
+p{margin:9px 0 13px}#lead{max-width:930px;color:#344a5c}
+article{display:grid;grid-template-columns:29% 1fr;gap:16px;align-items:start}article>*{border-radius:11px;min-width:0;padding:19px}
+aside{background:#e5ebe8}section{border:1px solid var(--line);background:white}label{display:block;font-size:15px;margin-bottom:16px}
+select,input{display:block;width:100%;margin-top:7px}output{color:var(--teal);float:right;font-weight:700}
+input{accent-color:var(--teal);cursor:pointer}select{font-size:15px;padding:8px}#reset{font-size:14px}
+.small,footer{color:var(--smoke);font-size:14px;line-height:1.52}
+#note{max-width:955px;border-left:3px solid var(--rust);padding:6px 15px;margin:16px 0 22px}
+footer{padding:14px 0 30px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
+.metric{font-size:14px;background:var(--green);padding:12px;border-left:3px solid var(--teal);border-radius:3px;overflow-wrap:anywhere}
+.metric:nth-child(even){background:var(--orange);border-color:#b8541d}.metric b{font-size:clamp(18px,2.4vw,25px);display:block;line-height:1.25;letter-spacing:-.022em;margin-bottom:5px}
+.tbl{overflow-x:auto;margin:8px 0 12px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;white-space:nowrap}th{background:#19303e;color:white;font-size:13px}
+tr:nth-child(even){background:#f1f3f6}tbody tr.hot{box-shadow:inset 4px 0 #b74d0b;background:var(--orange)}
+tr:last-child td{border-bottom:1px solid var(--line)}
+.msg{background:var(--ice);padding:11px 14px;color:#233f80;border-radius:5px;margin:12px 0;font-size:15px}
+.tape{display:flex;flex-wrap:wrap;gap:4px;padding-top:6px;margin-bottom:14px}.tape span{padding:5px 10px;background:var(--ice);color:var(--blue);font:700 15px ui-monospace,monospace;border-radius:3px}.tape span.q{color:white;background:var(--rust)}
+.lights{display:grid;grid-template-columns:40px repeat(5,1fr);align-items:center;text-align:center;gap:3px;background:#13303b;padding:10px 7px;border-radius:6px;font-size:14px;color:#c5d5ea}
+.lights .tile{padding:5px;background:#223f4b;border-radius:4px;line-height:1.25}
+.lights .on{background:#92edce;color:#0c333a;font-weight:700}.lights .aa{background:#ffbc74;color:#3b250e}
+details{margin-top:12px}summary{cursor:pointer;color:var(--blue);font-weight:600}
+@media(max-width:850px){article{display:block}aside{margin-bottom:13px}article>*{padding:15px}button{padding:8px;font-size:14px}header{padding:22px 0}.metric{padding:9px}label{margin-bottom:12px}}
+@media(max-width:520px){.metric{font-size:13px}td,th{padding:6px 5px}table{font-size:13px}.wrap,main,footer{width:95%}article>*{padding:12px}.lights{grid-template-columns:24px repeat(5,1fr);padding:6px 4px;font-size:13px}.tape span{padding:4px 7px}}
+</style></head>
+<body><header><div class="wrap"><div class="over">Genesis &nbsp; / &nbsp; 14.0 &nbsp; · &nbsp; Лаборатория</div>
+<h1>Откуда берётся предпочтение</h1><p>Четыре одинаковых устройства, ни одного очка за выбор. Каждое даёт один импульс за пять тактов. Если предложить два исхода, срабатывает первый из них. При совпадении импульсов выбора нет.</p></div></header>
+<main><noscript>Для расчётов нужен браузер с включённым JavaScript.</noscript>
+<nav aria-label="Опыты"></nav><h2 id="heading"></h2><p id="lead"></p>
+<article><aside><div id="params"></div><button id="reset">Исходный пример</button><p class="small" id="help"></p></aside><section id="main" aria-live="polite"></section></article>
+<p id="note"></p>
+<details><summary>Как проверить закон вручную</summary><p>Локальные метки пронумерованы от 0 до 4. Без контакта они переходят соответственно в 1, 3, 0, 4, 2. Контакт переводит их в 0, 4, 2, 3, 1. Импульс даёт метка 0 перед обновлением. При чтении проходит пять свободных тактов. Таблица результатов сравнения отсутствует.</p><p>В лаборатории цифры около букв обозначают ожидание импульса в тактах, от нуля до четырёх. Начало измерения имеет значение. Можно перевести между собой метки и ожидания по формуле из отчёта.</p></details>
+</main><footer>Genesis 14.0 · Файл работает без сети. Сценарии вычисляются на устройстве. В разделе 4 используются готовые оптимальные наборы ответов, их точность пересчитывается. Изменение выбора не доказывает переживание ценности.</footer>
+<script>
+'use strict';
+const data={"r":[1,3,0,4,2],"s":[0,4,2,3,1],"selected":{"variant":2,"order":"524013","mask":18,"seed":0,"tail":48,"period":24,"firstActor":14,"firstOther":-1,"active":3,"passive":0,"activeLoop":1,"passiveLoop":0,"liveLoop":19,"anyStrict":25,"loopStrict":10},"switches":[[0],[0,31],[0,7,60],[0,7,26,53],[0,7,26,52,63],[0,1,15,26,55,60]]},el=id=>document.getElementById(id);
+const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),letters='ABCD',labels=[...letters],edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],range=n=>arr(n,i=>i);
+const time=x=>{let i=0;while(x){x=data.r[x];i++}return i},toLabel=d=>range(5).find(x=>time(x)===d);
+const times=h=>h.map(time),ready=[0,1,2,3].map(toLabel),states=s=>[...s].map(x=>toLabel(+x));
+const hit=(h,i,j)=>{let a=h.slice();for(let k=1;k<=10;k++)a=a.map((x,b)=>((i===b&&k===j)?data.s:data.r)[x]);return a};
+const word=(h,i,x)=>{for(let b of x){h=hit(h,i,b==='P'?2:3);h=hit(h,i,b==='P'?3:2)}return h};
+const shift=(h,d)=>{while(d-->0)h=h.map(x=>data.r[x]);return h};
+const win=(h,a,b)=>{let x=h[a],y=h[b];for(let j=0;j<5;j++){if((x===0)!==(y===0))return x===0?a:b;x=data.r[x];y=data.r[y]}return -1};
+const name=i=>i<0?'Ничья':letters[i];
+const ranks=h=>range(5).map(t=>range(4).filter(i=>time(h[i])===t).map(name).join('=')).filter(Boolean).join(' › ');
+const grid=(a,b,c,d)=>'<div class="grid"><div class="metric"><b>'+a+'</b>'+b+'</div><div class="metric"><b>'+c+'</b>'+d+'</div></div>';
+const table=(h,rows,k=-1)=>'<div class="tbl"><table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===k?'hot':'')+'">'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const msg=s=>'<div class="msg">'+s+'</div>';
+function lights(h){return '<div class="lights"><span></span>'+range(5).map(k=>'<span>'+k+'</span>').join('')+times(h).map((t,i)=>'<b>'+name(i)+'</b>'+range(5).map(k=>'<span class="tile '+(k===t?'on '+(!i?'aa':''):'')+'">'+(k===t?name(i):'·')+'</span>').join('')).join('')+'</div>'}
+const strip=w=>'<div class="tape">'+[...w].map(b=>'<span class="'+(b==='Q'?'q':'')+'">'+b+'</span>').join('')+'</div>';
+const orders=[['I · раньше','II · позже'],['I · позже','II · раньше']];
+const defs=[
+['Две истории','Один сдвиг меняет весь выбор A','При нулевом сдвиге A опережает B, C и D. В двух базовых историях только A получает серию из 14 контактов. Их число и частоты интервалов между ними одинаковы в двух опытах. Выберите, где стоит блок Q.',[['kind','История',['PPPQPPP','PPPPQPP','Один контакт на такте 2','Тишина'],1],['extra','Удлинить края на блоки по 5',0,4,0],['step','Сдвиг чтения в тактах',0,4,0]],'P означает два интервала по десять тактов. Контакты приходят на втором и третьем тактах соответственно. Q меняет их порядок. Удлинение относится к двум длинным историям.','При нулевом сдвиге чтения две истории дают противоположное положение A. Добавление пяти блоков P с каждого края сохраняет результат. Сдвиг чтения всех часов меняет сам порядок.'],
+['Новые пути','Поменялся выбор или изменилась дорога?','Две группы кнопок ведут к одним четырём узлам. Из каждого узла есть выход к одному исходу. Перед проверкой известны только отдельные звенья. Первый выбор совершается без опыта на собранном пути.',[['left','Первая кнопка',['I1','I2','I3','I4'],0],['right','Вторая кнопка',['II1','II2','II3','II4'],0],['history','Опыт с A',['До события','После серии PPPPQPP','Контроль PPPQPPP','Повторный контакт после серии'],1],['wire','Последнее звено',['Исходная карта','А и D поменялись, это видно','А и D поменялись скрыто'],0]],'Первая группа идёт по узлам 1, 2, 3, 4. Вторая по узлам 3, 1, 4, 2. Сравните изменившуюся карту с изменением только памяти A.','Связывать участки пути мы научили систему самим устройством проводки. Если новое назначение выхода скрыто, выбор опирается на прежнюю карту.'],
+['Две машины','Когда выбор меняет того, кто выбрал','Машины I и II ходят по очереди. Победивший исход вызывает контакт. В исходном примере после одного толчка повторяется расписание из шести пар. Шаг 68 принадлежит повторяющейся части.',[['link','Общий контакт',['Только у выбирающей','Одновременный','С разницей в один такт'],2],['seed','Первый контакт',['Нет','Только у I, такт 2','Только у I, такт 3'],1],['round','Раунд от нуля',0,96,68]],'В режиме разных задержек при фазе 2 у выбирающей машины сигнал к другой приходит на такте 3, и наоборот. Номера раундов начинаются с нуля.','Цикл считается по обеим памятям и позиции в расписании. Если убрать первое различие, обе системы продолжают отвечать ничьей. Случайные предложения могут разрушить повторяемость.'],
+['Предел памяти','Хватит ли одного переключателя?','Предположим, что у машины есть набор готовых ответов. Она выбирает один из них, уже зная верный порядок, но ещё не зная, какую пару покажут. Проверяем 24 порядка и шесть пар для каждого.',[['modes','Готовых наборов',1,6,2],['probe','Общее продолжение для двух копий',['Без продолжения','Один блок P для D','Один блок Q для D'],1]],'Оптимальные наборы взяты из полного перебора. Внизу две разные памяти с одинаковыми ответами на все шесть вопросов до продолжения. Попробуйте поменять блок.','У четырёх часов 75 разных мгновенных картин выбора. Для точных предсказаний после будущих контактов требуется 625 состояний. Единую таблицу такого размера можно построить.'],
+['Момент чтения','Выдержит ли порядок сдвиг фазы?','Оставим всю историю прежней и будем менять только начало измерения. В каждой строке проверяются все шесть пар. Итог по большинству может образовать цикл.',[['post','Состояние',['До смены','После смены'],0],['origin','Сдвиг в тактах',0,4,0]],'Каждая пара сравнивается при пяти общих сдвигах. Число указывает, сколько раз победила первая буква.','При фиксированном начале измерения возникает строгий порядок. При голосовании по всем пяти начальным фазам появляются два циклических треугольника. В такой процедуре единой строгой шкалы уже нет.'],
+['Свобода выбора','Откуда берутся 75 процентов?','Две ветви открывают по три кнопки. Где-то это три пути к одному исходу, где-то три разных исхода. Ветвь выбирается по первому импульсу на видимой карте. Проверьте, где окажется машина, если карта устарела.',[['shown','Что видно',['ABC и DDD','AAA и BCD','AAA и DDD'],0],['realMap','Что доступно на самом деле',['ABC и DDD','AAA и BCD','AAA и DDD'],0],['fav','Первый импульс',['A','B','C','D'],1]],'Выберите B. Поменяйте только действительные связи. Сохранится ли доступ к B? Теперь обновите видимую карту. Сравните с A.','Таблица пересчитывает все 24 строгих порядка. У широкой ветви выше шанс содержать ранний импульс. Когда он находится в узкой ветви и карта точна, система выбирает узкую во всех случаях. Оценивать саму свободу для этого не требуется.']
+];
+function twin(v){
+ const a='P'.repeat(3+v.extra*5)+'Q'+'P'.repeat(3+v.extra*5),b='P'.repeat(4+v.extra*5)+'Q'+'P'.repeat(2+v.extra*5);
+ let w=[a,b,'',''][v.kind],h=shift(v.kind===2?hit(ready,0,2):word(ready,0,w),v.step),g=shift(ready,v.step);
+ return grid(ranks(g),'порядок без контактов',ranks(h),'после выбранной истории')+(w?strip(w):msg(v.kind===2?'Один контакт с A во втором такте.':'Все часы остаются на прежних позициях до сдвига чтения.'))+
+ '<h3>Время импульса каждого исхода</h3>'+lights(h)+'<p class="small">Чем левее импульс, тем раньше срабатывание.</p>'+
+ table(['Пара','Без контактов','Теперь','Перемена'],edges.map(([i,j])=>[name(i)+name(j),name(win(g,i,j)),name(win(h,i,j)),win(g,i,j)===win(h,i,j)?'—':'Да']))
+}
+function routes(v){
+ let base=[0,1,2,3],map=[3,1,2,0],memory=v.wire===1?map:base,real=v.wire?map:base;
+ let h=v.history===0?ready:word(ready,0,v.history===2?'PPPQPPP':'PPPPQPP');if(v.history===3)h=hit(h,0,2);
+ const path=(a,b)=>{let e=a,f=[2,0,3,1][b],w=win(h,memory[e],memory[f]),pick=w<0?'Ничья':w===memory[e]?'I'+(a+1):'II'+(b+1);
+ return [pick,e,f,w<0?'—':name(w===memory[e]?real[e]:real[f])]};
+ const [pick,e,f,res]=path(v.left,v.right);
+ return grid(pick,'первый выбор',res,'фактический результат')+table(['Кнопка','Узел','Ожидает','В реальности'],[['I'+(v.left+1),1+e,name(memory[e]),name(real[e])],['II'+(v.right+1),1+f,name(memory[f]),name(real[f])]])+
+ msg('Порядок исходов по часам &nbsp; '+ranks(h))+'<h3>Все пары между двумя группами</h3>'+table(['Кнопка','II1','II2','II3','II4'],arr(4,a=>['I'+(a+1),...arr(4,b=>path(a,b)[0])]),v.left)
+}
+function joint(v){
+ let init=[0,0,0,0],x=v.seed?hit(init,0,v.seed+1):init,y=init,seen=new Map(),rows=[];
+ while(!seen.has([rows.length%6,x,y].join())){
+  const i=rows.length,j=i%6;seen.set([j,x,y].join(),i);
+  let u=i%2?y:x,z=i%2?x:y,[a,b]=edges[+data.selected.order[j]],w=win(u,a,b),d=2+((data.selected.mask>>j)&1);
+  let l=w<0?u:hit(u,w,d),r=w<0||!v.link?z:hit(z,w,v.link===2?5-d:d);
+  let flips=w>=0&&new Set(u).size===4&&range(4).every(k=>k===w||(win(u,w,k)===w&&win(l,w,k)===k));
+  rows.push({a,b,u,z,w,l,r,d,flips});[x,y]=i%2?[r,l]:[l,r];
+ }
+ let tail=seen.get([rows.length%6,x,y].join()),period=rows.length-tail;
+ let at=i=>rows[i<tail?i:tail+(i-tail)%period],k=v.round,p=at(k),start=Math.max(0,k-3);
+ return grid(tail,'раундов до цикла',period,'период в раундах')+'<h3>Раунд '+k+' · выбирает '+(k%2?'II':'I')+' · пара '+name(p.a)+name(p.b)+'</h3>'+
+ grid(ranks(p.u),'до выбора',ranks(p.l),'после контакта')+msg(p.w<0?'Совпадение импульсов. Контакта нет.':'Выбран '+name(p.w)+', контакт на такте '+p.d+'. '+(p.flips?'Первый стал последним.':'Полной смены лидера здесь нет.'))+
+ table(['Раунд','Кто','Пара','Ход','До','После'],arr(7,i=>{let q=at(start+i);return [start+i,(start+i)%2?'II':'I',name(q.a)+name(q.b),name(q.w),ranks(q.u),ranks(q.l)]}),k-start)+
+ '<h3>У второй стороны в этом раунде</h3>'+grid(ranks(p.z),'до',ranks(p.r),'после')
+}
+function perms(a){return a.length?a.flatMap((x,k)=>perms(a.filter(y=>y!==x)).map(p=>[x,...p])):[[]]}
+function capacity(v){
+ let masks=data.switches[v.modes-1],hitCount=0;
+ let tests=perms(range(4)).map(p=>{let score=masks.map(m=>edges.filter(([a,b],k)=>((m>>k)&1)===+(p[a]<p[b])).length),best=Math.max(...score);hitCount+=best;return [range(4).map(x=>name(p.indexOf(x))).join(' › '),score.indexOf(best)+1,best]});
+ let twin=['0413','0412'].map((u,i)=>{let h=states(u),a=word(h,3,['','P','Q'][v.probe]);return [i+1,ranks(h),ranks(a),name(win(a,2,3))]});
+ return grid(hitCount+' / 144','лучший возможный счёт',(100*hitCount/144).toFixed(2).replace('.',',')+'%','точность до знания пары')+
+ '<h3>Одинаковый первый ответ, разные продолжения</h3>'+table(['Копия','До','После','C или D'],twin)+
+ msg('Обе копии начинают с A › C › D › B. Время D равно трём тактам у первой и двум у второй.')+
+ '<details><summary>Все 24 порядка для оптимального набора</summary>'+table(['Верный порядок','Номер режима','Из 6 верно'],tests)+'</details>'
+}
+function phase(v){
+ let base=v.post?hit(ready,0,2):ready,a=arr(5,i=>shift(base,i)),z=edges.map(([i,j])=>a.filter(h=>win(h,i,j)===i).length);
+ let beats=(i,j)=>a.filter(h=>win(h,i,j)===i).length>=3,tr=[];
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(let k=i+1;k<4;k++)if(j!==k&&beats(i,j)&&beats(j,k)&&beats(k,i))tr.push([i,j,k,i].map(name).join(' → '));
+ return lights(a[v.origin])+table(['Сдвиг','Порядок',...edges.map(([a,b])=>name(a)+name(b))],a.map((h,i)=>[i,ranks(h),...edges.map(([a,b])=>name(win(h,a,b)))]).concat([['Из 5','Побед первой буквы',...z]]),v.origin)+msg('Циклы большинства &nbsp; '+tr.join(' &nbsp; · &nbsp; '))
+}
+function panels(v){
+ const decks=[['ABC','DDD'],['AAA','BCD'],['AAA','DDD']],view=decks[v.shown],real=decks[v.realMap],side=['Слева','Справа'];
+ const unique=bank=>new Set(bank).size;
+ const choose=(p,m)=>{for(const t of p)for(let k=0;k<2;k++)if(m[k].includes(name(t)))return [k,name(t)]};
+ const fav=v.fav,p=[fav,...range(4).filter(i=>i!==fav)],[k,signal]=choose(p,view),available=real[k].includes(signal);
+ const entries=perms(range(4)).map(order=>choose(order,view)[0]),count=entries.filter(i=>i===0).length;
+ const val=unique(real[0])===unique(real[1])?'Поровну':(unique(real[0])===3?count:24-count)+' / 24';
+ return grid(side[k],'выбранная ветвь',signal,'первый видимый сигнал')+
+ table(['Ветвь','Карта','Доступно','Разных исходов'],real.map((r,j)=>[side[j],view[j],r,unique(r)]),k)+
+ msg('Очередь сигналов &nbsp; '+p.map(name).join(' › ')+'. '+(available?'Доступ к '+signal+' сохранился.':'Выбранная ветвь не даёт доступа к '+signal+'.'))+
+ '<h3>Все 24 порядка с теми же связями</h3>'+grid(val,'выбрана ветвь с тремя разными исходами',count+' / 24','выбрана левая ветвь')+
+ '<p class="small">Вариант AAA и DDD убирает B и C с панели. Тогда участвует первый доступный по карте импульс. В примере оставшиеся сигналы после выбранного первого идут по алфавиту.</p>'
+}
+let current=0;
+function redraw(){const v={};for(const [k]of defs[current][3]){v[k]=Number(el(k).value);if(el('val_'+k))el('val_'+k).textContent=v[k]}el('main').innerHTML=[twin,routes,joint,capacity,phase,panels][current](v)}
+function selectTab(i){current=i;let d=defs[i];
+ document.querySelectorAll('nav button').forEach((a,k)=>a.setAttribute('aria-pressed',String(k===i)));
+ el('heading').textContent=d[1];el('lead').textContent=d[2];el('help').textContent=d[4];el('note').textContent=d[5];
+ el('params').innerHTML=d[3].map(([key,title,a,b,c])=>'<label for="'+key+'">'+title+(Array.isArray(a)?
+ '<select id="'+key+'">'+a.map((l,k)=>'<option value="'+k+'" '+(b===k?'selected':'')+'>'+l+'</option>').join('')+'</select>':
+ '<output id="val_'+key+'" for="'+key+'"></output><input id="'+key+'" type="range" min="'+a+'" max="'+b+'" value="'+c+'">')+'</label>').join('');
+ redraw()
+}
+defs.forEach((v,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' · '+v[0];b.onclick=()=>selectTab(i);document.querySelector('nav').append(b)});
+el('params').addEventListener('input',redraw);el('params').addEventListener('change',redraw);el('reset').onclick=()=>selectTab(current);selectTab(0)
+</script></body></html>

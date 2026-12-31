@@ -1,0 +1,28 @@
+{
+  "switches": 420,
+  "N27": {
+    "blocks": 715,
+    "examples": 203,
+    "through": 89073,
+    "first24": 89073
+  },
+  "N28": {
+    "blocks": 715,
+    "examples": 532,
+    "through": 10340538,
+    "first24": 10340474
+  },
+  "U": "ABACABADABACABAEABACABADABACABA",
+  "weak": "ABCDAEBCABDEACBAEDCBEACE",
+  "F": [
+    4,
+    9,
+    2,
+    1,
+    0
+  ],
+  "start": 4,
+  "remaining": 6,
+  "single_cut": 31,
+  "double_cut": 465
+}

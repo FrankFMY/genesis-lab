@@ -1,0 +1,59 @@
+{
+  "2": {
+    "channels": 4,
+    "rules": 4,
+    "total": 16,
+    "valid": 2,
+    "some_no": 2,
+    "some_many": 2
+  },
+  "3": {
+    "channels": 27,
+    "rules": 27,
+    "total": 729,
+    "valid": 3,
+    "some_no": 24,
+    "some_many": 24
+  },
+  "4": {
+    "channels": 256,
+    "rules": 256,
+    "total": 65536,
+    "valid": 4,
+    "some_no": 252,
+    "some_many": 252
+  },
+  "binary_grid": 10201,
+  "groups": [
+    {
+      "group": "fixed",
+      "valid_mergers": {
+        "3": 8,
+        "1": 144,
+        "2": 48,
+        "0": 288
+      },
+      "zero": 221184,
+      "one": 1056768,
+      "many": 221184
+    },
+    {
+      "group": "dynamic",
+      "valid_mergers": {
+        "0": 192
+      },
+      "zero": 98304,
+      "one": 393216,
+      "many": 98304
+    },
+    {
+      "group": "no_first",
+      "valid_mergers": {
+        "0": 64
+      },
+      "zero": 49152,
+      "one": 98304,
+      "many": 49152
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis 11 · Откуда берётся прогноз</title>
+<style>
+:root{--ink:#122345;--paper:#f5f6fa;--sea:#2055ad;--a:#e69237;--sky:#75e0df;--grey:#486271;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.49 system-ui,sans-serif}
+header{background:#112245;color:white;padding:28px 0 32px}.wrap,main,footer{width:min(1120px,93%);margin:auto}
+header h1{font-size:clamp(29px,4.7vw,49px);line-height:1.04;letter-spacing:-.04em;margin:19px 0 13px}header p{max-width:780px;color:#d4ede6;margin:0}
+.over{font:650 13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--sky)}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}button,select{background:white;color:var(--ink);border:1px solid #aebfbd;font:inherit;padding:9px 13px;border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e69237;outline-offset:3px}
+button[aria-pressed=true],button.action{background:var(--sea);color:white;border-color:var(--sea)}button:disabled{opacity:.5;cursor:default}
+article{display:grid;grid-template-columns:29% 1fr;gap:16px;align-items:start}article>*{border-radius:11px;min-width:0;padding:19px}
+article>aside{background:#e6effc}article>section{border:1px solid #d5dfda;background:white}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 13px}
+h3{font-size:18px;margin:17px 0 6px}p{margin:9px 0 14px}small,footer,.small{color:var(--grey);font-size:14px;line-height:1.5}
+#lead{max-width:920px;color:#36505b}label{display:block;font-size:15px;margin-bottom:17px}output{color:var(--sea);font-weight:700;float:right}
+input,select{display:block;width:100%;margin-top:7px}input{accent-color:var(--sea);cursor:pointer}select{font-size:15px;padding:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:5px 0 14px}.metric{border-left:3px solid var(--sea);padding:11px 13px;background:#eff6f0;font-size:14px}
+.metric:nth-child(even){border-color:#b8541d;background:#fbefe0}.metric b{display:block;font-size:clamp(19px,3vw,32px);line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+svg{display:block;width:100%;margin:12px auto;border-radius:5px}.bits{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:6px 0 14px}
+.bits button{font:600 clamp(13px,1.6vw,19px) monospace;padding:9px 0;min-width:0;border-color:#acc4bf}
+.ledger{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center;margin-top:8px}
+.ledger div{background:#e7eeed;font:13px/1.6 ui-monospace,monospace;padding:4px 0}.ledger b{display:block;font-size:17px;color:var(--sea)}
+.mono{overflow-wrap:anywhere;font:16px/1.5 ui-monospace,monospace;background:#112245;color:#b1f1dc;padding:11px 14px;border-radius:5px}
+#note{margin:17px 0 24px;max-width:970px;border-left:3px solid var(--a);padding:4px 12px}
+#reset{font-size:14px}footer{border-top:1px solid #c7d4d1;padding:13px 0 34px}
+@media(max-width:760px){article{display:block}aside{margin-bottom:13px}article>*{padding:14px}button{padding:8px;font-size:14px}header{padding:22px 0}.metric{padding:9px}.bits{gap:2px}.ledger div{font-size:11px}svg text{font-size:18px}label{margin-bottom:12px}}
+.boxes{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:6px 0 15px}.cell{text-align:center;background:#e9edf4;border-radius:4px;font:600 clamp(12px,1.3vw,16px)/1.5 monospace;padding:6px 0}.cell small{display:block;font:12px/1.5 monospace}.cell.hot,.cell.hot small{background:#1952a6;color:#fff}.cell.edge{box-shadow:inset 0 -3px #efa53c}
+.track{background:#e8eef5;height:12px;margin:4px 0 13px}.track span{height:100%;display:block}.list{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:15px}.time{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:12px 0 5px}.time i{height:15px;border-radius:2px}h3{margin-top:19px}
+@media(max-width:500px){.boxes{grid-template-columns:repeat(6,1fr)}.metric b{font-size:20px}.time{grid-template-columns:repeat(16,1fr)}}
+</style></head>
+<body><header><div class="wrap"><div class="over">GENESIS &nbsp; / &nbsp; 11.0 &nbsp; · &nbsp; Вычислительная лаборатория</div>
+<h1>Откуда берётся прогноз</h1><p>Двадцать четыре клетки живут по одному общему закону. Запустите один из трёх редких миров с самого начала. Проверьте, где появляется память и когда она вводит в заблуждение.</p>
+</div></header>
+<main><nav aria-label="Опыты"></nav><h2 id="heading"></h2><p id="lead"></p>
+<article><aside><div id="params"></div><button id="reset">Исходный пример</button><p class="small" id="help"></p></aside><section id="main" aria-live="polite"></section></article>
+<p id="note"></p></main>
+<footer>Genesis 11.0 · 31 декабря 2026 г. Расчёт в браузере без сетевых запросов. Примеры отобраны по результату. Смысл сигналов задаёт экспериментатор. Сведения о частотах и исходные данные приведены в отчёте.</footer>
+<script>
+'use strict';
+const data=__DATA__, el=id=>document.getElementById(id);
+const world=['H0 · 96 шагов','G · 128 шагов','H1 · 78 шагов'],choice=['w','Мир',world,0];
+const defs=[
+['Сборка','Когда возникает нужная пара?','На каждом шаге восемь битов местного правила обновляются по большинству соседей и самой клетки. В двух синих клетках ищем правило 150. Сравните начало и конец сборки.',[choice,['t','Номер шага',0,8,0],['freeze','Динамика правил',['Меняются','Застыли на старте'],0]],'Клетки пронумерованы с нуля. Кольцо разрезано для показа. Оранжевым подчёркнуты два внешних сигнала.','Сигнал не участвует в голосовании. Даже если все будущие ответы окажутся неверными, таблицы сложатся так же. В мире G в начале вообще нет правила 150.'],
+['Прогноз','Как проверить весь цикл?','Клетка выдаёт ответ через один шаг. Выберите цель и дайте конкуренту два или три бита истории. Для каждой комбинации битов конкурент заранее знает самый частый ответ на этом же цикле.',[choice,['goal','Цель',['Уже есть, ещё не видна','На шаг позже ответа'],1],['power','Битов у конкурента',['Два','Три'],0],['noise','Вмешательство',['Без вмешательства','Перевернуть память','Убрать память','Сдвинуть память на такт'],0],['flip','Изменить старт', ['Не менять',...Array.from({length:24},(_,i)=>'Инверсия клетки '+i)],0]],'Каждое вмешательство делается в копии одного кадра. Затем берём следующий исходный кадр. Изменение старта перестраивает всю историю.','Сравнение с таблицей на трёх битах снимает преимущество во всех трёх исходных примерах. В некоторых изменённых мирах встречаются не все восемь ситуаций.'],
+['Опыт','Что меняется после одного примера?','Слева и справа от двух клеток приходят два бита. Поначалу они одинаковы. При каждой смене связи совпадение превращается в противоположность и обратно. Никакой оценки правильности внутрь не поступает.',[['change','Вероятность смены, %',0,100,10],['trial','Случайная серия',1,250,11],['flip','Память',['Обычная','Инвертирована','Отключена'],0]],'Поставьте 0%, 50%, затем 100%. Первая пара нужна для записи. Далее показаны все 192 решения на одном потоке.','Правила предсказывают повторение последней связи. У системы нет способа решить, что вчерашний опыт устарел. Это отдельный опыт с заданными внешними сигналами.'],
+['Два факта','Может ли клетка выбрать нужный факт?','Правило 70. До опыта кольцо находится в состоянии 1171. Два бита записываются одновременно. Через заданное время вопрос заменяет клетку 0. Ещё через три шага эту же клетку читаем.',[['a','Левый факт',0,1,1],['b','Правый факт',0,1,0],['q','Что спросить',['Левый','Правый'],1],['wait','Пауза',0,32,8],['erase','Перед вопросом',['Сохранить','Оба входа в 0','Оба входа в 1'],0]],'Внизу показаны все восемь сочетаний для той же паузы и вмешательства. Светлые квадраты — единицы. Вопрос отмечен золотым.','Этот опыт проверяет отложенный выбор. Повторный запрос может повредить память. Число 1171 задаёт отобранный фон.']
+];
+let tab=0;
+const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),bit=(x,i)=>(x>>i)&1,mod=(x,n=24)=>(x%n+n)%n;
+const grid=(a,b,c,d)=>'<div class="grid"><div class="metric"><b>'+a+'</b>'+b+'</div><div class="metric"><b>'+c+'</b>'+d+'</div></div>',mono=s=>'<div class="mono">'+s+'</div>';
+const pct=x=>(100*x).toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
+const bars=a=>a.map(([name,y,n],i)=>'<div class="list"><span>'+name+'</span><b>'+y+' / '+n+' · '+pct(y/n)+'</b></div><div class="track"><span style="background:'+['#2356ac','#d7842b','#15766c'][i%3]+';width:'+y/n*100+'%"></span></div>').join('');
+const dots=z=>'<div class="time">'+z.map((v,i)=>'<i title="Шаг '+(i+1)+'" style="background:'+(v?'#16776e':'#df772a')+'"></i>').join('')+'</div><small>Порядок слева направо по строкам. Зелёный означает совпадение, оранжевый означает ошибку.</small>';
+const step=(x,F)=>F.reduce((s,f,i)=>s|(bit(f,4*bit(x,mod(i-1,F.length))+2*bit(x,i)+bit(x,(i+1)%F.length))<<i),0);
+const majority=F=>F.map((b,i)=>{let a=F[mod(i-1)],c=F[mod(i+1)];return (a&b)|(b&c)|(a&c)});
+function setup(w,flip=0){let a=data[w];return {x:a.x^(flip?1<<(flip-1):0),F:a.F.slice(),p:a.p,s:a.s}}
+function form(v){
+ let {x,F,p,s}=setup(v.w);
+ for(let i=0;i<v.t;i++){x=step(x,F);if(!v.freeze)F=majority(F)}
+ const j=mod(p+s),k=mod(p-s),l=mod(p+2*s);
+ const box=(vals)=>'<div class="boxes">'+vals.map((z,i)=>'<div class="cell '+((i===p||i===j)?'hot':(i===k||i===l)?'edge':'')+'"><small>'+i+'</small>'+z+'</div>').join('')+'</div>';
+ return grid(F[p]+' и '+F[j],'таблицы двух клеток',F[p]===150&&F[j]===150?'Собралась':'Отсутствует','нужная пара в этом месте')+'<h3>Местные правила</h3>'+box(F)+'<h3>Сигналы на кольце</h3>'+box(arr(24,i=>bit(x,i)))+mono('q = '+k+' &nbsp; u = '+p+' &nbsp; v = '+j+' &nbsp; y = '+l)+'<p>Порядок вдоль кольца '+(s===1?'по возрастанию':'по убыванию')+' номеров. За прогноз отвечает u. Центральные клетки u и v вместе хранят последний тип связи.</p>'
+}
+function cycle(w,flip){
+ let {x,F,p,s}=setup(w,flip);
+ for(let i=0;i<24;i++){let g=majority(F);if(F.every((z,j)=>z===g[j]))break;x=step(x,F);F=g}
+ let A=[],M=new Map();
+ while(!M.has(x)){M.set(x,A.length);A.push(x);x=step(x,F)}
+ return {C:A.slice(M.get(x)),p,s,F}
+}
+function optimum(X,T,k){
+ let best=0;
+ function choose(j,cols){
+ if(cols.length===k){let B=arr(1<<k,()=>[0,0]);X.forEach((v,i)=>B[cols.reduce((z,c)=>2*z+v[c],0)][T[i]]++);best=Math.max(best,B.reduce((n,a)=>n+Math.max(...a),0));return}
+ for(let c=j;c<X[0].length;c++)choose(c+1,cols.concat(c))
+ }choose(0,[]);return best
+}
+function score(v){
+ let {C,p,s,F}=cycle(v.w,v.flip),n=C.length,get=(t,j)=>bit(C[mod(t,n)],mod(p+s*j));
+ let X=[],Y=[],good=[],Z=new Set();
+ for(let t=0;t<n;t++){
+    let q=get(t,-1),a=get(t-1,-1),b=get(t-1,2),y=get(t+2*v.goal,2),u=get(t+1,0);
+    if(u!==(a^b^q))throw Error('Сломано тождество');
+    Z.add(4*q+2*a+b);
+    if(v.noise===1)u=bit(step(C[t]^(1<<p),F),p);
+    if(v.noise===2)u=q;
+    if(v.noise===3)u=q^get(t-2,-1)^get(t-2,2);
+    good.push(u===y);Y.push(y);
+    let z=[q,a,b,get(t-2,2)];if(v.goal)z.push(get(t,2),get(t+1,2));X.push(z);
+ }
+ return {n,m:Z.size,good,hits:good.filter(Boolean).length,best:optimum(X,Y,2+v.power)}
+}
+function forecast(v){
+ const r=score(v),n=r.n;
+ return grid(n,'шагов в цикле',r.m+' / 8','разных ситуаций')+bars([[v.noise?'После вмешательства':'Ответ клетки',r.hits,n],['Лучшая таблица · '+(v.power+2)+' бита',r.best,n]])+
+ '<h3>'+(r.m!==8?'Неполный набор условий':r.hits>r.best?'Клетка впереди':r.hits===r.best?'Ничья':'Таблица впереди')+'</h3>'+dots(r.good)+'<p>Таблица выбирает биты из q сейчас, q шаг назад, y один и два шага назад. Для будущего ей также доступны y сейчас и в момент выдачи ответа. Все шаги цикла имеют равный вес.</p>'
+}
+function live(v){
+ let state=v.trial*7919;function rand(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
+ let t=0,u=1,z=0,D=[],changes=0;
+ for(let i=0;i<=192;i++){
+    let q=Number(rand()<.5);if(i&&rand()<v.change/100){t^=1;changes++}
+    let y=q^t,ans=q^u^z;
+    if(i)D.push((v.flip===2?q:v.flip===1?ans^1:ans)===y);
+    z=u^z^y;u=ans
+ }
+ return grid(changes,'смен связи',pct(D.filter(Boolean).length/D.length),'точность')+dots(D)+'<p>В режиме обычной памяти на каждую смену приходится ровно одна ошибка. Любые входы допускают проверку этого равенства.</p>'+mono('u′ = q XOR u XOR v<br>v′ = u XOR v XOR y')
+}
+function mem(a,b,q,d,k){
+ let x=1171,F=Array(12).fill(70),A=[];
+ const put=(j,t)=>x=x&~(1<<j)|t<<j;
+ put(10,a);put(2,b);A.push(x);
+ for(let i=0;i<d;i++){x=step(x,F);A.push(x)}
+ if(k){put(10,k-1);put(2,k-1)}
+ put(0,q);A.push(x);for(let i=0;i<3;i++){x=step(x,F);A.push(x)}
+ return {rows:A,output:x&1,ok:(x&1)===(q?b:a)}
+}
+function memory(v){
+ let z=mem(v.a,v.b,v.q,v.wait,v.erase),a=arr(8,i=>mem(i>>2,i>>1&1,i&1,v.wait,v.erase).ok);
+ let svg='<svg role="img" aria-label="История клеток" viewBox="0 0 600 '+(z.rows.length*10+12)+'" style="background:#122345">';
+ z.rows.forEach((x,t)=>{for(let j=0;j<12;j++){let color=(!j&&t===v.wait+1)?(bit(x,j)?'#ffc65c':'#996429'):(bit(x,j)?'#72dfdb':'#2a4163');svg+='<rect x="'+(7+49*j)+'" y="'+(6+t*10)+'" width="47" height="9" fill="'+color+'"/>'}});
+ return grid(z.output+' · '+(z.ok?'верно':'ошибка'),'ответ клетки',a.filter(Boolean).length+' / 8','верных ответов')+svg+'</svg><p>Время идёт сверху вниз. Золотая клетка слева отмечает вопрос. Ожидалось значение '+(v.q?v.b:v.a)+'.</p>'+mono(a.map((ok,i)=>i.toString(2).padStart(3,'0')+' '+(ok?'✓':'×')).join(' &nbsp; '))+'<small>Три цифры в каждой группе обозначают левый факт, правый факт и вопрос.</small>'
+}
+function redraw(){const v={};for(const [k] of defs[tab][3]){v[k]=Number(el(k).value);if(el('val_'+k))el('val_'+k).textContent=v[k]}el('main').innerHTML=[form,forecast,live,memory][tab](v)}
+function pick(i){tab=i;const def=defs[i];
+ document.querySelectorAll('nav button').forEach((el,k)=>el.setAttribute('aria-pressed',k===i));
+ el('heading').textContent=def[1];el('lead').textContent=def[2];el('help').textContent=def[4];el('note').textContent=def[5];
+ el('params').innerHTML=def[3].map(([key,title,a,b,c])=>'<label for="'+key+'">'+title+(Array.isArray(a)?
+ '<select id="'+key+'">'+a.map((l,k)=>'<option value="'+k+'" '+(b===k?'selected':'')+'>'+l+'</option>').join('')+'</select>':
+ '<output id="val_'+key+'" for="'+key+'"></output><input id="'+key+'" type="range" min="'+a+'" max="'+b+'" value="'+c+'">')+'</label>').join('');
+ redraw()
+}
+defs.forEach((t,i)=>{const e=document.createElement('button');e.textContent=(i+1)+' · '+t[0];e.onclick=()=>pick(i);document.querySelector('nav').append(e)});
+el('params').addEventListener('input',redraw);el('params').addEventListener('change',redraw);el('reset').onclick=()=>pick(tab);pick(0)
+</script></body></html>

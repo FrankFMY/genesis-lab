@@ -1,0 +1,5 @@
+mode,trials,exact,single,wrong_single,guard_single,wrong_guard
+independent,2000,1993,1873,0,1516,0
+mirror_noise,2000,1000,1786,893,1072,536
+blind_B,2000,1110,1440,370,403,150
+shift,2000,935,1934,1025,1912,1003
