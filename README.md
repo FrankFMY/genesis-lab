@@ -2,9 +2,11 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/15/README.md) · [Mathematical note](studies/15/REVIEW.md) · [Questions for reviewers](docs/REVIEW.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/15/README.md) · [Mathematical note](studies/15/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
 
 Genesis is a collection of 15 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+
+**Open questions for reviewers** · [Clock memory](review/14.md) · [Cycle sampling](review/15.md) · [Behavioural controls](review/controls.md) · [Three-page PDF](review/Genesis-14-15-Review.pdf)
 
 ## A test you can break
 

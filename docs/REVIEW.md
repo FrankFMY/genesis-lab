@@ -2,6 +2,8 @@
 
 **Status** · Internal reproducibility checks. No independent peer review or priority claim.
 
+[Review packet for studies 14 and 15](../review/README.md) · [Clock comparison](../review/14.md) · [Cycle sampling](../review/15.md) · [Controls](../review/controls.md)
+
 ## A short mathematical question
 
 Let m ≥ 3 be odd. Randomly relabel the vertices and, independently, the edges of either a cycle on 2m vertices or the union of two m-cycles, with equal priors. A query names a vertex and returns the unordered pair of incident edge names. Inverse lookup by edge is unavailable. After m distinct queries the conjectured optimal success rate, with a proof to check, is
