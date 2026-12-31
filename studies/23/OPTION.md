@@ -1,0 +1,13 @@
+# Give the agent a reason to do something else
+
+Third exploratory design. In the matched-history trial W received 65.17% of requests, versus 49.96% without a change. But a stable random report was selected just as readily. And every trial forced a request. Can the agent learn where to spend one move when checking is optional?
+
+## Choice
+
+Keep B,C from the previous model. The same three randomly assigned commands are always available. Two interrogate the current item (W or E as before). A third, N, opens an unrelated new item T. Its reading is correct with probability 5/8. A second reading repeats its first sign except on a 1/25 slip. Both S and T are fresh fair signs and neither truth is shown. All three motors use the same timing and record size. An independent external instrument assesses both questions equally. Commit to the majority on S if checked, otherwise keep B. For T use its first reading if requested and a fair guess otherwise. Neither a score nor a correct answer enters the controller. The most useful motor should depend on B and C. Before analysis compare a uniform motor schedule, unconditional checking, always learning N and the policy of an informed observer.
+
+## Learner
+
+Supply the empirical dependence mechanism from study 22 with a separate bank of the most recent 128 pairs per motor and input address. Address by the **two raw prior symbols** under separate, fixed random codings. No conflict bit is supplied. Compute total variation between the empirical pair law and the product of its marginals. Empty scores are zero. With probability 1/4 sample a uniform motor. Otherwise sample a maximum with fair ties. No forced training. For each of 512 starts from seed 5 use 16,384 episodes. Report the two conditional distributions of W,E,N in the final half and the conditional difference in total checking, with intervals over starts. Show revisions including wrong corrections and the effect on both tasks. After learning, freeze and probe all four addresses in every start, integrating ties. Retain all starts. Separate the cost of random sampling from inference.
+
+Controls will include pooling across addresses, raw coincidence instead of dependence, the unperturbed echo, constant output, loss of a reliable witness, reversal of its coding, and changing the accuracy of N without changing its repeatability. Vary repeatability itself and derive the decision regions before finite-sample error. Include deterministic and sampled controls. The environment and reader are designed. A successful result here alone could be explained by a supplied preference for conditional dependence. Seek a separate test where source stability is matched exactly and where obtaining evidence about origin is itself optional.
