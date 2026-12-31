@@ -2,11 +2,19 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/21/README.md) · [Mathematical note](studies/21/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/22/README.md) · [Mathematical note](studies/22/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
 
-Genesis is a collection of 21 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+Genesis is a collection of 22 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
 
 **Open questions for reviewers** · [Clock memory](review/14.md) · [Cycle sampling](review/15.md) · [Behavioural controls](review/controls.md) · [Three-page PDF](review/Genesis-14-15-Review.pdf)
+
+## Genesis 22 · Before the memory disappears
+
+A controller gets one action. It can rehearse a rule, study something new or revisit an archive. With only two of its own subsequent answers and the question topic as feedback, it learned to rehearse in **81.86%** of late decisions when the original would be lost before use, versus **13.72%** when safe. Blocking the write at the same decisions reduced threatened old-topic accuracy from **86.35% to 24.93%**.
+
+A coherent fiction can hide forgetting. A consistent shift preserved the choices while reducing old-topic accuracy to 4.50%. The rehearsal operation and a preference for dependence were supplied. A separate counting argument gives the minimum number of answers needed to preserve a restricted family of rules.
+
+[Six designs, code and results](studies/22/README.md) · [Proofs and audit](studies/22/REVIEW.md) · [Russian report](studies/22/Genesis-22-Report.pdf) · [Offline lab](studies/22/Genesis-22-Lab.html) · [Short certificate](studies/22/certificate.py)
 
 ## Genesis 21 · A lesson for later
 
@@ -73,14 +81,14 @@ Of 4,782,969 three-state rules in one fixed family, 426 consistently signal on e
 Python 3.12 with the standard library suffices for the first two commands.
 
 ```sh
-python studies/21/certificate.py
+python studies/22/certificate.py
 python scripts/check.py
 ```
 
-The second command checks the archived contents, seven recent manifests and small certificates for studies 14 to 21. To regenerate the data for study 21, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 20 rebuilds the respective data.
+The second command checks the archived contents, eight recent manifests and small certificates for studies 14 to 22. To regenerate the data for study 22, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 21 rebuilds the respective data.
 
 ```sh
-cd studies/21
+cd studies/22
 python run.py --data
 ```
 
@@ -111,6 +119,7 @@ For earlier studies the original scripts, reports and labs are readable in place
 | [19](studies/19/README.md) | Can a controller learn when to reconsider a decision without rewards or penalties? | [PDF](studies/19/Genesis-19-Report.pdf) | [HTML](studies/19/Genesis-19-Lab.html) |
 | [20](studies/20/README.md) | Can an agent learn which uncertainty it can reduce without rewards? | [PDF](studies/20/Genesis-20-Report.pdf) | [HTML](studies/20/Genesis-20-Lab.html) |
 | [21](studies/21/README.md) | Can an agent learn to request a lesson useful only later without rewards? | [PDF](studies/21/Genesis-21-Report.pdf) | [HTML](studies/21/Genesis-21-Lab.html) |
+| [22](studies/22/README.md) | Can an agent learn to rehearse before forgetting without receiving rewards or the correct future answer? | [PDF](studies/22/Genesis-22-Report.pdf) | [HTML](studies/22/Genesis-22-Lab.html) |
 
 Download the HTML before opening it locally. GitHub's file viewer displays the source.
 

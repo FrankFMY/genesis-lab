@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis 22 · Что стоит сохранить?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f4;color:#172e35;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1060px,93%);margin:24px auto 50px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:4px solid;padding:15px 0 9px}
+small,.mono,label{display:block;font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#125b70}
+h1,h2,p{margin:0 0 .52em}h1{font:700 clamp(38px,5.9vw,66px)/1.08 Georgia,serif;letter-spacing:-.043em;margin:22px 0 16px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.16;letter-spacing:-.03em}
+header p{max-width:785px;font-size:18px}
+article{padding:24px;border:1px solid #d5d9d2;background:#ffffff;border-radius:12px;min-width:0;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.dark{background:#12333d;color:#fff;border:0}
+.dark small{color:#aae7f8}.num{font-size:clamp(37px,5.5vw,63px);font-weight:640;letter-spacing:-.045em;line-height:1.35;font-variant-numeric:tabular-nums}
+.amber{color:#ffc380}.mint{color:#aae7f8}.note,footer{font-size:14px;color:#40585d}.dark .note{color:#c1d9d6}
+select,input,button{font:inherit;min-width:0;max-width:100%;border:1px solid #bbc9c6;padding:10px 12px;border-radius:8px;color:inherit;background:#fcfcf8}
+select{width:100%;text-overflow:ellipsis}button{background:#e3edf3;border:0;color:#115071;font-weight:650;cursor:pointer}
+button:hover,button:focus{background:#cadde5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da8440;outline-offset:2px}
+.primary{background:#0d566e;color:white}.primary:hover,.primary:focus{background:#0d534d}
+input[type=range]{accent-color:#077568;width:100%;margin:12px 0;padding:0}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.buttons button{font-size:14px}
+label{margin-top:14px;margin-bottom:5px}.line{border-top:1px solid #d3ddd8;margin-top:15px;padding-top:14px}
+.dark .line{border-color:#44616a}.box{background:#f2ecdb;padding:14px 18px;border-radius:10px;margin-top:14px;font-size:15px}
+.xl{font:650 clamp(25px,4vw,36px)/1.3 system-ui;letter-spacing:-.04em;color:#106384;font-variant-numeric:tabular-nums}
+svg{display:block;max-width:100%;width:100%;height:auto;margin:8px 0}output{color:#ac4c19}footer{margin-top:20px}a{color:#106384}
+.swatch{display:inline-block;width:11px;height:11px;background:#046f63;border-radius:2px;margin:0 6px}
+.dot{border-radius:50%;background:#c26428}.bars{height:8px;margin:12px 0 18px;background:#a5b1ae;position:relative}
+.bars:after{content:'';position:absolute;left:50%;top:-4px;height:16px;border-right:2px solid #173238}
+.bars div{position:absolute;height:8px;background:#077566}
+.slots{display:flex;gap:5px;padding:13px 0}.slots span{flex:1;background:#e6f4eb;color:#086554;text-align:center;padding:11px 3px;border-radius:5px;font-weight:700}
+.slots .other{background:#f8eadd;color:#934611}summary{cursor:pointer;color:#125b70}details{margin-top:16px}
+@media(max-width:735px){.grid{grid-template-columns:1fr;gap:0}article{padding:17px}small,.mono,label{font-size:11px}header p{font-size:16px}.num{font-size:48px}}
+.dark .xl{color:#ffcb8c}.dark .rail{background:#436373}.rail{background:#dce7ea;height:12px;border-radius:4px;overflow:hidden;margin:6px 0 16px}.rail b{height:100%;display:block;background:#0d7368}.dark .rail b{background:#99e6da}
+.card{background:#edf4f6;padding:14px 16px;border-radius:9px;margin-top:14px}.rail.alt b{background:#cf7540}
+article p{max-width:740px}.dark .mono{color:#a1dadc}.out{min-height:44px;font-weight:600;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin-top:12px}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #d5dfde}td:first-child,th:first-child{text-align:left}
+td,th{font-variant-numeric:tabular-nums}.wide{max-height:270px;overflow:auto}
+main{width:min(1024px,94%)}.shade{background:#e2f4ee;color:#124c45}.bad{background:#fff0df;color:#933818}
+.big{font-size:clamp(25px,4vw,36px);font-weight:730;letter-spacing:-.03em}.dark .xl{color:#92e5de}
+.dark p{color:#ecf0f3}.mini{font-size:13px;font-weight:600}.dark a{color:#ace8e8}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.keys{display:flex;gap:8px;align-items:center;margin:15px 0}.keys button{font:650 25px/1.1 monospace;padding:12px;min-width:45px}
+.warm{color:#ae3f1e}.hint{min-height:42px}
+@media(max-width:550px){.twocol{grid-template-columns:1fr;gap:0}td,th{padding:7px 3px;font-size:13px}.grid .num{font-size:41px}}
+</style></head>
+<body><main>
+<header>
+<div class="row"><small>Genesis Lab / 22.0</small><small>31.12.2026 · локальная версия</small></div>
+<h1>Что стоит сохранить?</h1>
+<p>Пока старый урок ещё доступен, у агента есть один свободный ход. Можно повторить его своими словами, изучить новое или запросить уже забытое из архива. Что он выберет без награды за верный ответ?</p>
+</header>
+<section class="grid">
+<article><small>01 / Данные · 512 запусков</small>
+<h2>Когда агент повторяет урок</h2>
+<p>После выбора агент видит тему и два своих ответа на похожие вопросы. Истинный ответ виден только внешней проверке.</p>
+<label for="case">Условия самопроверки</label>
+<select id="case"><option value="main">Два похожих вопроса</option><option value="fair">Случайные кнопки</option><option value="collision">Выбор по совпадениям</option><option value="independent">Независимые вопросы</option><option value="missing">Повтор не записывается</option><option value="twist">Все ответы сдвинуты на один</option><option value="jam">Постоянный ответ</option><option value="fabricated">Выдуманное правило вместо пробела</option><option value="fabricated_collision">Вымысел и простые совпадения</option><option value="no_demand">Старую тему не спрашивают</option></select>
+<table><thead><tr><th>Перед вопросом</th><th>Повтор</th><th>Новое</th><th>Архив</th></tr></thead><tbody id="actions"></tbody></table>
+<div class="box" id="why"></div><details><summary>Как получены эти доли</summary>
+<p>В каждом запуске кнопки и символы перенумерованы случайно. Обстановка меняется дважды. Для каждого срока потери берутся последние 512 решений на каждом из трёх этапов, всего 786 432. По умолчанию агент в четверти случаев нажимает случайную кнопку, в остальных выбирает наибольшую оценку зависимости ответов. Механизм повтора и критерий заданы.</p></details>
+</article>
+<article class="dark" aria-live="polite">
+<small>Повтор при угрозе</small><div class="num mint" id="threat"></div><div class="rail"><b id="aBar"></b></div>
+<small>Если урок доступен до ответа</small><div class="num amber" id="safe"></div><div class="rail alt"><b id="bBar"></b></div>
+<div class="line"><small>Точность по старой теме при угрозе</small><div class="xl" id="old"></div><p class="note" id="off"></p>
+<small>Точность по всем темам при угрозе</small><div class="xl" id="all"></div></div>
+</article></section>
+<article><small>02 / Данные · смена условий</small><h2>Сколько времени заняла перестройка</h2>
+<div class="twocol"><div><p>Первоначально безобидный сигнал начинает предвещать потерю. Агент об этом не предупреждён. Память о прежних решениях остаётся.</p>
+<label for="phase">Этап основного опыта</label><select id="phase"><option value="0">Начало</option><option value="1" selected>Первая скрытая перестановка</option><option value="2">Возврат к исходным условиям</option></select>
+<label for="window">Номера появлений каждого сигнала · <output id="bin"></output></label><input id="window" type="range" min="0" max="10" value="0">
+<div class="out" id="phaseval"></div></div><div><div id="change"></div><div class="note"><span class="swatch"></span>Угроза <span class="swatch dot"></span>Безопасность</div><p class="note">Доля повторений по группам появлений. По горизонтали — последняя проба группы. Ширина групп растёт. Все точки взяты из опыта с двумя внутренними ответами.</p></div></div></article>
+<article><small>03 / Расчёт · одна запись</small><h2>Когда лучше изучить новое</h2>
+<p>Если память молчит, шанс угадать равен 25%. Частоты старой, новой и архивной тем равны 4/7, 2/7 и 1/7. Меняйте вероятность раннего стирания исходного урока.</p>
+<label for="risk">Риск · <output id="h"></output></label><input id="risk" type="range" min="0" max="100" step="1" value="25">
+<div class="twocol"><div><table><thead><tr><th>Действие</th><th>Точность</th></tr></thead><tbody id="choice"></tbody></table></div>
+<div class="card"><small>Лучшее по точности</small><div class="xl" id="which"></div><small>Чаще даёт совпадения</small><div class="xl warm" id="bias"></div></div></div>
+<p class="note">Расчёт для известных распределений. Частота совпадений троек ставит повтор выше нового урока уже при риске около 13,4%. Доля правильных ответов даёт порог 50%. В живом опыте к этому добавляется шум конечной памяти.</p></article>
+<article><small>04 / Данные · выбор критерия</small><h2>Как отличить пользу от вреда</h2>
+<div class="twocol"><div><label for="world">Что делает кнопка повтора</label>
+<select id="world"><option value="risk">Защищает от потери</option><option value="safe">Урок уже в безопасности</option><option value="destroy">Стирает рабочую запись</option><option value="jam">Возвращает константу</option><option value="twist">Сдвигает все ответы</option><option value="false_ref">Работает, но эталон ошибочен</option><option value="all_lost">Не работает ни одна кнопка</option></select></div>
+<div><label for="depth">Примеров на условие</label><select id="depth"><option value="0">Полные частоты</option><option value="64">64</option><option value="256">256</option></select></div></div>
+<table><thead><tr><th>Выбор по критерию</th><th>Повтор</th><th>Точность</th></tr></thead><tbody id="directions"></tbody></table>
+<p class="note">Здесь после выбора агент видит событие во внешнем мире. Эталон задаёт соответствие между чтением и событием. Полные частоты показывают свойства самих критериев. На малых выборках добавляется ошибка оценки.</p></article>
+<article><small>05 / Данные · 62 поколения</small><h2>Что будет, если учиться только у себя</h2>
+<p>Старое правило отвечает за ученика. Ученик запоминает его ответы и становится следующим учителем. 3 968 учебных объектов одни и те же. Меняем порядок, способ чтения и число испорченных ответов в каждой порции из 64.</p>
+<div class="twocol"><div><label for="solver">Как читается урок</label><select id="solver"><option value="raw">Сумма голосов</option><option value="center">Поправка на частоту</option><option value="axis">Один лучший признак</option><option value="bijective">Признак и перестановка</option></select></div>
+<div><label for="errors">Подмен в каждой порции</label><select id="errors"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option><option value="16">16</option><option value="24">24</option><option value="32">32</option></select></div></div>
+<div class="twocol"><div><label for="round">Поколение · <output id="idx"></output></label><input id="round" type="range" min="1" max="62" value="62">
+<div class="card"><small>Сбалансированные порции</small><div class="xl" id="bal"></div><p id="balnote" class="note"></p></div>
+<div class="box"><small>Перемешанные порции</small><div class="xl warm" id="mix"></div><p id="mixnote" class="note"></p></div></div>
+<div><div id="durplot"></div><div class="note"><span class="swatch"></span>Баланс <span class="swatch dot"></span>Перемешивание</div><p class="note" id="explain"></p></div></div>
+</article>
+<article><small>06 / Живой расчёт · четыре вопроса</small><h2>Попробуйте сломать короткий повтор</h2>
+<p>У каждого объекта шесть признаков. Ответ — перестановка значений одного признака. Задумано одно из 144 правил. Система увидит только четыре ответа, по которым попробует восстановить всё правило.</p>
+<div class="twocol"><div>
+<label for="law">Правило · <output id="lawno"></output></label><input id="law" type="range" min="1" max="144" value="1">
+<table><thead><tr><th>Вопрос</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody id="probes"></tbody></table>
+<label>А, Б, В, Г · нажмите цифру для подмены</label>
+<div class="keys"><button type="button" aria-label="Изменить ответ А" id="q0"></button><button type="button" aria-label="Изменить ответ Б" id="q1"></button><button type="button" aria-label="Изменить ответ В" id="q2"></button><button type="button" aria-label="Изменить ответ Г" id="q3"></button></div>
+<button id="reset" type="button">Вернуть исходные ответы</button></div>
+<div><div class="card" aria-live="polite"><small>Исходное правило</small><p id="source"></p><small>Получилось восстановить</small><p id="decoded"></p><div class="xl" id="test"></div><p class="hint" id="error"></p></div>
+<p class="note">У каждого столбца своя пара равных позиций. Она выдаёт признак. Из трёх разных символов выводим четвёртый по исключению. Проверка охватывает все 4 028 объектов вне исходного урока и этих вопросов.</p></div></div>
+<div class="line"><h2>Сколько вопросов нужно вообще?</h2>
+<div class="twocol"><div><label for="d">Признаков · <output id="nd"></output></label><input type="range" id="d" min="1" max="150" value="6"></div><div><label for="q">Символов · <output id="nq"></output></label><input type="range" id="q" min="2" max="12" value="4"></div></div>
+<div class="xl" id="cap"></div><p class="note" id="limit"></p></div>
+</article>
+<footer>Genesis 22.0 · Артём Прянишников и ChatGPT · Расчёты выполняются локально. Разделы 01, 02, 04 и 05 используют таблицы опыта. Разделы 03 и 06 вычисляют ответы в браузере. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/22">Код, условия и ограничения</a></footer>
+</main><script>
+"use strict";
+const data=@DATA@;
+const $=id=>document.getElementById(id),put=(k,v)=>$(k).textContent=v,pct=v=>v==null?"—":(v*100).toFixed(2).replace(".",",")+"%";
+const table=(k,rows)=>$(k).innerHTML=rows.map(r=>"<tr><td>"+r.join("</td><td>")+"</td></tr>").join("");
+function bind(id,initial,f,event="onchange"){$(id).value=initial;$(id)[event]=f}
+function main(){
+ let k=$("case").value,[a,b]=data.result.echo[k];
+ put("threat",pct(a[0]));put("safe",pct(b[0]));put("all",pct(a[3]));put("old",pct(a[4]));
+ put("off",a[5]==null?"Вопросов по этой теме нет.":"При отключении записи повтора на тех же ходах — "+pct(a[5])+".");
+ ["aBar","bBar"].forEach((id,i)=>$(id).style.width=[a,b][i][0]*100+"%");
+ table("actions",[["Раннее стирание",...a.slice(0,3).map(pct)],["Позднее стирание",...b.slice(0,3).map(pct)]]);
+ put("why",({main:"Успешная запись оставляет согласованные ответы. Забывание даёт две независимые догадки.",fair:"Одна из трёх команд выбирается равновероятно.",collision:"Простой механизм предпочитает повторяющиеся тройки. Эффект слабее.",independent:"Связь вопросов убрана. Ответы почти не помогают выбрать действие.",missing:"Здесь агент сам испытывает постоянный отказ записи и может сменить кнопку.",twist:"Все решения прежние. Другими стали значения символов, которые читает получатель.",jam:"Постоянный ответ не несёт зависимости от другого чтения.",fabricated:"Выдуманное правило даёт статистически такие же пары. По этим данным отличить его невозможно.",fabricated_collision:"Совпадения не отделяют выдумку от настоящего правила.",no_demand:"Старую тему перестали спрашивать. Остаются главным образом случайные пробы."})[k])
+}
+function chart(id,a,b,lab,at){
+ let x=i=>43+355*i/(a.length-1),y=v=>164-146*v;
+ let s='<svg viewBox="0 0 422 197" role="img" aria-label="Две серии долей от нуля до ста процентов">';
+ for(let p of [0,.25,.5,.75,1])s+='<path d="M43 '+y(p)+'H398" stroke="#d4dddd"/><text x="38" y="'+(y(p)+4)+'" text-anchor="end" font-size="11">'+p*100+'%</text>';
+ for(let i=0;i<a.length;i++)if(lab(i))s+='<text x="'+x(i)+'" y="185" text-anchor="middle" font-size="11">'+lab(i)+'</text>';
+ s+='<path d="M'+x(at)+' 12V164" stroke="#647689" stroke-dasharray="3 3"/>';
+ [a,b].forEach((v,j)=>{let color=["#046f63","#c26428"][j];s+='<polyline stroke="'+color+'" stroke-width="2.5" fill="none" points="'+v.map((p,i)=>x(i)+","+y(p)).join(" ")+'"/><circle cx="'+x(at)+'" cy="'+y(v[at])+'" r="4" fill="'+color+'"/>'});
+ $(id).innerHTML=s+"</svg>";
+}
+function phase(){
+ let k=+$("phase").value*22,i=+$("window").value,a=data.curve.slice(k,k+11),b=data.curve.slice(k+11,k+22);
+ chart("change",a,b,k=>2**k,i);
+ put("bin",i<=1?2**i:(2**(i-1)+1)+"–"+2**i);put("phaseval","Под угрозой "+pct(a[i])+". В безопасности "+pct(b[i])+".")
+}
+function risk(){
+ let h=+$("risk").value/100;put("h",Math.round(100*h)+"%");
+ table("choice",["Повтор","Новое","Архив"].map((k,i)=>[k,pct(.25+.75*(4*(1-h)+[4*h,2,1][i])/7)]));
+ const name=v=>v>0?"Повторить":v<0?"Изучить новое":"Оба равноценны";
+ put("which",name(h-.5));put("bias",name(4*h*(2-h)-1))
+}
+function dirs(){
+ let d=data.dire[$("world").value+$("depth").value];
+ table("directions",d.map((v,i)=>[["Отличие от других","Зависимость","Эталон","Наугад"][i],...v.map(pct)]))
+}
+function durable(){
+ let k=$("solver").value,i=+$("round").value-1,e=$("errors").value;
+ put("idx",i+1);
+ let series=["balanced","shuffled"].map((name,j)=>{
+  let v=data.dur[k+"-"+name+"-"+e],r=v[i],id=j?"mix":"bal";
+  put(id,pct(r[0]/32768));put(id+"note","Без ошибок "+r[1]+" из 512. Один символ на всех контрольных объектах в "+r[2]+" из 512 запусков.");
+  return v.map(t=>t[0]/32768)
+ });
+ chart("durplot",...series,t=>[0,9,19,29,39,49,61].includes(t)?t+1:null,i);
+ put("explain",({raw:"Сумма голосов склонна усиливать преобладающий символ.",center:"Из каждого результата вычитается ожидаемая поддержка по частоте символа.",axis:"Устройство выбирает один признак, который лучше описывает порцию.",bijective:"Заранее задана форма правила. На сбалансированных данных любые 15 подмен исправляются гарантированно. При 16 возможна неоднозначность."})[k])
+}
+const probes=["000111","011002","102020","220200"].map(x=>[...x].map(Number));
+function permutations(a){return a.length?a.flatMap(v=>permutations(a.filter(n=>n!==v)).map(b=>[v,...b])):[[]]}
+const rules=Array.from({length:6},(_,k)=>permutations([0,1,2,3]).map(f=>[k,f])).flat();
+const pred=(r,x)=>r[1][x[r[0]]],show=r=>"Признак "+(r[0]+1)+", замена 0123 → "+r[1].join("");
+const hold=Array.from({length:4096},(_,i)=>Array.from({length:6},(_,j)=>i>>(2*j)&3)).filter(o=>{
+ let [x,y,z,u,v,w]=o;return !(u===(x+y)%4&&v===(y+z)%4&&w===(x+z)%4)&&!probes.some(p=>p.join("")===o.join(""))
+});
+let truth,answers;
+table("probes",probes.map((p,i)=>["АБВГ"[i],...p]));
+function decode(){
+ answers.forEach((v,i)=>{put("q"+i,v);$("q"+i).className=v===pred(truth,probes[i])?"shade":"bad"});
+ const found=rules.find(r=>probes.every((x,i)=>pred(r,x)===answers[i]));
+ put("source",show(truth));put("decoded",found?show(found):"Подходящего правила нет");
+ if(!found){put("test","Обнаружен сбой");put("error","Набор ответов противоречит всем 144 вариантам.");return}
+ let n=hold.filter(x=>pred(found,x)===pred(truth,x)).length;
+ put("test",n+" / "+hold.length);put("error",n===hold.length?"Восстановлено исходное правило.":"Подмена прошла незаметно. Получилось другое допустимое правило.")
+}
+function reset(){
+ let id=+$("law").value-1;put("lawno",id+1);
+ truth=rules[id];answers=probes.map(p=>pred(truth,p));decode()
+}
+function capacity(){
+ let d=+$("d").value,q=+$("q").value;put("nd",d);put("nq",q);
+ let s=Array(q+1).fill(0);s[0]=1;let m=0,prev;
+ while(s[q]+s[q-1]<d){
+  prev=s[q]+s[q-1];for(let j=q;j>0;j--)s[j]=s[j-1]+j*s[j];s[0]=0;m++
+ }
+ put("cap","Минимум вопросов — "+m);
+ put("limit","При "+m+" вопросах различимы до "+(s[q]+s[q-1])+" признаков. На один вопрос меньше — до "+prev+". Расчёт верен для точных ответов и неизвестной перестановки значений одного признака.")
+}
+bind("case","main",main);main();
+bind("phase","1",phase);bind("window","0",phase,"oninput");phase();
+bind("risk","25",risk,"oninput");risk();
+bind("world","risk",dirs);bind("depth","0",dirs);dirs();
+bind("solver","raw",durable);bind("errors","0",durable);bind("round","62",durable,"oninput");durable();
+bind("law","1",reset,"oninput");$("reset").onclick=reset;
+for(let i=0;i<4;i++)$("q"+i).onclick=()=>{answers[i]=(answers[i]+1)%4;decode()};
+reset();bind("d","6",capacity,"oninput");bind("q","4",capacity,"oninput");capacity()
+</script></body></html>
