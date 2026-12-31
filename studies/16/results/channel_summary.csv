@@ -1,0 +1,10 @@
+metric,subset,total,above,below,tied
+tap,unequal,143,130,13,0
+tap,same_parity,41,38,3,0
+tap,equal,69,31,37,1
+residence1,unequal,143,126,17,0
+residence1,same_parity,41,37,4,0
+residence1,equal,69,31,38,0
+residence2,unequal,143,136,7,0
+residence2,same_parity,41,41,0,0
+residence2,equal,69,31,38,0

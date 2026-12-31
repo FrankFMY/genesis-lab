@@ -2,13 +2,21 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/15/README.md) · [Mathematical note](studies/15/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/16/README.md) · [Mathematical note](studies/16/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
 
-Genesis is a collection of 15 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+Genesis is a collection of 16 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
 
 **Open questions for reviewers** · [Clock memory](review/14.md) · [Cycle sampling](review/15.md) · [Behavioural controls](review/controls.md) · [Three-page PDF](review/Genesis-14-15-Review.pdf)
 
-## A test you can break
+## Genesis 16 · Choice without an objective
+
+Put 54 buttons behind each door. On one side they lead to 12 distinct lamps, on the other to 10. Every group size is even and the two rooms match on entropy and collision probability. A particle that takes a random wire at every step reaches the first door with probability **1805/3482 ≈ 51.84%**. Give each button its own exit wire and the bias vanishes.
+
+For a common exit weight between zero (excluded) and **4/q** (included), the walk orders every unequal pair in the deterministic model. The uniform constant 4 is sharp. A second device passes a stronger test with two prescribed probes, yet two recordings can imitate it. Neither result establishes a spontaneously formed goal. The original noisy cycle test still defeats both mechanisms.
+
+[Technical note and proofs](studies/16/REVIEW.md) · [Russian report](studies/16/Genesis-16-Report.pdf) · [Offline lab](studies/16/Genesis-16-Lab.html) · [Rebuild the study](studies/16/README.md)
+
+## Genesis 15 · A test you can break
 
 Behind either door there are six buttons and six outcomes. Each button can produce either of its two neighbouring outcomes with equal probability. Which door offers more actions that you can distinguish with certainty from one observed outcome?
 
@@ -25,14 +33,14 @@ Of 4,782,969 three-state rules in one fixed family, 426 consistently signal on e
 Python 3.12 with the standard library suffices for the first two commands.
 
 ```sh
-python studies/15/certificate.py
+python studies/16/certificate.py
 python scripts/check.py
 ```
 
-The second command checks the archived contents, the current manifest and small certificates for studies 14 and 15. To rerun both complete rule enumerations and regenerate the current data, use a writable checkout with a C++17 compiler.
+The second command checks the archived contents, both recent manifests and small certificates for studies 14 to 16. To regenerate study 16, use a writable checkout with a C++17 compiler. The same command in studies/15 rebuilds the previous rule enumerations.
 
 ```sh
-cd studies/15
+cd studies/16
 python run.py --data
 ```
 
@@ -57,6 +65,7 @@ For earlier studies the original scripts, reports and labs are readable in place
 | [13](studies/13/README.md) | Can the restored state change? | [PDF](studies/13/Genesis-13-Report.pdf) | [HTML](studies/13/Genesis-13-Lab.html) |
 | [14](studies/14/README.md) | How much memory explains a preference? | [PDF](studies/14/Genesis-14-Report.pdf) | [HTML](studies/14/Genesis-14-Lab.html) |
 | [15](studies/15/README.md) | Can parity imitate a preference for future options? | [PDF](studies/15/Genesis-15-Report.pdf) | [HTML](studies/15/Genesis-15-Lab.html) |
+| [16](studies/16/README.md) | Can a memoryless system favour more options without testing cycle parity? | [PDF](studies/16/Genesis-16-Report.pdf) | [HTML](studies/16/Genesis-16-Lab.html) |
 
 Download the HTML before opening it locally. GitHub's file viewer displays the source.
 

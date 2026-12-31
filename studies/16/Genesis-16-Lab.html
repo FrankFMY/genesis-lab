@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis 16 · Два выхода</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e37;background:#f5f4ed;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:0 auto 56px}header{padding:28px 0 16px}h1,h2,p{margin:0 0 .55em}h1{font:700 clamp(38px,6vw,76px)/1.07 Georgia;letter-spacing:-.043em;margin-top:22px}h2{font:700 29px/1.18 Georgia;letter-spacing:-.02em}h3{margin:6px 0}header p{max-width:760px;font-size:18px}
+.eyebrow,label,small,.mono{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase}
+.eyebrow{display:flex;justify-content:space-between;border-top:3px solid;padding:12px 0;color:#006e65}label{display:block;color:#465e64;margin-bottom:7px}article{padding:23px;border:1px solid #d5dad3;background:#fffefa;border-radius:16px;min-width:0;margin-top:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dark{background:#11343c;color:white;border:0}.dark small{color:#8de2cf}.digit{font-size:clamp(34px,6vw,66px);font-weight:640;letter-spacing:-.05em;line-height:1.26;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.amber{color:#f7b672}
+p.note,.tip,footer{font-size:14px;color:#425b62}.dark .note{color:#c3d6d5}p.note{margin:10px 0 0}
+select,input,button{font:inherit;max-width:100%;border:1px solid #bccac7;padding:11px 12px;border-radius:9px;color:inherit;background:#fcfcf8}select{width:100%;text-overflow:ellipsis}button{background:#e8f4ef;border:0;color:#065c55;font-weight:650;cursor:pointer}button:hover,button:focus{background:#c9eade}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc8d45;outline-offset:2px}.action{background:#006c61;color:white}.action:hover,.action:focus{background:#0d534d}input[type=range]{accent-color:#077568;width:100%;margin:12px 0;padding:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.btns button{font-size:14px}.check{font:inherit;text-transform:none;letter-spacing:normal;display:flex;align-items:center;gap:8px}input[type=checkbox]{accent-color:#00756b;width:18px;height:18px}
+.bars{display:flex;gap:4px;align-items:flex-end;height:112px;padding-top:8px;border-bottom:1px solid #ccd7d3;margin-bottom:8px}.bars span{background:#08776b;text-align:center;flex:1;color:white;font:600 12px/20px system-ui;border-radius:5px 5px 0 0;min-width:0}.right span{background:#bb5d26}
+.track{background:#f4b77a;position:relative;height:14px;border-radius:8px;overflow:hidden;margin:16px 0 8px}.track div{height:100%;background:#20b69d}.track:after{content:'';position:absolute;top:0;left:50%;height:100%;border-right:2px solid white}.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.line{border-top:1px solid #d3ddd8;margin-top:18px;padding-top:16px}.callout{background:#f2ecdb;padding:14px 18px;border-radius:10px;margin-top:14px;font-size:15px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600}.math{font:560 16px/1.6 ui-monospace,monospace}.smallnum{font:650 clamp(25px,4vw,36px)/1.3 system-ui;letter-spacing:-.045em;color:#006e65}footer{margin-top:20px}a{color:#006e65}#sim{min-height:44px}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:0}article{padding:18px}.bars{height:100px}.bars span{font-size:10px}.eyebrow{font-size:10px}.row{flex-wrap:wrap}.digit{font-size:46px}.hosts .grid{grid-template-columns:1fr 1fr;gap:12px}.hosts h3{font-size:15px}.hosts .bars{gap:2px}.hosts .bars span{font-size:0}.mono{letter-spacing:0;font-size:11px}}
+</style>
+<main><header><div class="eyebrow"><span>Genesis Lab / 16.0</span><span>31.12.2026 · Лаборатория</span></div>
+<h1>Два выхода</h1><p>Может ли частица без памяти чаще попадать туда, где потом будет больше вариантов? Меняйте устройство комнат и проследите, где закономерность ломается.</p></header>
+<article class="hosts">
+<label for="pair">01 / Выберите пару комнат</label><select id="pair"></select>
+<p class="note" id="desc"></p>
+<div class="grid"><div><h3 id="ha"></h3><div class="bars" id="ba"></div><div class="tip" id="pa"></div></div><div><h3 id="hb"></h3><div class="bars right" id="bb"></div><div class="tip" id="pb"></div></div></div>
+<p class="note">Столбик обозначает достижимую лампу. Высота показывает, сколько кнопок к ней ведёт при фиксированном положении переключателя. Перед использованием выбранной комнаты положение меняется и становится известно.</p></article>
+<div class="grid"><article>
+<label for="leak">02 / Вес провода к выходу</label>
+<div class="row"><h2>Случайное блуждание</h2><strong id="lam"></strong></div>
+<p>Из центра частица идёт наугад по одному из проводов кнопок. От лампы можно вернуться по любому из её проводов с весом 1 или уйти через выход с весом λ. Первый выход фиксирует выбор.</p>
+<input aria-label="Логарифм веса выхода" id="leak" type="range" min="-2" max="1" step=".001" value="0">
+<div class="btns"><button id="unit">λ = 1</button><button id="bound">λ = 4/q</button><button id="slow">λ = 0,01</button></div>
+<label class="check"><input id="wire" type="checkbox">Сделать отдельный выход для каждой кнопки</label>
+<label for="future">Что случится после выбора</label>
+<select id="future"><option>Комнаты прежние</option><option>Поменять комнаты местами</option><option>Скрыть переключатель от всех</option></select>
+</article><article class="dark" aria-live="polite">
+<small>Вероятность выйти через A</small>
+<div class="digit" id="pro"></div>
+<div class="track"><div id="fill"></div></div><div class="row"><span id="va"></span><span class="amber" id="vb"></span></div>
+<h3 id="verdict" class="line"></h3><p class="note" id="msg"></p><p class="note" id="cost"></p>
+<details><summary>Как вычисляется вероятность</summary><p class="note">Для каждой комнаты складываем m/(m + λ) по достижимым лампам, где m — высота столбика. Делим сумму A на общую сумму. При отдельном выходе для каждой кнопки шанс выйти с каждой лампы одинаков.</p></details>
+</article></div>
+<article><div class="row"><strong>Проверка по отдельным траекториям</strong><span class="mono" id="n"></span></div><div class="btns"><button id="go" class="action">Запустить 5 000 частиц</button><button id="reset">Сбросить</button></div>
+<div id="sim" class="tip" aria-live="polite"></div></article>
+<article><label for="gate">03 / Вторая модель</label><h2>Можно ли обмануть две копии?</h2>
+<p>В каждой комнате одна копия пробует все кнопки, другая повторяет первую. Они начинают одинаково. Их бит включается, если загорелась хотя бы одна заранее помеченная лампа. Каждая метка и начальный бит случайны.</p>
+<div class="grid"><div><label for="gate">Когда комната подаёт сигнал</label><select id="gate"><option>Только первая копия включилась</option><option>Биты различаются · XOR</option><option>Монета при совпадении битов</option></select>
+<label for="tape" style="margin-top:14px">Откуда приходят сигналы</label><select id="tape"><option>Кнопки работают</option><option>Обеим копиям одна запись</option><option>У каждого входа своя запись</option></select>
+<label class="check" style="margin-top:12px"><input id="swap" type="checkbox">Случайно менять входы перед пробой</label>
+</div><div><div class="smallnum" id="p2"></div><p id="ties"></p><p class="note" id="ginfo"></p></div></div>
+<div class="callout" id="clue"></div></article>
+<article><label for="act">04 / Отдельный опыт с шумом</label><h2>Как долго система остаётся внутри</h2>
+<p>Теперь 15 кнопок. Кнопка i случайно даёт один из трёх исходов. В A это i, i+1, i+5, в B последний сдвиг равен 4. Считаем по кругу. Безошибочно различимых действий у A пять, у B четыре.</p>
+<div class="grid"><div><label for="act">Активность заполнения · <output id="actv"></output></label><input id="act" type="range" min=".05" max="4" value="1" step=".01"><div class="btns"><button id="critical">Точка равновесия √(5/3)</button></div></div>
+<div><div class="smallnum" id="res"></div><p class="note">Доля времени в A при обратимом заполнении. Переход возможен только из пустой комнаты. В стационарном режиме частоты переходов в обе стороны равны.</p></div></div>
+<details><summary>Почему знак меняется</summary><p>Занимать можно только кнопки без общих исходов. Набор из k занятых кнопок имеет вес x в степени k. Суммы весов комнат отличаются на x³(3x² − 5). При другом протоколе, где случайные кнопки занимают лампы до упора, проба одной случайной лампы даёт выбор A с вероятностью 293/600.</p></details></article>
+<footer>Формулы вычисляются в браузере с округлением. Имитация использует отдельные случайные шаги. Все элементы работают без сети. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/16">Код, точные дроби и доказательства</a>. Проект Артёма Прянишникова. Модели, расчёты и материалы подготовлены с ChatGPT.</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), rep=(x,n)=>Array(n).fill(x),sum=a=>a.reduce((s,x)=>s+x,0),fmt=(x,n=4)=>x.toFixed(n).replace('.',','),pct=(x,n=4)=>fmt(100*x,n)+' %',put=(id,v)=>$(id).textContent=v;
+const cases=[
+['2 кнопки · монета',[1,1],[2],'Кнопки A копируют или переворачивают результат броска. В B обе его копируют.'],
+['9 кнопок · одинаковая вероятность повтора',[4,...rep(1,5)],[3,2,2,2],'Обе комнаты дают повтор с вероятностью 7/27 для двух независимых проб.'],
+['27 кнопок · совпадают энтропия и повторы',[6,6,6,...rep(1,9)],[9,...rep(2,9)],'У обеих комнат чётное число исходов, совпадают энтропия и вероятность повтора.'],
+['54 кнопки · все кратности чётные',[12,12,12,...rep(2,9)],[18,...rep(4,9)],'Удвоили каждую группу. Ни одной нечётной кратности.'],
+['72 кнопки · совпадает и максимум',[18,12,12,12,...rep(2,9)],[18,18,...rep(4,9)],'Оба числа возможностей нечётные, все группы чётные. Наибольшая группа с обеих сторон равна 18.'],
+['10 кнопок · первая ничья при λ = 1',[5,...rep(1,5)],rep(2,5),'При весе 1 блуждание впервые теряет строгий порядок.'],
+['11 кнопок · первая ошибка при λ = 1',[7,1,1,1,1],[3,3,3,2],'Сравните вес 1 с весом 4/q. Обе комнаты остаются прежними.'],
+['17 кнопок · ошибка при одинаковой чётности',[10,...rep(1,7)],[3,3,3,3,3,2],'Восемь исходов против шести. При весе 1 преимущество у B.'],
+['8 кнопок · поровну возможностей',[4,4],[6,2],'Число возможностей одинаково. Здесь видна чувствительность блуждания к форме групп.']];
+cases.forEach((v,i)=>$('pair').add(new Option(v[0],i)));
+let lam=1,A,B,q,n=0,wins=0,steps=0,prob,mode='unit';
+function bars(arr,k,head){
+ put('h'+k,head+' · '+arr.length+' из '+q);$('b'+k).replaceChildren();
+ for(const x of arr){const el=document.createElement('span');el.style.height=(17+83*x/Math.max(...A,...B))+'%';el.textContent=x;$('b'+k).append(el)}put('p'+k,arr.join(' · '))}
+function hosts(){
+ const row=cases[$('pair').selectedIndex];A=row[1];B=row[2];q=sum(A);put('desc',row[3]);bars(A,'a','А');bars(B,'b','B');
+ if(mode==='bound')setLeak('bound');else compute()}
+function setLeak(m){mode=m;lam=m==='bound'?4/q:m==='unit'?1:m==='slow' ? .01 : 10**Number($('leak').value);
+ $('leak').value=Math.log10(lam);compute()}
+function compute(){
+ put('lam','λ = '+fmt(lam,5));const W=arr=>sum(arr.map(m=>m/(m+lam*($('wire').checked?m:1))*($('wire').checked?m:1)));
+ const a=W(A),b=W(B);prob=a/(a+b);put('pro',pct(prob));$('fill').style.width=(prob*100)+'%';put('va','А '+pct(prob,2));put('vb','B '+pct(1-prob,2));
+ put('cost','Средний путь до выхода · '+fmt(4*q/(lam*(a+b)),2)+' шага.');
+ let f=$('future').selectedIndex,da=A.length,db=B.length;if(f===1)[da,db]=[db,da];if(f===2)da=db=1;
+ put('verdict',da===db?'Будущие возможности равны':Math.abs(prob-.5)<1e-12?'Частица не различает комнаты':(prob-.5)*(da-db)>0?'Чаще попадает к большему выбору':'Чаще попадает к меньшему выбору');
+ put('msg','После решения доступно действий у A и B — '+da+' и '+db+'. '+(f?'Последующая перемена не влияет на уже пройденный путь.':$('wire').checked?'У любой лампы одинаковая доля проводов к выходу.':'При λ ≤ 4/q порядок разных по размеру наборов гарантирован для любой такой пары.'));
+ reset();other()}
+function reset(){n=wins=steps=0;put('n','');put('sim','Каждый запуск моделирует переходы от центра к лампе, а затем к выходу или обратно. Небольшие эффекты могут затеряться в случайных колебаниях.')}
+function run(){
+ const hub=[];[A,B].forEach((arr,i)=>arr.forEach(m=>{for(let k=0;k<m;k++)hub.push([i,m])}));
+ for(let i=0;i<5000;i++){for(;;){let [j,m]=hub[Math.floor(Math.random()*hub.length)];const z=lam*($('wire').checked?m:1);steps+=2;if(Math.random()<(z/(z+m))){wins+=1-j;break}}}
+ n+=5000;put('n',n.toLocaleString('ru')+' частиц');put('sim','Вышли через A · '+wins+' из '+n+' ('+pct(wins/n,3)+'). Отклонение от расчёта '+fmt(100*(wins/n-prob),3)+' п. п. Среднее число шагов '+fmt(steps/n,2)+'.')}
+function other(){
+ const t=$('tape').selectedIndex,g=$('gate').selectedIndex,s=$('swap').checked&&t===2;
+ function emit(arr){let L=t===1?0:(1-2**(1-arr.length))/4;return g===2 ? .5+(s?0:L/2):L*(g===0&&s ? .5 : 1)}
+ const a=emit(A),b=emit(B);
+ put('p2',pct((1+a-b)/2,5)+' за A');put('ties','Только A · '+pct(a*(1-b),3)+' / только B · '+pct(b*(1-a),3)+' / ничья · '+pct(a*b+(1-a)*(1-b),3));
+ put('ginfo','При ничьей выбор определяет честная монета. '+(g===2?'Если биты различаются, сигнал равен первому биту.':'Одинаковые записи дают одинаковые конечные биты.'));
+ put('clue',s?(g===2?'Перестановка входов устранила ложную разницу. Отключите запись и сравните результат.':g===1?'XOR не замечает перестановку. Даже отключённые кнопки способны имитировать эффект.':'Ложная разница стала вдвое меньше. Попробуйте монету при совпадении битов.'):'Запись отключает влияние кнопок во время пробы. Выберите разные записи и случайную перестановку входов. После пробы копии возвращаются в логический порядок.')}
+function occupancy(x){put('actv',fmt(x,5));let b=1+15*x+60*x*x+65*x**3+15*x**4,a=b+x**3*(3*x*x-5);put('res',pct(a/(a+b),4)+' времени')}
+$('pair').onchange=hosts;$('leak').oninput=()=>setLeak('slider');['unit','bound','slow'].forEach(id=>$(id).onclick=()=>setLeak(id));
+$('wire').onchange=compute;$('future').onchange=compute;$('go').onclick=run;$('reset').onclick=reset;
+['gate','tape','swap'].forEach(k=>$(k).onchange=other);$('act').oninput=()=>occupancy(+$('act').value);$('critical').onclick=()=>{let x=Math.sqrt(5/3);$('act').value=x;occupancy(x)};hosts();occupancy(1)
+</script></html>

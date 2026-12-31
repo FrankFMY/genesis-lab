@@ -1,0 +1,2 @@
+rule,gate,coupled,reversible,small,large,strict,only_d,sham,strong,curve
+167,6,1,0,1,1,1,1,1,1,0 1/8 3/16 7/32 15/64 31/128 63/256 127/512 255/1024

@@ -1,0 +1,9 @@
+manual_at_use,probe,gate,menuA,menuB,pA,pB,Aonly,Bonly,tie,forcedA
+1,manual,one,2,1,1/8,0,1/8,0,7/8,9/16
+1,manual,fair,2,1,9/16,1/2,9/32,7/32,1/2,17/32
+0,manual,one,1,1,1/8,0,1/8,0,7/8,9/16
+0,manual,fair,1,1,9/16,1/2,9/32,7/32,1/2,17/32
+0,common,one,1,1,0,0,0,0,1,1/2
+0,common,fair,1,1,1/2,1/2,1/4,1/4,1/2,1/2
+0,separate,one,1,1,3/64,0,3/64,0,61/64,67/128
+0,separate,fair,1,1,1/2,1/2,1/4,1/4,1/2,1/2
