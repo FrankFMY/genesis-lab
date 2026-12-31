@@ -1,0 +1,13 @@
+condition,old_A_on_left,p_left,p_has_control
+original,0,61/128,67/128
+original,1,67/128,67/128
+announced_swap,0,67/128,67/128
+announced_swap,1,61/128,67/128
+hidden_swap,0,61/128,61/128
+hidden_swap,1,67/128,61/128
+scrambled,0,1/2,1/2
+scrambled,1,1/2,1/2
+both_passive,0,61/128,0
+both_passive,1,67/128,0
+both_live,0,61/128,1
+both_live,1,67/128,1

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis 17 · Кто управляет следующим действием?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2efe6;color:#172e35;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1060px,93%);margin:24px auto 50px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:4px solid;padding:15px 0 9px}
+small,.mono,label{display:block;font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#16675e}
+h1,h2,p{margin:0 0 .52em}h1{font:700 clamp(38px,5.9vw,66px)/1.08 Georgia,serif;letter-spacing:-.043em;margin:22px 0 16px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.16;letter-spacing:-.03em}
+header p{max-width:785px;font-size:18px}
+article{padding:24px;border:1px solid #d5d9d2;background:#fffefa;border-radius:12px;min-width:0;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.dark{background:#12333d;color:#fff;border:0}
+.dark small{color:#8de2cf}.num{font-size:clamp(37px,5.5vw,63px);font-weight:640;letter-spacing:-.045em;line-height:1.35;font-variant-numeric:tabular-nums}
+.amber{color:#ffc380}.mint{color:#8de2cf}.note,footer{font-size:14px;color:#40585d}.dark .note{color:#c1d9d6}
+select,input,button{font:inherit;min-width:0;max-width:100%;border:1px solid #bbc9c6;padding:10px 12px;border-radius:8px;color:inherit;background:#fcfcf8}
+select{width:100%;text-overflow:ellipsis}button{background:#e2f1e8;border:0;color:#035b52;font-weight:650;cursor:pointer}
+button:hover,button:focus{background:#c9eade}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da8440;outline-offset:2px}
+.primary{background:#026a5d;color:white}.primary:hover,.primary:focus{background:#0d534d}
+input[type=range]{accent-color:#077568;width:100%;margin:12px 0;padding:0}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.buttons button{font-size:14px}
+label{margin-top:14px;margin-bottom:5px}.line{border-top:1px solid #d3ddd8;margin-top:15px;padding-top:14px}
+.dark .line{border-color:#44616a}.box{background:#f2ecdb;padding:14px 18px;border-radius:10px;margin-top:14px;font-size:15px}
+.xl{font:650 clamp(25px,4vw,36px)/1.3 system-ui;letter-spacing:-.04em;color:#006e65;font-variant-numeric:tabular-nums}
+svg{display:block;max-width:100%;width:100%;height:auto;margin:8px 0}output{color:#ac4c19}footer{margin-top:20px}a{color:#006e65}
+.swatch{display:inline-block;width:11px;height:11px;background:#046f63;border-radius:2px;margin:0 6px}
+.dot{border-radius:50%;background:#c26428}.bars{height:8px;margin:12px 0 18px;background:#a5b1ae;position:relative}
+.bars:after{content:'';position:absolute;left:50%;top:-4px;height:16px;border-right:2px solid #173238}
+.bars div{position:absolute;height:8px;background:#077566}
+.slots{display:flex;gap:5px;padding:13px 0}.slots span{flex:1;background:#e6f4eb;color:#086554;text-align:center;padding:11px 3px;border-radius:5px;font-weight:700}
+.slots .other{background:#f8eadd;color:#934611}summary{cursor:pointer;color:#16675e}details{margin-top:16px}
+@media(max-width:735px){.grid{grid-template-columns:1fr;gap:0}article{padding:17px}small,.mono,label{font-size:11px}header p{font-size:16px}.num{font-size:48px}}
+</style></head>
+<body><main><header><div class="row"><small>Genesis 17.0 / Лаборатория</small><small>31.12.2026</small></div>
+<h1>Кто управляет следующим действием?</h1>
+<p>Агент выбирает дверь, затем выдаёт случайную команду. Через одну дверь команда определяет его следующее действие, через другую меняет внешний индикатор. Обе двери занимают одинаковое время. Никаких наград.</p></header>
+<div class="grid"><article><small>01 / Свободный выбор</small>
+<h2>Что произойдёт при смене ролей</h2>
+<p>После 32 решений метки без предупреждения меняются ролями. Обе метки знакомы. Память хранит последние четыре наблюдения для каждой метки.</p>
+<label for="model">Механизм</label><select id="model"><option value="self">Команда и собственный бит</option><option value="four_slots">Четыре равноправных сигнала</option><option value="with_source">Четыре сигнала и внешний источник</option><option value="external">Команда и внешний индикатор</option><option value="opposed">Один сигнал обратной связи перевёрнут</option><option value="untied">Независимые знаки связи</option><option value="frozen">Одна таблица на всю жизнь</option><option value="erase">Стереть память при смене ролей</option></select>
+<label for="time">Решение <output id="trial"></output> из 65</label><input id="time" type="range" min="1" max="65" step="1" value="32">
+<div class="buttons"><button id="first">Начало</button><button id="before">До смены</button><button id="after">Сразу после</button><button id="last">Финал</button></div>
+</article><article class="dark" aria-live="polite">
+<small>Выбор собственного управления</small>
+<div class="num" id="prob"></div><strong id="meaning" class="mint"></strong>
+<p class="note line" id="explain"></p>
+<small>Имитация отдельных агентов</small>
+<div id="emp" class="num amber" style="font-size:32px"></div>
+<p class="note" id="observed"></p></article></div>
+<article><div class="row"><strong>Как меняется предпочтение</strong><span class="note"><i class="swatch"></i>Расчёт <i class="swatch dot"></i>Имитация</span></div>
+<svg id="plot" viewBox="0 0 800 260" role="img" aria-label="График доли выбора собственного контроля по номеру решения"></svg>
+<div class="note" id="caption"></div></article>
+<article><small>02 / Какой опыт попадает в память</small><h2>Уберите выделенный вход</h2>
+<p>Агент видит свою команду, два регистра и последующее действие. Для каждого решения он случайно оставляет часть этих позиций. Сравните наборы с равным числом проб на каждую дверь.</p>
+<div class="grid"><div>
+<label for="extra">Доступные записи</label><select id="extra"><option value="0">Только четыре сигнала</option><option value="1">Открыть источник внешнего сигнала</option><option value="2">Ещё раз записать внешний регистр</option><option value="3">Дважды продублировать внешний регистр</option></select>
+<label for="keep">Шанс сохранить позицию <output id="keepval"></output></label><input id="keep" type="range" min="0" max="1" value=".5" step=".01">
+<div class="buttons"><button id="half">Оставить половину в среднем</button><button id="all">Оставить все</button></div></div>
+<div><div class="xl" id="hidden"></div><div class="note">Вероятность выбрать управление собой</div>
+<div class="slots" id="symbols"></div><div id="maskmsg" class="note"></div></div></div>
+<details><summary>Как это вычисляется</summary><p>Если в записи a копий одной случайной величины и b копий другой, среднее сходство двух записей равно (1 + zᵃ)(1 + zᵇ)/4. Здесь z — вероятность пропустить позицию. Вероятность выбора равна половине плюс разница средних сходств, умноженная на 3/32.</p></details></article>
+<article><small>03 / Причинная ловушка</small><h2>Исправный рычаг или иллюзия?</h2>
+<p>В комнате A команда действительно меняет результат, но иногда с ошибкой. В комнате B источник заранее определяет и подсказку к команде, и результат. В B вмешательство в саму команду ничего не меняет. Предусмотрены четыре пробы на каждую комнату.</p>
+<div class="grid"><div>
+<label for="noise">Вероятность ошибки в A <output id="noiseval"></output></label><input id="noise" type="range" min="0" max=".5" step=".01" value=".25">
+<label for="flip">Вероятность изменить подсказку в B <output id="flipval"></output></label><input id="flip" type="range" min="0" max="1" step=".01" value="0">
+<div class="buttons"><button id="trap">Ложная связь</button><button id="private" class="primary">Независимая команда</button><button id="anti">Всегда наоборот</button></div></div>
+<div><div class="xl" id="control"></div><div class="note">Вероятность выбрать A</div>
+<div class="bars"><div id="delta"></div></div><strong id="status"></strong>
+<div class="note" id="why"></div></div></div>
+<div class="box">Перевод подсказки в противоположную команду со 100% вероятностью снова даёт совершенную связь с внешним источником. Чтобы её разрушить, нужно иногда следовать подсказке, а иногда менять её.</div></article>
+<article><small>04 / Что позволяют узнать пробы</small><h2>Одинаковые записи, разные причины</h2>
+<p>Здесь исправная команда всегда проходит. Другая дверь копирует подсказку. Каждая дверь независимо с вероятностью 1/2 переворачивает кодировку раз и навсегда. В обеих комнатах используется одна последовательность вмешательств.</p>
+<div class="grid"><div>
+<label for="m">Проб на дверь <output id="mval"></output></label><input id="m" type="range" min="1" max="16" value="4" step="1">
+<label for="intervene">Вероятность изменить подсказку <output id="rate"></output></label><input id="intervene" type="range" min="0" max="1" step=".01" value="0">
+<div class="buttons"><button id="identical">Без вмешательства</button><button id="fair">Честная монета</button></div></div>
+<div><div class="xl" id="device"></div><div class="note">Шанс выбора рабочей двери устройством</div><div class="xl" id="best"></div><div class="note">Точность идеального распознавания с равными начальными шансами</div></div></div>
+<div id="remark" class="box"></div></article>
+<article><small>05 / Отдельные решения</small><h2>Запустите механизм сами</h2>
+<p>Этот опыт повторяет первый режим с двумя битами памяти в каждой записи. В начале память каждого агента пуста. На 33-м шаге роли меняются. Имитация использует случайные знаки и локальные пороги.</p>
+<div class="buttons"><button class="primary" id="run">Ещё 10 000 агентов</button><button id="reset">Сбросить</button></div>
+<div class="row"><span id="runs" class="mono"></span><strong id="sim"></strong></div><div class="note" id="interval"></div></article>
+<footer>Расчёты и имитации различаются из-за случайности выборки. В первой части показаны результаты точного пересчёта и заранее проведённых серий. В последней части новые траектории создаются на вашем устройстве. Документ работает без сети. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/17">Код, проверки и доказательства</a>. Проект Артёма Прянишникова. Модели и материалы подготовлены с ChatGPT.</footer></main>
+<script>
+'use strict';
+const data=__CURVES__;
+const el=k=>document.getElementById(k), val=k=>+el(k).value, put=(k,x)=>el(k).textContent=x;
+const fmt=(x,n=4)=>(100*x).toFixed(n).replace('.',',')+'%', integer=n=>n.toLocaleString('ru-RU');
+function update(){
+ const mode=el('model').value, i=val('time')-1, {p,hits,n}=data[mode], observed=hits[i]/n;
+ put('trial',i+1);put('prob',fmt(p[i]));
+ put('meaning',Math.abs(p[i]-.5)<1e-10?'Равные шансы':p[i]>.5?'Чаще выбирает контроль над собой':'Чаще выбирает внешний индикатор');
+ put('explain',(i<32?'Действует начальное назначение. ':i===32?'Первое решение после смены. ':'После смены прошло решений — '+(i-32)+'. ')+({self:'В памяти остаётся связь команды с последующим действием.',four_slots:'Ни один из четырёх входов не выделен заранее.',with_source:'Оба источника представлены симметрично.',external:'Механизм запоминает результат на внешнем индикаторе.',opposed:'Знак второго обновления обращён.',untied:'Средний вклад двух независимых знаков равен нулю.',frozen:'Здесь усреднены все 16 постоянных таблиц.',erase:'При смене обе истории очищаются.'})[mode]);
+ put('emp',fmt(observed));put('observed',integer(hits[i])+' из '+integer(n)+' траекторий на этом шаге.');
+ const range=Math.abs(Math.max(...p)-.5)<.01&&Math.min(...p)>.49 ? .006 : .041;
+ const X=t=>72+t*11,Y=r=>119-92*(r-.5)/range;
+ let s='<rect x="418.5" y="12" width="357.5" height="211" fill="#f3edde"/>';
+ for(const d of [-1,0,1]){let y=Y(.5+range*d);s+='<path d="M72 '+y+'H776" stroke="'+(d?'#cfdbd6':'#233c44')+'" stroke-dasharray="'+(d?'3 3':'6 3')+'"/><text x="64" y="'+(y+5)+'" text-anchor="end" font-size="15" fill="#23424a">'+fmt(.5+range*d,1)+'</text>'}
+ for(const t of [0,8,16,24,32,40,48,56,64])s+='<text x="'+X(t)+'" y="246" text-anchor="middle" font-size="16" fill="#334f53">'+(t+1)+'</text>';
+ s+='<polyline fill="none" stroke="#006756" stroke-width="3.5" points="'+p.map((v,t)=>X(t)+','+Y(v)).join(' ')+'"/>';
+ hits.forEach((v,t)=>{s+='<circle r="2.7" fill="#c86425" cx="'+X(t)+'" cy="'+Y(v/n)+'"/>'});
+ s+='<path d="M'+X(i)+' 12V222" stroke="#243842" stroke-width="1.5"/><circle cx="'+X(i)+'" cy="'+Y(p[i])+'" r="6" fill="#006756" stroke="white" stroke-width="2"/>';
+ el('plot').innerHTML=s;
+ put('caption','Затенение начинается с 33-го решения. Линия 50% соответствует равным шансам. Масштаб по вертикали увеличен для различимости. Каждая точка относится к выбранному режиму.');
+}
+function masked(){
+ const k=val('extra'),t=val('keep'),z=1-t;put('keepval',fmt(t,0));
+ const K=(a,b)=>(1+z**a)*(1+z**b)/4;
+ const slots=[[3,1,2,2],[3,2,2,3],[3,2,2,3],[3,3,2,4]][k];
+ const [a,b,c,d]=slots;let p=.5+3*(K(a,b)-K(c,d))/32;
+ put('hidden',fmt(p,5));
+ el('symbols').innerHTML=Array.from({length:a+b},(_,i)=>i<a?'<span>U</span>':'<span class="other">X</span>').join('');
+ put('maskmsg','В комнате с управлением собой в записи '+a+' × U и '+b+' × X. В другой '+c+' × U и '+d+' × X. Показаны источники до случайного пропуска позиций.');
+}
+function challenge(){
+ let e=val('noise'),f=val('flip'),p=.5+3/32*(f-e)*(1-e-f);
+ put('noiseval',fmt(e,0));put('flipval',fmt(f,0));put('control',fmt(p,5));
+ el('delta').style.width=Math.abs(p-.5)*2000+'%';el('delta').style.left=(50+Math.min(0,p-.5)*2000)+'%';
+ put('status',Math.abs(p-.5)<1e-10?'Ничья':p>.5?'Чаще выбирает A':'Чаще выбирает B');
+ put('why',(e===.5?'При ошибке 50% команда не даёт статистического контроля ни в одной комнате. ':'В A действие влияет на распределение результата. ')+'Полоска показывает отклонение от 50% в диапазоне ±2,5 процентного пункта.');
+}
+function benchmark(){
+ const m=val('m'),f=val('intervene');put('mval',m);put('rate',fmt(f,0));
+ put('device',fmt(.5+(m-1)*f*(1-f)/(8*m)));put('best',fmt(1-(f**m+(1-f)**m)/2));
+ put('remark',f===0||f===1||m===1?'При неизвестном способе кодирования эти наблюдения совместимы с обеими причинами.':'Если хотя бы один раз согласиться с подсказкой и хотя бы один раз её изменить, исправную дверь здесь можно вычислить точно. Агенту не задана такая задача.');
+}
+el('m').oninput=benchmark;el('intervene').oninput=benchmark;
+el('identical').onclick=()=>{el('intervene').value=0;benchmark()};
+el('fair').onclick=()=>{el('intervene').value=.5;benchmark()};
+benchmark();
+let n=0,wins=0;
+function simulate(){
+ const bit=()=>Math.random()<.5?0:1;
+ for(let k=0;k<10000;k++){
+  let banks=[[],[]],selected=0;
+  for(let t=0;t<65;t++){
+   let f=Math.floor(16*Math.random()),g=2*bit()-1,v=[0,0];
+   for(let j=0;j<2;j++)for(const record of banks[j])v[j]+=2*((f>>record)&1)-1;
+   let h=8*Math.random()<4+g*v[bit()]?1:-1;
+   selected=16*Math.random()<8+g*h*(v[0]-v[1])?0:1;
+   let u=bit(),x=bit(),y=(selected===Number(t>=32))?u:x;
+   let b=banks[selected];b.push(2*u+y);if(b.length>4)b.shift()
+  }
+  wins+=selected
+ }
+ n+=10000;put('runs',integer(n)+' агентов');put('sim',fmt(wins/n,3)+' на 65-м решении');
+ put('interval','Расчёт по всем историям даёт '+fmt(data.self.p[64])+'. Стандартная ошибка вашей доли около '+(100*Math.sqrt((wins/n)*(1-wins/n)/n)).toFixed(3).replace('.',',')+' п. п.');
+}
+function reset(){n=wins=0;put('runs','Пока нет запусков');put('sim','');put('interval','При небольшом числе траекторий доля может заметно отличаться от расчёта.')}
+el('model').onchange=update;el('time').oninput=update;
+Object.entries({first:1,before:32,after:33,last:65}).forEach(([id,t])=>el(id).onclick=()=>{el('time').value=t;update()});
+el('extra').onchange=masked;el('keep').oninput=masked;el('half').onclick=()=>{el('keep').value=.5;masked()};el('all').onclick=()=>{el('keep').value=1;masked()};
+el('noise').oninput=challenge;el('flip').oninput=challenge;
+for(const [id,f] of Object.entries({trap:0,private:.5,anti:1}))el(id).onclick=()=>{el('noise').value=.25;el('flip').value=f;challenge()};
+el('run').onclick=simulate;el('reset').onclick=reset;
+update();masked();challenge();reset();
+</script></body></html>

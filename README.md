@@ -2,11 +2,19 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/16/README.md) · [Mathematical note](studies/16/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/17/README.md) · [Mathematical note](studies/17/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
 
-Genesis is a collection of 16 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+Genesis is a collection of 17 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
 
 **Open questions for reviewers** · [Clock memory](review/14.md) · [Cycle sampling](review/15.md) · [Behavioural controls](review/controls.md) · [Three-page PDF](review/Genesis-14-15-Review.pdf)
+
+## Genesis 17 · Who controls the next action?
+
+Two doors take the same time. Behind one, a fresh command sets the controller’s next action. Behind the other, it sets an external indicator. The controller starts with empty memory, chooses freely and receives no rewards. It picks the first route with probability **52.33%** by decision 32. Swap the roles in secret and the probability falls to **47.67%**, then recovers as the controller gathers new evidence.
+
+A second version treats four signals equally and still shows a small bias. Adding the outside source to the record removes the bias exactly. We prove a positive long-run effect in the two original designs for every finite memory length of at least two records per door. A disconnected imitation sometimes wins against a working channel. The experiment identifies a memory effect and leaves the question of an autonomous goal open.
+
+[Protocol](studies/17/PLAN.md) · [Technical note and proofs](studies/17/REVIEW.md) · [Russian report](studies/17/Genesis-17-Report.pdf) · [Offline lab](studies/17/Genesis-17-Lab.html) · [Code and data](studies/17/README.md)
 
 ## Genesis 16 · Choice without an objective
 
@@ -33,14 +41,14 @@ Of 4,782,969 three-state rules in one fixed family, 426 consistently signal on e
 Python 3.12 with the standard library suffices for the first two commands.
 
 ```sh
-python studies/16/certificate.py
+python studies/17/certificate.py
 python scripts/check.py
 ```
 
-The second command checks the archived contents, both recent manifests and small certificates for studies 14 to 16. To regenerate study 16, use a writable checkout with a C++17 compiler. The same command in studies/15 rebuilds the previous rule enumerations.
+The second command checks the archived contents, three recent manifests and small certificates for studies 14 to 17. To regenerate the data for study 17, use a writable checkout with a C++17 compiler. The same command in studies/15 or studies/16 rebuilds that study’s data.
 
 ```sh
-cd studies/16
+cd studies/17
 python run.py --data
 ```
 
@@ -66,6 +74,7 @@ For earlier studies the original scripts, reports and labs are readable in place
 | [14](studies/14/README.md) | How much memory explains a preference? | [PDF](studies/14/Genesis-14-Report.pdf) | [HTML](studies/14/Genesis-14-Lab.html) |
 | [15](studies/15/README.md) | Can parity imitate a preference for future options? | [PDF](studies/15/Genesis-15-Report.pdf) | [HTML](studies/15/Genesis-15-Lab.html) |
 | [16](studies/16/README.md) | Can a memoryless system favour more options without testing cycle parity? | [PDF](studies/16/Genesis-16-Report.pdf) | [HTML](studies/16/Genesis-16-Lab.html) |
+| [17](studies/17/README.md) | Can a controller learn to favour control over its next action without rewards or faster routes? | [PDF](studies/17/Genesis-17-Report.pdf) | [HTML](studies/17/Genesis-17-Lab.html) |
 
 Download the HTML before opening it locally. GitHub's file viewer displays the source.
 

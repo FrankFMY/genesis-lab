@@ -1,0 +1,28 @@
+test,C_A,C_B,gain,p_A,interpretation
+uy,1/2,1/4,1,67/128,change stored fields
+uz,1/4,1/2,1,61/128,change stored fields
+y,1/2,1/2,1,1/2,change stored fields
+u,1/2,1/2,1,1/2,change stored fields
+yz,1/4,1/4,1,1/2,change stored fields
+uxy,1/4,1/4,1,1/2,change stored fields
+uyz,1/4,1/4,1,1/2,change stored fields
+uxyz,1/4,1/4,1,1/2,change stored fields
+independent_encodings_0,1/2,1/4,1,67/128,fixed sign recoding
+independent_encodings_1,1/2,1/4,1,67/128,fixed sign recoding
+independent_encodings_2,1/2,1/4,1,67/128,fixed sign recoding
+independent_encodings_3,1/2,1/4,1,67/128,fixed sign recoding
+cut,1/2,1/4,0,1/2,independent signs or deleted loop
+opposed,1/2,1/4,-1,61/128,reverse one internal update
+both_negative,1/2,1/4,1,67/128,reverse both internal updates
+same_history,1/4,1/4,1,1/2,identically distributed histories
+exchange_memory,1/4,1/2,1,61/128,exchange tag banks before choice
+future_override,1/2,1/4,1,67/128,actuation disabled only after choice
+unplug_next_motor,1/2,1/4,1,67/128,history retained while Y no longer drives emitted action
+override_during_exposure,1/4,1/4,1,1/2,independent replacement of U
+live_vs_constant,1/2,1/2,1,1/2,passive state always zero
+noisy_vs_constant,5/16,1/2,1,247/512,live flips with probability 1/4
+masked_no_context,1/4,1/4,1,1/2,fair mask not stored
+masked_context,1/4,1/8,1,131/256,same mask recorded
+false_agency,1/2,1/4,1,67/128,A and B both passive
+live_vs_common,1/2,1/2,1,1/2,same data without interventions
+noisy_vs_common,5/16,1/2,1,247/512,both outputs balanced
