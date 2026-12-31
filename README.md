@@ -1,0 +1,65 @@
+# Genesis Lab
+
+**Can a system look as if it values future options without receiving a reward?**
+
+[По-русски](docs/README.ru.md) · [Latest study](studies/15/README.md) · [Mathematical note](studies/15/REVIEW.md) · [Questions for reviewers](docs/REVIEW.md) · [Reproduce](#reproduce)
+
+Genesis is a collection of 15 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+
+## A test you can break
+
+Behind either door there are six buttons and six outcomes. Each button can produce either of its two neighbouring outcomes with equal probability. Which door offers more actions that you can distinguish with certainty from one observed outcome?
+
+![One ring allows three non-overlapping buttons. Two triangles allow only two.](docs/doors.svg)
+
+Of 4,782,969 three-state rules in one fixed family, 426 consistently signal on even components and 4,700 on odd components through length 20. For two randomly selected representatives within these groups, we give arguments for arbitrary lengths. The first rule appears to favour the more capable door. A transfer test with **13 buttons** makes it choose the less capable door whenever it makes a strict choice. Local parity explains the response.
+
+[Read the 14-page report in Russian](studies/15/Genesis-15-Report.pdf) · [Download the offline lab](studies/15/Genesis-15-Lab.html) · [Inspect the smallest check](studies/15/certificate.py)
+
+**The observation limit.** With random labels and equal priors, a query shows both outcomes of one named button. For a cycle of length 2m versus two cycles of odd length m, fewer than m queries leave the observer at chance. At exactly m the optimal accuracy is 1/2 + 2^(m−1) / binom(2m,m). For six buttons this gives 70%. Five queries give certainty. See the [derivation and its dependence on the known deck theorem](studies/15/REVIEW.md).
+
+## Reproduce
+
+Python 3.12 with the standard library suffices for the first two commands.
+
+```sh
+python studies/15/certificate.py
+python scripts/check.py
+```
+
+The second command checks the archived contents, the current manifest and small certificates for studies 14 and 15. To rerun both complete rule enumerations and regenerate the current data, use a writable checkout with a C++17 compiler.
+
+```sh
+cd studies/15
+python run.py --data
+```
+
+For earlier studies the original scripts, reports and labs are readable in place. Larger data files are packed per study. To recreate every original directory, run `python scripts/restore.py --out recovered` from the root, then follow that study's instructions in the recovered copy. Only a fresh destination is accepted. [Provenance](docs/provenance.json) records the source archive digests and each member's digest. The historical import is a snapshot, with no reconstructed commit dates.
+
+## Study index
+
+| Study | Question | Report | Offline lab |
+|---|---|---|---|
+| [01](studies/01/README.md) | What can an observer learn from inside? | [MD](studies/01/Genesis-Report.md) | — |
+| [02](studies/02/README.md) | How can a hidden region be detected? | [MD](studies/02/Genesis-2-Report.md) | [HTML](studies/02/lab.html) |
+| [03](studies/03/README.md) | Can the observer discover additional memory? | [MD](studies/03/Genesis-3-Report.md) | [HTML](studies/03/Genesis-3-Lab.html) |
+| [04](studies/04/README.md) | When should a theory be tested? | [MD](studies/04/Genesis-4-Report.md) | [HTML](studies/04/Genesis-4-Lab.html) |
+| [05](studies/05/README.md) | Can a clock replace observation? | [MD](studies/05/Genesis-5-Report.md) | [HTML](studies/05/Genesis-5-Lab.html) |
+| [06](studies/06/README.md) | What does causal consistency imply? | [MD](studies/06/Genesis-6-Report.md) | [HTML](studies/06/Genesis-6-Lab.html) |
+| [07](studies/07/README.md) | Prediction or intervention? | [MD](studies/07/Genesis-7-Report.md) | [HTML](studies/07/Genesis-7-Lab.html) |
+| [08](studies/08/README.md) | When should an investigation stop? | [PDF](studies/08/Genesis-8-Final.pdf) | [HTML](studies/08/Genesis-8-Lab.html) |
+| [09](studies/09/README.md) | What can an internal observer identify? | [PDF](studies/09/Genesis-9-Report.pdf) | [HTML](studies/09/Genesis-9-Lab.html) |
+| [10](studies/10/README.md) | Can a world record itself? | [PDF](studies/10/Genesis-10-Report.pdf) | [HTML](studies/10/Genesis-10-Lab.html) |
+| [11](studies/11/README.md) | How does a local prediction arise? | [PDF](studies/11/Genesis-11-Report.pdf) | [HTML](studies/11/Genesis-11-Lab.html) |
+| [12](studies/12/README.md) | What can a system restore? | [PDF](studies/12/Genesis-12-Report.pdf) | [HTML](studies/12/Genesis-12-Lab.html) |
+| [13](studies/13/README.md) | Can the restored state change? | [PDF](studies/13/Genesis-13-Report.pdf) | [HTML](studies/13/Genesis-13-Lab.html) |
+| [14](studies/14/README.md) | How much memory explains a preference? | [PDF](studies/14/Genesis-14-Report.pdf) | [HTML](studies/14/Genesis-14-Lab.html) |
+| [15](studies/15/README.md) | Can parity imitate a preference for future options? | [PDF](studies/15/Genesis-15-Report.pdf) | [HTML](studies/15/Genesis-15-Lab.html) |
+
+Download the HTML before opening it locally. GitHub's file viewer displays the source.
+
+## Status and contribution record
+
+Artem Prianishnikov set the research direction and requested the successive tests. ChatGPT designed the concrete models, implemented and ran the computations, and drafted the arguments and reports. The project has no independent peer review and makes no claim of priority. Questions about the origin of the universe motivated the series. These experiments establish properties of specified finite models.
+
+Please cite the study number and commit. Corrections, smaller counterexamples and earlier references are especially welcome. See the [review guide](docs/REVIEW.md).
