@@ -1,0 +1,7 @@
+# The hash manifest covers original bytes across operating systems.
+* -text
+*.pdf binary
+*.zip binary
+*.i64 binary
+*.csv linguist-generated=true
+*.html linguist-generated=true
