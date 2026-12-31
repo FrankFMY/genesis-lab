@@ -6,8 +6,8 @@ authors:
   - family-names: Prianishnikov
     given-names: Artem
 repository-code: "https://github.com/FrankFMY/genesis-lab"
-version: "22.0"
-date-released: "2026-12-31"
+version: "23.0"
+date-released: "2027-01-01"
 keywords:
   - artificial life
   - cellular automata

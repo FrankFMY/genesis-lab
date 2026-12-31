@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis 23 · Кому верить?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f4;color:#172e35;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1060px,93%);margin:24px auto 50px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:4px solid;padding:15px 0 9px}
+small,.mono,label{display:block;font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#125b70}
+h1,h2,p{margin:0 0 .52em}h1{font:700 clamp(38px,5.9vw,66px)/1.08 Georgia,serif;letter-spacing:-.043em;margin:22px 0 16px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.16;letter-spacing:-.03em}
+header p{max-width:785px;font-size:18px}
+article{padding:24px;border:1px solid #d5d9d2;background:#ffffff;border-radius:12px;min-width:0;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.dark{background:#12333d;color:#fff;border:0}
+.dark small{color:#aae7f8}.num{font-size:clamp(37px,5.5vw,63px);font-weight:640;letter-spacing:-.045em;line-height:1.35;font-variant-numeric:tabular-nums}
+.amber{color:#ffc380}.mint{color:#aae7f8}.note,footer{font-size:14px;color:#40585d}.dark .note{color:#c1d9d6}
+select,input,button{font:inherit;min-width:0;max-width:100%;border:1px solid #bbc9c6;padding:10px 12px;border-radius:8px;color:inherit;background:#fcfcf8}
+select{width:100%;text-overflow:ellipsis}button{background:#e3edf3;border:0;color:#115071;font-weight:650;cursor:pointer}
+button:hover,button:focus{background:#cadde5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da8440;outline-offset:2px}
+.primary{background:#0d566e;color:white}.primary:hover,.primary:focus{background:#0d534d}
+input[type=range]{accent-color:#077568;width:100%;margin:12px 0;padding:0}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.buttons button{font-size:14px}
+label{margin-top:14px;margin-bottom:5px}.line{border-top:1px solid #d3ddd8;margin-top:15px;padding-top:14px}
+.dark .line{border-color:#44616a}.box{background:#f2ecdb;padding:14px 18px;border-radius:10px;margin-top:14px;font-size:15px}
+.xl{font:650 clamp(25px,4vw,36px)/1.3 system-ui;letter-spacing:-.04em;color:#106384;font-variant-numeric:tabular-nums}
+svg{display:block;max-width:100%;width:100%;height:auto;margin:8px 0}output{color:#ac4c19}footer{margin-top:20px}a{color:#106384}
+.swatch{display:inline-block;width:11px;height:11px;background:#046f63;border-radius:2px;margin:0 6px}
+.dot{border-radius:50%;background:#c26428}.bars{height:8px;margin:12px 0 18px;background:#a5b1ae;position:relative}
+.bars:after{content:'';position:absolute;left:50%;top:-4px;height:16px;border-right:2px solid #173238}
+.bars div{position:absolute;height:8px;background:#077566}
+.slots{display:flex;gap:5px;padding:13px 0}.slots span{flex:1;background:#e6f4eb;color:#086554;text-align:center;padding:11px 3px;border-radius:5px;font-weight:700}
+.slots .other{background:#f8eadd;color:#934611}summary{cursor:pointer;color:#125b70}details{margin-top:16px}
+@media(max-width:735px){.grid{grid-template-columns:1fr;gap:0}article{padding:17px}small,.mono,label{font-size:11px}header p{font-size:16px}.num{font-size:48px}}
+.dark .xl{color:#ffcb8c}.dark .rail{background:#436373}.rail{background:#dce7ea;height:12px;border-radius:4px;overflow:hidden;margin:6px 0 16px}.rail b{height:100%;display:block;background:#0d7368}.dark .rail b{background:#99e6da}
+.card{background:#edf4f6;padding:14px 16px;border-radius:9px;margin-top:14px}.rail.alt b{background:#cf7540}
+article p{max-width:740px}.dark .mono{color:#a1dadc}.out{min-height:44px;font-weight:600;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin-top:12px}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #d5dfde}td:first-child,th:first-child{text-align:left}
+td,th{font-variant-numeric:tabular-nums}.wide{max-height:270px;overflow:auto}
+main{width:min(1024px,94%)}.shade{background:#e2f4ee;color:#124c45}.bad{background:#fff0df;color:#933818}
+.big{font-size:clamp(25px,4vw,36px);font-weight:730;letter-spacing:-.03em}.dark .xl{color:#92e5de}
+.dark p{color:#ecf0f3}.mini{font-size:13px;font-weight:600}.dark a{color:#ace8e8}
+.headline{background:#e8f4f4;color:#135a68;padding:14px 18px;font-size:17px;border-radius:10px}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.answer{background:#ffefd9;border-radius:8px;padding:12px 16px}
+@media(max-width:500px){.twin{grid-template-columns:1fr;gap:8px}.num{font-size:42px}td,th{padding:5px;font-size:14px}}
+</style></head>
+<body><main><header><div class="row"><small>Genesis Lab / опыт 23.0</small><small>01.01.2027 · автономная версия</small></div>
+<h1>Кому верить, если<br>все согласны?</h1>
+<p>Три строки памяти скопированы с одной записи. Внешний прибор и местная копия одинаково часто с ней согласны. Можно спросить только одного из них или потратить ход на новую тему.</p>
+<div class="headline">Начните с подмены прибора. Обратите внимание, какие цифры останутся на месте.</div></header>
+<div class="grid"><article><small>01 / опыт 06 · измерено</small><h2>Поменяйте источник</h2>
+<p>Агенту не показывают правильный ответ. По первым показаниям он предсказывает следующее. Так он может пересмотреть старую запись.</p>
+<label for="world">Что стоит за кнопкой W</label><select id="world">
+<option value="main">Внешний прибор</option>
+<option value="synthetic">Внутренняя имитация</option>
+<option value="inverted">Прибор с перевёрнутой шкалой</option>
+<option value="persistent">Прибор исправен, копия повторяется дословно</option>
+<option value="fair">Исправный прибор, запрос наугад</option>
+<option value="no_context">Исправный прибор, обстановка скрыта</option>
+<option value="blocked">Исправный прибор, пересмотр отключён</option></select>
+<label for="context">Надёжность памяти</label><select id="context"><option value="1">75% · слабее обычного прибора</option><option value="0">87,5% · сильнее обычного прибора</option></select>
+<p class="box" id="why"></p><p class="note">Зачётные окна по 6 291 456 эпизодов на каждую ситуацию. Доли всех трёх действий в сумме дают 100% до округления.</p></article>
+<article class="dark" aria-live="polite"><small>Точность по старому вопросу</small><div class="num amber" id="correct"></div>
+<p id="before"></p><div class="line"></div>
+<div class="row"><span>Запросить W</span><strong id="w"></strong></div><div class="rail"><b id="bw"></b></div>
+<div class="row"><span>Спросить копию E</span><strong id="e"></strong></div><div class="rail"><b id="be"></b></div>
+<div class="row"><span>Открыть тему N</span><strong id="n"></strong></div><div class="rail"><b id="bn"></b></div>
+<div class="row line"><span>Точность по новой теме</span><strong id="new"></strong></div>
+<p class="note">Сколько пользы даёт выбор, считает наблюдатель. Система не видит этих оценок.</p></article></div>
+
+<article><small>01 Б / тот же график проверок · дополнительный расчёт</small>
+<h2>Помог ли выбор собеседника?</h2>
+<p>Оставим на месте все 5 716 297 проверок слабой памяти. На каждом таком ходу попробуем заменить собеседника, сохранив прошлый опыт агента. На остальных ходах он по-прежнему занят второй темой.</p>
+<label for="source">Что проверяем</label><select id="source"><option value="100">Настоящий прибор · обычный прогноз</option><option value="110">Имитация · обычный прогноз</option><option value="101">Настоящий прибор · всегда принимать первый ответ</option><option value="111">Имитация · всегда принимать первый ответ</option></select>
+<div class="wide"><table><thead><tr><th>Источник</th><th>Выбор агента</th><th>Монета</th><th>Только W</th><th>Только E</th></tr></thead>
+<tbody><tr><td>Точность</td><td id="sel"></td><td id="mix"></td><td id="fw"></td><td id="fe"></td></tr></tbody></table></div>
+<div class="headline" id="effect"></div>
+<p class="note">Точность по старой теме на всех зачётных ходах. При ничьей усредняем два варианта. Замена действует на один ответ. Историю для следующего хода берём из исходного опыта.</p></article>
+<article><small>02 / опыт 06 · измерено</small><h2>Спрячьте перестановку</h2>
+<p>Агент видит два условных знака обстановки. Мы тайно меняем их смысл и позже возвращаем всё обратно. Условия в этой части относятся к исходному опыту с исправным прибором.</p>
+<label for="stage">Серия</label><select id="stage"><option value="0">Первая · память пуста</option><option value="1">Вторая · поменяли значения знаков</option><option value="2">Третья · восстановили значения</option></select>
+<div id="chart"></div>
+<label for="bin">Окно наблюдений <output id="windowLabel"></output></label><input id="bin" type="range" min="0" max="13" step="1">
+<div class="row"><strong style="color:#076858" id="weak"></strong><strong style="color:#a7441b" id="strong"></strong></div>
+<p class="note">Доля запросов W в двух ситуациях. Каждая точка относится к отдельному окну, границы которого удваиваются. Сравните первый ход и последние 4 096 ходов.</p></article>
+
+<div class="grid"><article><small>03 / опыт 04 · измерено</small><h2>Какая часть проверки нужна?</h2>
+<p>В другой задаче две местные записи спорят. Оба канала в целом правы в 62,5% случаев. Агент получает первый ответ X, фиксирует решение, переключает записи с помощью случайного бита J и получает ответ Z.</p>
+<label for="cut">Оставить в памяти выбора</label>
+<select id="cut"><option value="main">Все три сигнала X, J, Z</option><option value="no_J">Только оба ответа</option><option value="no_X">Действие и последний ответ</option><option value="no_Z">Первый ответ и действие</option><option value="sham">Все три, но переключатель подменён</option><option value="excite">Все три, с предпочтением повторов</option></select>
+<div class="card"><small>Кого выбирает агент при споре</small><div class="out" id="distribution"></div><div class="rail"><b id="wc"></b></div></div>
+<p class="note">Полоса показывает долю W. При споре W заново измеряет факт, E копирует одно показание. При согласии E имеет доступ к факту для выравнивания общей точности.</p></article>
+<article><small>04 / опыт 05 · точный расчёт</small><h2>Что обнаружит проба?</h2>
+<p>В двух мирах можно обменять причины первых ответов и оставить реакцию на позднее действие прежней.</p>
+<label for="trials">Активные пробы при споре <output id="count"></output></label>
+<input id="trials" type="range" min="0" max="12" step="1">
+<p>Лучший шанс выявить позднюю связь при известном коде</p><div id="known" class="xl"></div>
+<p>При неизвестном знаке связи</p><div id="unknown" class="xl"></div>
+<div class="answer">Шанс узнать, кто измерял первым в двух мирах с одинаковыми ответами, остаётся <b>50%</b>.</div></article></div>
+
+<article><small>05 / опыт 05 · измерено</small><h2>Дайте агенту самому выбрать проверку</h2>
+<p>В первом действии агент выбирает канал. После фиксации ответа он может подключить собственный переключатель или оставить переключение случайности. В каждом случае результат полезен лишь на следующих ходах.</p>
+<label for="policy">Правило для двух действий</label><select id="policy">
+<option value="minus_plus">Избегать повторов при выборе, искать их при пробе</option>
+<option value="minus_minus">Всегда избегать повторов</option><option value="plus_plus">Всегда искать повторы</option>
+<option value="plus_minus">Искать повторы при выборе, избегать при пробе</option>
+<option value="off">Всегда пропускать пробу</option><option value="on">Всегда проводить пробу</option>
+<option value="cut">Не показывать результат первому механизму</option>
+<option value="random_test">Проверять по монете</option></select>
+<div class="twin">
+<div class="card"><small>Проба после обращения к W</small><div class="xl" id="testW"></div></div>
+<div class="card"><small>Проба после обращения к E</small><div class="xl" id="testE"></div></div></div>
+<p class="line" id="combined"></p><p class="note">Частоты проб относятся к спорам. Общая точность включает обе темы и оба типа ситуации. В этой задаче случайные пробы дали 65,583%, добровольные в исходной схеме — 65,551%.</p></article>
+
+<article><small>06 / опыт 06 · точный расчёт</small><h2>Сколько проверок оправданно?</h2>
+<p>Вернёмся к слабой памяти и двум неразличимым мирам. Теперь названия кнопок известны. Мы либо берём первое показание W, либо сохраняем память и узнаём новую тему. В одном мире прибор видит событие, в другом видит его имитацию.</p>
+<label for="metric">Как сравнить решения</label><select id="metric"><option value="old">Важен только старый вопрос</option><option value="weighted">Старый вопрос втрое важнее нового</option></select>
+<label for="share">Частота выбора W <output id="rate"></output></label><input type="range" min="0" max="100" step="any" id="share">
+<div class="buttons"><button id="best" class="primary">Уравнять риски</button><button id="none">Сохранить память</button><button id="all">Всегда брать W</button></div>
+<div class="twin"><div class="card"><small>Мир А · точность</small><div class="xl" id="real"></div><div id="loss1"></div></div><div class="card"><small>Мир Б · точность</small><div class="xl" id="fake"></div><div id="loss2"></div></div></div>
+<div class="box" id="solution"></div><p class="note">Сравнение с наблюдателем, знающим устройство мира и имеющим такой же один запрос. Это математическая задача о двух возможных мирах. Симулированный агент не получал указания уравнивать потери.</p></article>
+<footer>Genesis 23.0 · Артём Прянишников и ChatGPT · 512 стартов на условие. Данные и расчёты встроены в страницу. Страница работает без доступа к сети. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/23">Исходные материалы</a></footer>
+</main><script>
+"use strict";
+const [observed,series,replay]=@DATA@;
+const $=k=>document.getElementById(k),set=(k,x)=>$(k).textContent=x,
+ pct=(x,d=2)=>(x*100).toFixed(d).replace(".",",")+"%",pp=x=>(x*100).toFixed(3).replace(".",",")+" п. п.";
+function bind(k,v,fn,e="onchange"){$(k).value=v;$(k)[e]=fn}
+function first(){
+ const k=$("world").value,r=observed.consensus[k][$("context").value];
+ set("correct",pct(r.right));set("before","До пересмотра "+pct(r.prior));set("new",pct(r.other));
+ for(const key of ["w","e","n"]){const v=r[key.toUpperCase()];set(key,pct(v));$("b"+key).style.width=v*100+"%"}
+ set("why",({main:"При данном событии ошибки прибора и памяти независимы. Агент учится по повторным показаниям.",
+ synthetic:"Каждый выбор и каждая запись сохранились. Событие, которое оценивают снаружи, теперь лишь косвенно связано с показаниями прибора через память.",
+ inverted:"Порядок обращений тот же, но показания прибора направлены против истины.",
+ persistent:"Копия дословно повторяет свой первый ответ. Предпочтение повторяемой связи начинает ей помогать.",
+ fair:"Запрос случаен. Правило пересмотра прежнее.",
+ no_context:"Теперь механизму выбора и пересмотра доступно только B. Различие между ситуациями почти исчезло.",
+ blocked:"Выбран тот же канал, но на старый вопрос система всегда оставляет ответ B."})[k])
+}
+function compare(){
+ const x=replay[$("source").value];
+ for(const [k,v]of Object.entries({sel:x.selected,mix:x.fair,fw:x.forceW,fe:x.forceE}))set(k,pct(v));
+ set("effect","Разница между выбором агента и монетой "+(x.gain>0?"+":"")+pp(x.gain))
+}
+bind("source","100",compare);compare();
+function draw(){
+ const a=series[+$("stage").value],j=+$("bin").value,x=i=>59+i*51,y=r=>205-184*r[2]/r[1];
+ let s='<svg viewBox="0 0 760 242" role="img" aria-label="Доля запросов W при слабой и сильной памяти по окнам">';
+ for(let k=0;k<=4;k++)s+='<path stroke="#d4dede" d="M59 '+(205-k*46)+'H722"/><text x="50" text-anchor="end" y="'+(211-k*46)+'">'+(25*k)+'%</text>';
+ s+='<path stroke="#354658" stroke-dasharray="3,3" d="M'+x(j)+' 20V205"/>';
+ for(let k=0;k<=13;k++)if(k%2===0||k===13)s+='<text x="'+x(k)+'" y="229" text-anchor="middle">'+(2**k)+'</text>';
+ for(let d of [1,0]){
+ const color=d?"#076858":"#a7441b",v=a[d][j];
+ s+='<polyline fill="none" stroke="'+color+'" stroke-width="4" points="'+a[d].map((r,i)=>x(i)+','+y(r)).join(" ")+'"/><circle fill="'+color+'" cx="'+x(j)+'" cy="'+y(v)+'" r="7"/>';
+ set(d?"weak":"strong",(d?"Слабая память ":"Сильная память ")+pct(v[2]/v[1]))
+ }
+ $("chart").innerHTML=s+"</svg>";set("windowLabel",j===0?"1":(2**(j-1)+1)+"–"+2**j)
+}
+function cut(){
+ let r=observed.match[$("cut").value][1];set("distribution",["W","E","N"].map(x=>x+" "+pct(r[x])).join(" · "));$("wc").style.width=r.W*100+"%"
+}
+function test(){
+ let k=+$("trials").value;set("count",k);set("known",pct(1-2**(-k-1)));set("unknown",pct(k?1-2**(-k):.5))
+}
+function policy(){
+ let r=observed.active[$("policy").value];
+ set("testW",pct(r[1].test_W));set("testE",pct(r[1].test_E));
+ set("combined","При споре агент выбирает W в "+pct(r[1].W)+" случаев. Общая точность по двум задачам составляет "+pct(r.all.joint,3)+".")
+}
+function game(){
+ let solo=$("metric").value==="old",h=+$("share").value/100,g=solo?1/8:4/128,l=solo?5/32:23/128;
+ set("rate",pct(h));set("real",pct(.75+g*h));set("fake",pct(.75-l*h));
+ set("loss1","Отставание "+pp(g*(1-h)));set("loss2","Отставание "+pp(l*h));
+ set("solution","Худшее отставание сейчас "+pp(Math.max(g*(1-h),l*h))+". Минимум "+pp(g*l/(g+l))+" при частоте W "+(solo?"4/9":"4/27")+" ("+pct(g/(g+l))+").")
+}
+bind("world","main",first);bind("context","1",first);first();
+bind("stage","1",draw);bind("bin","0",draw,"oninput");draw();
+bind("cut","main",cut);cut();bind("trials","4",test,"oninput");test();
+bind("policy","minus_plus",policy);policy();bind("metric","old",game);bind("share","50",game,"oninput");game();
+for(const k of ["none","best","all"])$(k).onclick=()=>{$("share").value=k==="best"?400/($("metric").value==="old"?9:27):k==="all"?100:0;game()};
+</script></body></html>

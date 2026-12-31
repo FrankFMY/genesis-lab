@@ -2,11 +2,19 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/22/README.md) · [Mathematical note](studies/22/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/23/README.md) · [Mathematical note](studies/23/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
 
-Genesis is a collection of 22 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
+Genesis is a collection of 23 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
 
 **Open questions for reviewers** · [Clock memory](review/14.md) · [Cycle sampling](review/15.md) · [Behavioural controls](review/controls.md) · [Three-page PDF](review/Genesis-14-15-Review.pdf)
+
+## Genesis 23 · Is another voice another observation?
+
+An instrument and a noisy copy agree with memory equally often. The agent can consult one of them or open a new question. In the weaker memory regime it learned to choose the independent instrument **82.52%** of the time. Old accuracy rose from **74.99% to 85.31%**. A fair choice of source at the same check times gave **80.66%** in a one-step replay.
+
+A private simulation preserved every action and observation while accuracy fell to **62.15%**. The study derives sharp reliability bounds for a fixed observation law and tests how the timing of an intervention changes what it can reveal. The controller received observations without a reward. Its preference for empirical dependence was supplied.
+
+[Six experiments, replay and data](studies/23/README.md) · [Proofs and audit](studies/23/REVIEW.md) · [Russian report](studies/23/Genesis-23-Report.pdf) · [Offline lab](studies/23/Genesis-23-Lab.html) · [Short certificate](studies/23/certificate.py)
 
 ## Genesis 22 · Before the memory disappears
 
@@ -81,14 +89,14 @@ Of 4,782,969 three-state rules in one fixed family, 426 consistently signal on e
 Python 3.12 with the standard library suffices for the first two commands.
 
 ```sh
-python studies/22/certificate.py
+python studies/23/certificate.py
 python scripts/check.py
 ```
 
-The second command checks the archived contents, eight recent manifests and small certificates for studies 14 to 22. To regenerate the data for study 22, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 21 rebuilds the respective data.
+The second command checks the archived contents, nine recent manifests and small certificates for studies 14 to 23. To regenerate the data for study 23, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 22 rebuilds the respective data.
 
 ```sh
-cd studies/22
+cd studies/23
 python run.py --data
 ```
 
@@ -120,6 +128,7 @@ For earlier studies the original scripts, reports and labs are readable in place
 | [20](studies/20/README.md) | Can an agent learn which uncertainty it can reduce without rewards? | [PDF](studies/20/Genesis-20-Report.pdf) | [HTML](studies/20/Genesis-20-Lab.html) |
 | [21](studies/21/README.md) | Can an agent learn to request a lesson useful only later without rewards? | [PDF](studies/21/Genesis-21-Report.pdf) | [HTML](studies/21/Genesis-21-Lab.html) |
 | [22](studies/22/README.md) | Can an agent learn to rehearse before forgetting without receiving rewards or the correct future answer? | [PDF](studies/22/Genesis-22-Report.pdf) | [HTML](studies/22/Genesis-22-Lab.html) |
+| [23](studies/23/README.md) | Can a system learn to seek independent corroboration without a reward or a truth label? | [PDF](studies/23/Genesis-23-Report.pdf) | [HTML](studies/23/Genesis-23-Lab.html) |
 
 Download the HTML before opening it locally. GitHub's file viewer displays the source.
 
