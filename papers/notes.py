@@ -76,7 +76,7 @@ def format_source(n, text):
     for line in text.splitlines():
         if line.startswith('# ') or re.match(r'^(\*\*)?Genesis( Lab)? \d+(\.0)? · ', line):
             continue
-        if n in (10, 11, 12, 15) and line.startswith(('Research note, 31', 'Artem Prianishnikov posed', 'A finite computational study of feedback', 'This is an exploratory computational note.')):
+        if n in (10, 11, 12, 15) and line.startswith(('Research note, 31', 'This is exploratory computational research without external peer review', 'A finite computational study of feedback', 'This is an exploratory computational note.')):
             continue
         if line.startswith('    ') and line.strip() in DISPLAYS:
             line = '\n$$' + DISPLAYS[line.strip()] + '$$\n'
@@ -158,12 +158,12 @@ def compose(n):
     return fr"""\input{{layout.tex}}
 \newcommand{{\seriesname}}{{GENESIS LAB\quad / \quad STUDY {ident}}}
 \newcommand{{\doctype}}{{{kind}}}
-\newcommand{{\sourcefoot}}{{\href{{{url}README.md}}{{Study {ident} · Source and data}}\qquad\href{{{url}{paper}}}{{Russian report}}\qquad\href{{{REPO}/tree/{REV}}}{{{REV[:7]}}}}}
+\newcommand{{\sourcefoot}}{{\href{{{url}README.md}}{{Study {ident} · Source and data}}\qquad\href{{{REPO}/blob/main/studies/{ident}/{paper}}}{{Russian report}}\qquad\href{{{REPO}/tree/{REV}}}{{{REV[:7]}}}}}
 \linespread{{{spacing}}}\selectfont
 \begin{{document}}\opening{compact}
 \opentitle{{{title}}}{{Genesis Lab, study {ident}. {scope}.}}
 {body}
-\record{{\textbf{{Research record.}} {scope}. Artem Prianishnikov directed the investigation. ChatGPT designed and implemented the models, performed the analyses and drafted the arguments and text. Internal checks only. \href{{{url}README.md}}{{Study files}} · \href{{{REPO}/blob/main/README.md\#reproduce}}{{Reproduction instructions}} · \href{{https://creativecommons.org/licenses/by/4.0/}}{{CC BY 4.0}}.}}
+\record{{\textbf{{Research record.}} {scope}. Internal checks only. \href{{{REPO}/blob/main/README.md\#method-and-tools}}{{Method and tools}} · \href{{{REPO}/blob/main/studies/{ident}/README.md}}{{Study files}} · \href{{{REPO}/blob/main/README.md\#reproduce}}{{Reproduction instructions}} · \href{{https://creativecommons.org/licenses/by/4.0/}}{{CC BY 4.0}}.}}
 \end{{document}}
 """
 

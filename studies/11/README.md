@@ -1,5 +1,7 @@
 # Genesis 11.0 · Local prediction and signal storage in cellular automata
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English technical note · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-11.pdf) · [Methods and proofs](REVIEW.md) · [Full report · RU](Genesis-11-Report.pdf) · [Offline lab · RU](Genesis-11-Lab.html)
 
 This note checks a classification of local predictors, a scalable signal-storage construction and a competing explanation of closed histories.
@@ -12,7 +14,7 @@ From the repository root, run `python scripts/restore.py --edition 11 --out reco
 
 В мире со случайным началом образовалась пара клеток, совместно запомнившая, совпали ли два внешних сигнала. В трёх отобранных случаях её собственный ответ превзошёл заданный класс двухбитовых прогнозов сразу по двум целям. Ответы получены в свободных траекториях. Преимущество не распространяется на все способы прогноза. У системы нет механизма, благодаря которому правильность ответа поддерживала бы существование самих таблиц.
 
-Артём Прянишников поставил исходный вопрос и предложил искать самостоятельное появление наблюдателя без заранее встроенного алгоритма обучения. ChatGPT разработал конкретные модели и тесты, написал программы, провёл вычисления и подготовил материалы. Внешней научной рецензии не было. Приоритет в литературе не заявляется.
+Внешней научной рецензии не было. Приоритет в литературе не заявляется.
 
 ## Короткий маршрут
 

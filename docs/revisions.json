@@ -2,84 +2,88 @@
   "base_commit": "613aa9b66ec29bcb3e247429f8b0aec4ccfeb8e5",
   "files": {
     "01": {
-      "Genesis-Report.md": "946a7c2bcd6f08b4c49f6136e2d06512d49d55e407b0edf189af5644c842396a",
-      "README.md": "3fe097259a12153159da599d8f06f59b070dc2f8103eb104cc78ada649915f45"
+      "Genesis-Report.md": "3fd4620a43283d4f6bb271ca75d85cc0cd0ec0fddb47481640d6206cc6b4c596",
+      "README.md": "cfda9d5ae6c3fe9b60caa15ed726019cad2c93fb76b13f9648d2efa91af50e76"
     },
     "02": {
-      "Genesis-2-Report.md": "a8bd3dea5eaf257177bec29f0354f291b762bca3a722c974c797bf9202fdba4f",
-      "README.md": "a4e4ab08ac3a1c652448fa893fb61d51c910db713f6029abc305e110fc5fda90"
+      "Genesis-2-Report.md": "b338f4fcab685581c4055ab81e60e9bbf4470e7eac94ab1ad5e92de6223ce955",
+      "README.md": "e730b53d5643b332426d676de7212a453f2d00a48cb432eb2af46d3017eb7afe"
     },
     "03": {
-      "Genesis-3-Report.md": "eff8a00748dbcadd21600de34b07fbcf772ef8fa7bcf597a26f772a4915a2443",
-      "README.md": "544f5658ed18488bcc8a17607a517eac91ccbc9cf480109b03b2162f68b2d4d3"
+      "Genesis-3-Report.md": "e50165a57d7d46acfc96c586e541263596565a2b79b8a66e4ececa4e8bdea759",
+      "README.md": "58250dafaf9e0bb3ecb05c6e7082ef299f6dfb5caae44ccbe02beeab683c55cc"
     },
     "04": {
-      "Genesis-4-Report.md": "37fcba571242ad5e178ad3cdbbcb187182a2af5af3db18ae1b7242b159100bd9",
-      "PLAN.md": "f45fd5f910ee83cbf7f66d21b5fdaa4f82fa1c5344a659a1b879b542062df29a",
-      "README.md": "cdc89ca4295be7eecfee9bdc704dd2a7acc428740d956dbaf187e8d857b4d0d3"
+      "Genesis-4-Report.md": "b44d6fb05b2e550c7a0d30465626be00e5e81b4057e4394589aaa8700f9a355f",
+      "README.md": "dbae1eba110bf2a407718043d46f821ae0ba46f817abdffca93946c9ab3ea10b"
     },
     "05": {
-      "Genesis-5-Report.md": "d571eccf34c654e302cc5fed467f544c576bd1081fba5acf0ebd089b4b5be760",
-      "README.md": "fa6b7ae3bf4d10d743baab777cc16cb7234e32f34eca16b7401228e27fb3d4eb"
+      "Genesis-5-Report.md": "46708a99f5e0a55d5dbd03c71d49acc248b7692b1ab1c20e1f9ee530f0b5e953",
+      "README.md": "4e8578c779a365c42b86ec08e341fcf35cb9a915ba56faeeaffdf45214bc9c2e"
     },
     "06": {
-      "Genesis-6-Report.md": "4960c68ba692aecce3877efbe2ec00132b765859fe07d2a7b597bd689a6eaea7",
-      "README.md": "d5404f60ee0c93a2d6441768084eb4a5ae37c80d759a1f13bbb5959720e06873"
+      "Genesis-6-Report.md": "d30fa9fb0f0071326c47579fca458a3ea26000be827d162a41eade87f8a73bf4",
+      "README.md": "88c4c4538127737b69f7629dbe0aeedd0c419c8f4c4ed5d2abe28f736956bb98"
     },
     "07": {
-      "Genesis-7-Report.md": "42fee7d034fd156fd567854c6c586c557882b4c4afdebe42d588ac12e05a3bfd",
-      "README.md": "8074e9d045665542d46ad9e4fc97c565b065a48dda3093f2136fd61f7d9b6bcc"
+      "Genesis-7-Report.md": "9bb7ea87e84e2b25f908f82fcd68c53eac65a40191e5d4f008ac575024ea57da",
+      "README.md": "5ee8058e6f016610469906ad6776e5517e01a26684084ba2109db7161546227b"
     },
     "08": {
-      "Genesis-8-Final.pdf": "c4999bf4954fb6027ad72b02a337fe880f5fbc68b8d34775cef4649f608ed07d",
+      "Genesis-8-Final.pdf": "8d9fbf5dc72833a146cc39c6239fef6bcb2681bbd031ea2ecab1183f02e84096",
       "Genesis-8-Lab.html": "36753d940325d34fd35335c6f5db9943423ae1d9039d96c451bd517be7c31cae",
       "ORIGIN_PLAN.md": "d20d616bf04e7a1c7201bd2e67324a35ba80da7217b503e5833748e9716bfc68",
       "PLAN.md": "1bd217fe7d75699666fdf7a43440771e551d1ee10e5c2b5970bb27b30c998ef5",
       "TECHNICAL.md": "5a72f7a343c8c307ab801b3c6fb670150090f3aed7695cafc1515ee9d29be507",
       "WORD_PLAN.md": "ddc4f8ff0b2c2d8c62180e2fa7a54d044bff0e2112cb187826088f46c28047f5",
       "lab.in": "3c729c58cd79381ec353a2f83f3d6bedb131e2ba05da0693faddcf3babd4a0b8",
-      "paper.py": "8e931f0ad1f8576c2b149337e0a219dcd3f5af7e8128a5e3cb90f02505046035",
+      "paper.py": "1293b33b0f6393711337f65c62adc09288d9215d80f9f6e7f1e6da72bde5a85a",
       "results.sha256": "60207c6ff38750ad1a3529efcc63eca8124e89a8c242216b548e3d7cb8208dbf",
-      "README.md": "60d493ca96df655492eca9a498137cc3398eead52a649431805ce3df4308dcca"
+      "README.md": "80b1c06872fce6751700eb8cfff396eb996f975d2385d67a2f8929d0c348fab1"
     },
     "09": {
-      "Genesis-9-Report.pdf": "1200dbd14665bdaa21b29dd387ee97aa667514cd6f330a4da122eaf6bbe24715",
-      "README.md": "1d655e6982b20ebb3475295da916b68781cad91be03e58339ff0bdc237ed6b8a",
+      "Genesis-9-Report.pdf": "dfffb2c39e0442b520800717461ad0f34499a899b9b34f3d26b921d002dca7be",
+      "README.md": "7557e0bce785a00b795e6c0f139b2bf3277944d1a34fdfe8ba5897bd1117b305",
       "TECHNICAL.md": "a7a992a019d2b4cb1dc299868e26bd2d82fe76c2d2cd3dba97884573eeef26fe",
-      "paper.py": "72963f9f641f78740ec7fb6b901c8a491fc037ea30cc888bed24ee88bfdeaa8f",
-      "SHA256SUMS": "4bf3e56b131c9756c139ba02b0069392d16f9291ca2da320e7ad8bb727be58d0"
+      "paper.py": "3ae46b4e0630c1e91224c6b684a1be0d744495936248e8efbb956e03d2dd4056",
+      "SHA256SUMS": "d4b86d3a12bb7d8f35297e34bcf703434d2133cd8ec3e3595b55ce28217c968e",
+      "PLAN.md": "5bd2fc045e84c2cf4921e13cfe89dd25bac90c343dafa16a21bb63db25373ce5",
+      "data/README.md": "399b9f52287d91cc3ac0b3fad24fad8f49a9bbc300bf1edb55ae55527c7b76dd"
     },
     "10": {
-      "Genesis-10-Report.pdf": "aae21c8f1c99602c4a413d97cb3b9e01f739b43f085bfa0b443df5893b9a0760",
-      "PLAN.md": "837029cb683ee446c78dea91d0dd771c90f84f214f772d34c859e6b06cf61605",
-      "README.md": "049b4d8a25a34d25d3a581d508045cbb98c26487a9bff73a96c999b23d1c0b48",
-      "paper.py": "31b7c7f016e131019acdb9a567a4a5733a8288e5648afd58a774f8c386614733",
-      "SHA256SUMS": "32a1abf9622284b1a7dedd53999569b846b1f5eda45c872bac40364f43a4e3e1"
+      "Genesis-10-Report.pdf": "472b0f2ac1bc1d6814185694b888c43df310bfe7b61170781baa9f34e97c5057",
+      "PLAN.md": "3e060e991721845e77cb5f23b2d26b6fefa6163cbc29e75b5a52ab6e735776cc",
+      "README.md": "b0a7e54635f0ddbd3f9af6bffa0368df4fa248fafeb67289e51e2a0c99a94f97",
+      "paper.py": "ccaa70de23e856b26903b99c8ba8477cdb08c295dc79f76f019bc11ab5bbaab7",
+      "SHA256SUMS": "1a8b2d34e5a3fb3c2c2da02bfd53ea5d3bbb6fc8291a7e28a1cf56c88586ec33",
+      "REVIEW.md": "bad3de53d517f5c70bc870820a6c85f874d5eb9c53fb66ff1195e715214afe39"
     },
     "11": {
-      "Genesis-11-Report.pdf": "67ba1646f703228837ce545a9d8d977b1d6e0068ba5c3713211b2aed5de4f21c",
-      "PLAN.md": "7d0eb2099187727ee8c192283eb90bae3393db4d2077be5016728b3948f40d98",
-      "README.md": "c17d9bcb0f325030614ce49230671485fae83688a35ee967c68cd0b419a03463",
-      "paper.py": "465dbfdf87a769aceb4fdaa1319159b4a10cca65dca6e7ee3eafe207915aa9d2",
-      "SHA256SUMS": "fdf0f2af76d9355170a514ad53ef662345db34057cacdf82bd0f777445a8311e"
+      "Genesis-11-Report.pdf": "3fb1d10bbb3dd286ae84f4daad1d0a59bb6b494028907445f683f5adb2b121fb",
+      "PLAN.md": "136fc30773a0adbed7decfd6198bbc60cb116cbe9a52435b1e334021269ace33",
+      "README.md": "2c24031a71683e3b50a3604f85823053c3b3b682dfc01cd2fbad26d8da322639",
+      "paper.py": "2b195c8021a03a13859d60117476f50e23f330e54d86aba220b4381dde99e76b",
+      "SHA256SUMS": "c38abba374c6f3dcd400a7b83d16290140463c7334c74c90e978efcd366455c2",
+      "REVIEW.md": "dd85491161907e7d184cbf89b5ffecc378ef5e56b74ec19b4b59e76d7b8faf15"
     },
     "12": {
-      "Genesis-12-Report.pdf": "aa3b12311bae4d79e397a15a9cb0f2435dc8726cba8d72fb3214c99461ef94c8",
-      "README.md": "6515f513aec8d8bef26c6ec09c24a2e0e549554423780fd4afff3f7ed12f5961",
-      "paper.py": "226ff01b4dffbf736cf1a4cff5d1bb26ff9fde5435c9a3d154087a85bf1c347e",
-      "SHA256SUMS": "42349b7c889c966467cd2e52e8d27487de0394260593ddd105d72801e7938ea6"
+      "Genesis-12-Report.pdf": "76b58b063722f77a28b173f3cab096e1c56c30d1a7153d27876977ef19449823",
+      "README.md": "a6542eee7cd0b9516f1d64fd54e1e9dfab0501be2d8aa8b42abdeeae552d14bf",
+      "paper.py": "f99e9584b840b37c7cd28b09727046779d1d13756f5a40a7344b89d31e2e4877",
+      "SHA256SUMS": "2b6ad3c5b899bcd10c49502966afb6861fc1c2752d914ccaa2ba4bb22a6c0ae2",
+      "REVIEW.md": "a85bf34400b90ef1bb75b7c91feb3c302d6e4ec5316dc71a2e5bcdf925289f1c"
     },
     "13": {
-      "Genesis-13-Report.pdf": "79d90a51b3df88a32a7ac6995e5532778d1f8e9fdb71d1d0d5e070b691d13698",
-      "README.md": "f5a4fc2348bb7290bf08f452c16e0674f08b8455cbbd59e3eeca7f27f08f5dc6",
-      "paper.py": "5f5e296f28979e5b186486ba64735aec975cff61cc36577f0d809f2faa018bc5",
-      "SHA256SUMS": "033d5297473bf6d837a5e6946ada9e4ec5d9c7cd8a8b19bf9327cf3154a67b67"
+      "Genesis-13-Report.pdf": "d14875e103ad2f8551d9d2c15b202d5169f8bb75d332fb82bcd774240eb5b070",
+      "README.md": "740a3735628bb9c59210b0d525dbbad64e16c149cf952e82bec1b2ddc7bce0d5",
+      "paper.py": "2eabfc215b7abf8f479960cf593bbe5190ff57ab17617ebe587bf03a73921fde",
+      "SHA256SUMS": "0a4e9042848ac33c6c2e2bd720c02421bdc4e8d3715f781686d7a72e69d6f437"
     },
     "14": {
-      "Genesis-14-Report.pdf": "79ca17624e9b5054ce729052743a016de134788982d59d46f4ed50be398fca09",
-      "README.md": "180e576c186772c6a4f1c4476935771674715485c6b25fb95b4a337e87ed9210",
-      "paper.py": "0d018abe019c914337fc6207a793b2dca9ba220c79bbbdf034ff8145fa1c33e8",
-      "SHA256SUMS": "0fc2a09f838fbd8784ebf478dfba342c257e12e14dfa179a5bac51ce32c12e03"
+      "Genesis-14-Report.pdf": "616097671b8c69b10e5e573d370a733bcf911c4bc359191a8063a0681383062a",
+      "README.md": "c4e228d09b1a3e5cb72f98abd71e1042ffcd2ccff601864ab0f6994667c82275",
+      "paper.py": "e7fc4a4617c756b3942588a394bf2101aa22a15f097d2e67e7935c34549fb02c",
+      "SHA256SUMS": "2f89b0fd87069fb52c7c1a9cf8e7764027657f6025f8f167077ee9059cad741a"
     }
   }
 }

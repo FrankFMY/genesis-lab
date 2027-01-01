@@ -1,5 +1,7 @@
 # Genesis 5.0 · When periodic prediction displaces observation
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-05.pdf) · [Full report · RU](Genesis-5-Report.md) · [Offline lab · RU](Genesis-5-Lab.html)
 
 A deterministic four-phase signal admits permanent synchronisation with six controller states. An unobserved change of phase exposes the cost of switching off the sensor.

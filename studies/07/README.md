@@ -1,5 +1,7 @@
 # Genesis 7.0 · Separating prediction from control by intervention
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-07.pdf) · [Full report · RU](Genesis-7-Report.md) · [Offline lab · RU](Genesis-7-Lab.html)
 
 A predictor can be perfect both when a feeder reads an external marker and when it follows the predicted action. One deliberate intervention distinguishes the two mechanisms under noiseless observation.

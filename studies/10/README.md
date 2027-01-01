@@ -1,5 +1,7 @@
 # Genesis 10.0 · Persistent records in a binary ring and a branching threshold
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English technical note · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-10.pdf) · [Methods and proofs](REVIEW.md) · [Full report · RU](Genesis-10-Report.pdf) · [Offline lab · RU](Genesis-10-Lab.html)
 
 A binary ring can preserve an input word even as the receiver changes period. A separate stochastic model gives a survival threshold for independent branching.
@@ -8,7 +10,7 @@ From the repository root, run `python scripts/restore.py --edition 10 --out reco
 
 ## Мир, который записал себя
 
-Исследовательская сборка от 31 декабря 2026 года. Исходные вопросы и направление работы предложил Артём Прянишников. Конкретные модели, доказательства, программы, проверочные расчёты и изложение подготовлены ChatGPT. Внешней научной рецензии нет. Мировой приоритет формулировок не установлен.
+Исследовательская сборка от 31 декабря 2026 года. Внешней научной рецензии нет. Мировой приоритет формулировок не установлен.
 
 ## С чего начать
 

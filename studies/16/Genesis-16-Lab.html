@@ -53,7 +53,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600}.math{font:560 16
 <div class="grid"><div><label for="act">Активность заполнения · <output id="actv"></output></label><input id="act" type="range" min=".05" max="4" value="1" step=".01"><div class="btns"><button id="critical">Точка равновесия √(5/3)</button></div></div>
 <div><div class="smallnum" id="res"></div><p class="note">Доля времени в A при обратимом заполнении. Переход возможен только из пустой комнаты. В стационарном режиме частоты переходов в обе стороны равны.</p></div></div>
 <details><summary>Почему знак меняется</summary><p>Занимать можно только кнопки без общих исходов. Набор из k занятых кнопок имеет вес x в степени k. Суммы весов комнат отличаются на x³(3x² − 5). При другом протоколе, где случайные кнопки занимают лампы до упора, проба одной случайной лампы даёт выбор A с вероятностью 293/600.</p></details></article>
-<footer>Формулы вычисляются в браузере с округлением. Имитация использует отдельные случайные шаги. Все элементы работают без сети. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/16">Код, точные дроби и доказательства</a>. Проект Артёма Прянишникова. Модели, расчёты и материалы подготовлены с ChatGPT.</footer></main>
+<footer>Формулы вычисляются в браузере с округлением. Имитация использует отдельные случайные шаги. Все элементы работают без сети. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/16">Код, точные дроби и доказательства</a>. Автор — Артём Прянишников.</footer></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), rep=(x,n)=>Array(n).fill(x),sum=a=>a.reduce((s,x)=>s+x,0),fmt=(x,n=4)=>x.toFixed(n).replace('.',','),pct=(x,n=4)=>fmt(100*x,n)+' %',put=(id,v)=>$(id).textContent=v;

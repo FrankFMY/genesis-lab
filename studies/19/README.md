@@ -1,5 +1,7 @@
 # Genesis 19.0 · Revising decisions after unexpected observations
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 [English technical note · PDF](../../papers/Genesis-19.pdf) · [Report · RU](Genesis-19-Report.pdf) · [Offline lab · RU](Genesis-19-Lab.html) · [Technical note](REVIEW.md) · [Protocol A](PLAN.md) · [Follow-up B](FOLLOWUP.md) · [Data](results/)
 
 A controller has just seen **001**. Should it keep expecting zero, reopen both possibilities or adopt one? Three hidden sources have identical stationary frequencies of every bit, pair and triple. After 001 their chances of another one are **12.5%, 50% and 87.5%**. The controller gets no reward, punishment, grading signal or announcement of a change.
@@ -71,4 +73,4 @@ python paper.py
 
 **Scoring.** The primary B event is the count of whole starts passing the 001 requirement in every block. The symmetric column additionally requires 110. Path includes 000, 001 and 011. Complete includes all eight fully observed contexts in every block. No-test events enter the history as missing. In the noise control, the history and its buffer receive the same independent fair bit at each check. Full-stream controls expose the hidden bit after a skip. The two-position controls merge contexts that share a suffix. The [technical note](REVIEW.md) defines the risk calculation, its domain of validity, and why spontaneous event counts are dependent.
 
-The [original public log](https://github.com/FrankFMY/genesis-lab/blob/e1b0ddc00fedad311bef5d70e9b9bb8f11f584d2/studies/19/PLAN.md) and [second design](https://github.com/FrankFMY/genesis-lab/blob/77bd7446cca7982c804038fdf6117c65a47cd279/studies/19/FOLLOWUP.md) mark separate stages. Artem Prianishnikov posed the research direction and question. ChatGPT designed and implemented the experiments, performed the computations and prepared these materials. Internal reruns and alternative code paths do not constitute independent scientific review. No priority claim is made.
+The [original public log](https://github.com/FrankFMY/genesis-lab/blob/e1b0ddc00fedad311bef5d70e9b9bb8f11f584d2/studies/19/PLAN.md) and [second design](https://github.com/FrankFMY/genesis-lab/blob/77bd7446cca7982c804038fdf6117c65a47cd279/studies/19/FOLLOWUP.md) mark separate stages. Internal reruns and alternative code paths do not constitute independent scientific review. No priority claim is made.

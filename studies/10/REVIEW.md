@@ -1,6 +1,6 @@
 # Genesis 10.0 · Two results to audit
 
-Research note, 31 December 2026. Artem Prianishnikov proposed the questions and research direction. ChatGPT designed and implemented these finite models, wrote the arguments and ran both checks. No independent peer review or priority claim.
+Research note, 31 December 2026. No independent peer review or priority claim.
 
 This document specifies the models independently of the Russian-language report. It separates the deterministic trace theorem from the stochastic branching calculation. The clock coupling is absent in the branching calculation.
 

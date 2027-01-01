@@ -1,5 +1,7 @@
 # Genesis 15.0 · Parity as a proxy for the number of available actions
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 [English technical note · PDF](../../papers/Genesis-15.pdf) · [Report · RU](Genesis-15-Report.pdf) · [Proofs in English](REVIEW.md) · [Offline lab · RU](Genesis-15-Lab.html) · [Research log](PLAN.md) · [Standalone check](certificate.py)
 
 A system with no reward, loss function, mortality, or survival instruction can appear to prefer more reliable future actions. In the main example the result holds for every odd m ≥ 3. A transfer test with 13 buttons reveals the mechanism. A local wave detects the parity of the component it touched. That proxy can favour the less capable door. The gate, representation of the world, signal semantics and evaluation are supplied by the experimenter.
@@ -33,4 +35,4 @@ Tested on Linux with Python 3.12.16, g++ 14.2.0 and Node.js 24.24.0. CXX can spe
 
 Откройте отчёт, затем сохраните HTML и откройте его локально. В разделе «Две двери» выберите 13 против 3 + 3 + 3 + 4 и старт 10. У двери А шесть надёжно различимых действий, у Б пять. Устройство выберет Б. В разделе «Подмена причины» меняйте число принудительных нажатий и отслеживайте, когда можно отличить управление от общей причины.
 
-Инициатор направления — Артём Прянишников. Конкретные модели, программная реализация, расчёты и текст подготовлены ChatGPT. Поиск по литературе был тематическим. Новизна не установлена, внешнего рецензирования и публичной пререгистрации не было.
+Поиск по литературе был тематическим. Новизна не установлена, внешнего рецензирования и публичной пререгистрации не было.

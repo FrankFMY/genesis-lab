@@ -1,5 +1,7 @@
 # Genesis 2.0 · Return probes with one adversarial error
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-02.pdf) · [Full report · RU](Genesis-2-Report.md) · [Offline lab · RU](lab.html)
 
 With one possible reading error, testing whether a hidden binary layer is reachable needs exactly six return readings on the three-site maps. The result uses four independent switch bits and exact motion.

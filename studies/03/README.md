@@ -1,5 +1,7 @@
 # Genesis 3.0 · Finding hidden memory with a finite query budget
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-03.pdf) · [Full report · RU](Genesis-3-Report.md) · [Offline lab · RU](Genesis-3-Lab.html)
 
 A continuous traversal identifies a bounded suffix rule by covering every input window. The brief isolates this exact construction from the broader experiments on learning from counterexamples.

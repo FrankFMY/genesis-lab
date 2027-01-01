@@ -1,5 +1,7 @@
 # Genesis 9.0 · Random access under a finite memory constraint
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-09.pdf) · [Full report · RU](Genesis-9-Report.pdf) · [Offline lab · RU](Genesis-9-Lab.html)
 
 A classical device with 16 internal states is asked for a uniformly selected bit of a random 12-bit word. A counting argument bounds accuracy when no other channel carries the word to the decoder.
@@ -8,7 +10,7 @@ From the repository root, run `python scripts/restore.py --edition 9 --out recov
 
 ## Наблюдатель внутри мира
 
-**31 декабря 2026 г.** Исследовательский проект Артёма Прянишникова. Исходные вопросы и направление работы предложены Артёмом. Подбор конкретных моделей, выводы, программирование, запуск проверок и подготовка материалов выполнены ChatGPT. Полученные утверждения не проходили внешнюю научную рецензию. Приоритет математического результата не заявляется.
+**31 декабря 2026 г.** Полученные утверждения не проходили внешнюю научную рецензию. Приоритет математического результата не заявляется.
 
 ## С чего начать
 

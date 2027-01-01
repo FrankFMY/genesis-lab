@@ -1,5 +1,7 @@
 # Genesis 22.0 · Rehearsal and the preservation of a learned rule
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 [English technical note · PDF](../../papers/Genesis-22.pdf) · [Report · RU](Genesis-22-Report.pdf) · [Offline lab · RU](Genesis-22-Lab.html) · [Technical note and proofs](REVIEW.md) · [Short certificate](certificate.py)
 
 A system has one action. It can rehearse an intact rule on new examples, study a new rule or revisit an old one from an external archive. Its original lesson is always evicted. Only the order of eviction and the question changes. **Can experience teach it to rehearse before the loss, without rewards or penalties?**
@@ -73,4 +75,4 @@ Starts, blocks, topics and buttons are zero based. Seed positions are one based.
 * [duration.cpp](duration.cpp), [repair.hpp](repair.hpp), seed 25. [Exhaustive single repetition](results/held_out.csv), [long runs](results/duration.csv), [endpoints](results/endpoints.csv), [repairs](results/repairs.csv). `disabled4` counts hits across all four guesses per object. For long runs `n` counts test questions. `perfect` and `constant` count starts out of 512. These are forced competence tests. [short.py](short.py) and [minimal transfer](results/short.csv) test a different purpose-built reader.
 * [analyze.py](analyze.py), [verify.py](verify.py), [audit.py](audit.py), [certificate.py](certificate.py). Summaries, cross-table consistency, separate reimplementation and small exact checks. The study also runs through [the repository check](https://github.com/FrankFMY/genesis-lab/blob/main/scripts/check.py).
 
-Artem Prianishnikov proposed the research direction and question. ChatGPT designed and implemented the experiments, ran the analyses and drafted the materials. Reproduction here is internal to the project. We make no claim of priority.
+Reproduction here is internal to the project. No priority is claimed.

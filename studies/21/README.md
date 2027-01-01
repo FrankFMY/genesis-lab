@@ -1,5 +1,7 @@
 # Genesis 21.0 · Learning to request information for later use
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 [English technical note · PDF](../../papers/Genesis-21.pdf) · [Report · RU](Genesis-21-Report.pdf) · [Offline lab · RU](Genesis-21-Lab.html) · [Technical note and proofs](REVIEW.md) · [Short certificate](certificate.py)
 
 A system can open one of three lessons. None helps with the current question. Each lesson contains 64 examples of a different machine. One will help with 4,032 future cases whose full combinations have never been shown. Can a system learn to request that lesson before seeing any of the examples, without rewards or penalties?
@@ -75,4 +77,4 @@ All data are in [results](results/). World, block and channel numbers start at z
 | [theory.py](theory.py) | [stationary](results/stationary.csv), [paths](results/paths.csv), [sensitivity](results/sensitivity.csv) | Exact counting with fractions rounded only for reporting. `naive` substitutes arithmetic mean acceptance, `population` takes unbounded memory. |
 | [analyze.py](analyze.py), [verify.py](verify.py), [audit.py](audit.py) | [outcomes](results/outcomes.csv), [paired_effects](results/paired_effects.csv) and [effects](results/effects.csv) | World-level aggregates and paired contrasts, data checks and an alternate implementation using reverse propagation. |
 
-Artem Prianishnikov proposed the research direction and question. ChatGPT designed and implemented the experiments, performed the analysis and drafted the materials. No independent review or scientific priority is claimed.
+No independent review or scientific priority is claimed.

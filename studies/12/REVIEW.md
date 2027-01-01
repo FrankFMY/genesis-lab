@@ -1,6 +1,6 @@
 # Genesis 12.0 · Technical review notes
 
-A finite computational study of feedback and persistence. The question was posed by Artem Prianishnikov. ChatGPT designed and implemented the experiments and prepared these notes. No external referee has checked them. No priority claim is made.
+A finite computational study of feedback and persistence. No external referee has checked them. No priority claim is made.
 
 ## Scope of the claim
 

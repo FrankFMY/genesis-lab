@@ -1,5 +1,7 @@
 # Genesis 17.0 · Choice bias from reciprocal memory
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 [English technical note · PDF](../../papers/Genesis-17.pdf) · [Report · RU](Genesis-17-Report.pdf) · [Offline lab · RU](Genesis-17-Lab.html) · [Technical note and proofs](REVIEW.md) · [Original protocol](https://github.com/FrankFMY/genesis-lab/blob/90a1019f279e8274abba7e00bf828e6f636ca3ab/studies/17/PLAN.md) · [Data](results/)
 
 A controller chooses between two equally accessible doors **before** it issues a random command. One door lets the command set its next motor output. The other lets it set an external indicator. Both routes take the same time and transmit one bit. There are no rewards, desired outputs, deaths, selection or unequal exit rates. Only the chosen door leaves a record.
@@ -71,4 +73,4 @@ CSV headers specify columns. Fractions use exact integer ratios. The short decim
 
 The ten original runs use the ten recorded seeds in order with `mt19937_64`. The two additional runs flip the high bit of seeds nine and ten. All 12 conditions together give 4 million trajectories of 65 decisions each. We retained the largest discrepancy, 4.036 marginal standard errors at decision 24 of the inverted coding. A post-hoc check uses `mt19937` and the upper 32 bits of seed one for a further million paired trajectories of length 24. These paired runs are outside the four-million total. The [audit](REVIEW.md) describes the dependence and limits.
 
-Artem Prianishnikov posed the research question. ChatGPT designed and implemented the models, ran the computations and prepared the proofs and materials. These are internal checks. No independent review or scientific priority is claimed. Please cite the study number and repository commit when reporting a discrepancy.
+These are internal checks. No independent review or scientific priority is claimed. Please cite the study number and repository commit when reporting a discrepancy.

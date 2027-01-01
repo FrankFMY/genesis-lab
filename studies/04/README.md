@@ -1,10 +1,16 @@
 # Genesis 4.0 · Allocating a scarce measurement under model uncertainty
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-04.pdf) · [Full report · RU](Genesis-4-Report.md) · [Offline lab · RU](Genesis-4-Lab.html)
 
 A second sensor can distinguish a change of state from a change of instrument. The study compares probe schedules and tests how the conclusion fails when a longer memory is allowed.
 
 From the repository root, run `python scripts/restore.py --edition 4 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Frozen protocol
+
+An editorial change to the final paragraph of [PLAN.md](PLAN.md) broke the pre-run check. This edition restores the original plan byte for byte. The original [frozen.json](frozen.json), seeds, analysis and results are unchanged. After unpacking, run `python3 freeze.py` in directory `04` to check the six committed files, then `python3 run.py` to reproduce the experiment.
 
 ## Когда проверять саму теорию
 

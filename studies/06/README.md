@@ -1,5 +1,7 @@
 # Genesis 6.0 · Unique fixed points under local interventions
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-06.pdf) · [Full report · RU](Genesis-6-Report.md) · [Offline lab · RU](Genesis-6-Lab.html)
 
 Exhausting 4,096 binary wiring tables yields 744 with a unique outcome for all allowed local operations. Of these, 64 have no participant with a constant input.

@@ -1,5 +1,7 @@
 # English papers · Genesis Lab
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../README.md#method-and-tools)
+
 [Study index](../README.md#study-index) · [Data and code snapshot](https://github.com/FrankFMY/genesis-lab/tree/3f9e1425878e04929136d669f84f45f6163f815d) · [Citation](references.bib) · [На русском](../docs/README.ru.md)
 
 ## Main article
@@ -46,6 +48,6 @@ python notes.py --out rebuilt
 
 Use `python notes.py 15 23 --out rebuilt` to build two specified studies. Running without `--out` replaces the English note PDFs in this directory. The supplied checksums identify distributed files. TeX versions, fonts and PDF metadata can change the bytes of a local build. Compare the mathematical content and the input tables when testing another toolchain. The [research reproduction instructions](../README.md#reproduce) describe separate checks on the computations.
 
-## Credits and terms
+## Terms
 
-Artem Prianishnikov proposed and directed the studies. ChatGPT designed and implemented the experiments, performed the analyses and drafted the text and figures. For the scope of MIT, CC BY 4.0 and third-party material, including Pierre Auger Open Data, see [licensing](../README.md#licensing).
+For the scope of MIT, CC BY 4.0 and third-party material, including Pierre Auger Open Data, see [licensing](../README.md#licensing).

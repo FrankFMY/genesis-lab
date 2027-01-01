@@ -169,4 +169,4 @@ It increases strictly with $D$, which has at least two support points. Hence agr
 * [Osband et al. (2022)](https://proceedings.mlr.press/v180/osband22a.html) motivate looking beyond marginal predictions. The matched-pair construction here is an elementary finite example.
 * [Murphy (1973)](https://journals.ametsoc.org/configurable/content/journals%24002fapme%24002f12%24002f4%24002f1520-0450_1973_012_0595_anvpot_2_0_co_2.xml) provides background on resolution in probability scores. The replay identity follows directly by binary sampling.
 
-The three dated Git commits fix different stages, with findings from earlier stages informing later designs. The finite-table proof and further algebra are retrospective. The second implementation and certificate are internal checks by the same AI-assisted project. No independent peer review or priority claim.
+The three dated Git commits fix different stages, with findings from earlier stages informing later designs. The finite-table proof and further algebra are retrospective. The second implementation and certificate are internal checks within the same project. No independent peer review or priority claim.

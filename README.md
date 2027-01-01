@@ -1,5 +1,7 @@
 # Genesis Lab
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](README.md#method-and-tools)
+
 **Behaviour and identifiability in finite systems**
 
 [Main paper · PDF](papers/Corroboration.pdf) · [Study index](#study-index) · [Reproduce](#reproduce) · [Review questions](docs/REVIEW.md) · [По-русски](docs/README.ru.md)
@@ -81,7 +83,7 @@ python papers/measurements.py --check
 python papers/figure.py --check
 ```
 
-The second command checks the current files of studies 01–14, nine recent manifests and small certificates for studies 14 to 23. The final two commands rebuild the article’s tables and figure coordinates in memory and compare them to the published inputs. See the [English edition](papers/README.md) for PDF checksums and typesetting instructions.
+The second command checks the current files of studies 01–14, the frozen protocols of 03 and 04, nine recent manifests and small certificates for studies 14 to 23. The final two commands rebuild the article’s tables and figure coordinates in memory and compare them to the published inputs. See the [English edition](papers/README.md) for PDF checksums and typesetting instructions.
 
 To regenerate the data for study 23, use a fresh writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 22 rebuilds the respective data.
 
@@ -92,13 +94,19 @@ python run.py --data
 
 To unpack studies 01–14 in their original directory layout, run `python scripts/restore.py --out recovered` from the root. Use a fresh destination. Add `--edition 14` to extract just one study.
 
-**Editorial revision · 1 January 2027.** The current reports for studies 01–15 focus on the experiments. Some plans, documentation, report generators and the study 08 lab were edited as well. The English edition adds publication links to all 23 study guides. The experimental programs, recorded results and packed data are unchanged. For 01–14, [provenance.json](docs/provenance.json) preserves the import hashes and [revisions.json](docs/revisions.json) lists the replacement hashes for the edited files only. To inspect the original wording or recover the original files, use the [pre-edit snapshot](https://github.com/FrankFMY/genesis-lab/tree/613aa9b66ec29bcb3e247429f8b0aec4ccfeb8e5) and run its own restore script.
+**Editorial revision · 1 January 2027.** The current reports for studies 01–15 focus on the experiments. Some plans, documentation, report generators and the study 08 lab were edited as well. The English edition adds publication links to all 23 study guides. The author and tool disclosures have been consolidated. [Study 04](studies/04/README.md) retains the original protocol byte for byte so that its pre-run commitment still holds. The experimental programs, recorded results and packed data are unchanged. For 01–14, [provenance.json](docs/provenance.json) preserves the import hashes and [revisions.json](docs/revisions.json) lists the replacement hashes for the edited files only. To inspect the original wording or recover the original files, use the [pre-edit snapshot](https://github.com/FrankFMY/genesis-lab/tree/613aa9b66ec29bcb3e247429f8b0aec4ccfeb8e5) and run its own restore script.
 
-## Status and contribution record
+## Status and citation
 
-Artem Prianishnikov set the research direction and requested the successive tests. ChatGPT designed the concrete models, implemented and ran the computations, and drafted the arguments and reports. The project has no independent peer review and makes no claim of priority. These experiments establish properties of specified finite models.
+The project has no independent peer review and makes no claim of priority. These experiments establish properties of specified finite models.
 
 Please cite the study number, evidence commit and the relevant proposition, figure or table. See [CITATION.cff](CITATION.cff) for the software record and [BibTeX](papers/references.bib) for the article. Corrections, smaller counterexamples and earlier references are especially welcome. See the [review guide](docs/REVIEW.md).
+
+## Method and tools
+
+Artem Prianishnikov directed the research and takes responsibility for all claims. He used ChatGPT to design models and experiments, draft proofs, write and run code, and prepare the analysis, figures and text.
+
+The [reproduction commands](#reproduce) check file integrity, selected calculations and finite certificates. General proofs require mathematical review.
 
 ## Licensing
 

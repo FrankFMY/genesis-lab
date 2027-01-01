@@ -1,5 +1,7 @@
 # Genesis 1.0 · What an observer can recover from a finite world
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-01.pdf) · [Full report · RU](Genesis-Report.md)
 
 How many states can an observer distinguish? A catalogue of 1,254 small reversible maps shows how the answer changes when a reliable start marker becomes available.

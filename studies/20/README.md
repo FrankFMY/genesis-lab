@@ -1,5 +1,7 @@
 # Genesis 20.0 · Which uncertainties can a finite observer resolve?
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 [English technical note · PDF](../../papers/Genesis-20.pdf) · [Report · RU](Genesis-20-Report.pdf) · [Offline lab · RU](Genesis-20-Lab.html) · [Technical note and proofs](REVIEW.md) · [Short certificate](certificate.py)
 
 Two lamps have equally uncertain outcomes. Only one hint can be requested per round. Can a controller learn which uncertainty it can reduce without being rewarded for correct predictions?
@@ -65,4 +67,4 @@ All tables are under [results](results/). IDs and block indices start at zero. S
 | [stress.cpp](stress.cpp), seeds 19–23 | [stress](results/stress.csv), [predicted](results/predicted.csv) | Separate integrated-rate sampler, 256 starts per condition, last half of 32,768 rounds. Divide `pick0` by `rounds`. |
 | [theory.py](theory.py), [analysis20.py](analysis20.py) | [stationary](results/stationary.csv), [diagnostic](results/diagnostic.csv), [wiring](results/wiring.csv), [private_law](results/private_law.csv), [rarity](results/rarity.csv) and summary tables above | Exact fractions or rounded analytic values. `diagnostic` reports optimal accuracy, not the controller's performance. `rarity` gives population quantities. |
 
-A second full build in an empty data directory reproduced every CSV byte for byte. All checks are internal. No independent review or scientific priority is claimed. Artem Prianishnikov proposed the direction and the question. ChatGPT designed and implemented the experiments, performed the analyses and prepared the materials.
+A second full build in an empty data directory reproduced every CSV byte for byte. All checks are internal. No independent review or scientific priority is claimed.

@@ -4,7 +4,7 @@ Genesis 15.0 · Methods and proofs · 31 December 2026
 
 **Question.** Does a system choosing the door with more reliably distinguishable future actions have to assign positive value to those options? The following finite model gives a counterexample and a test for telling the mechanisms apart. A second result quantifies partial observation of the two test worlds.
 
-This is an exploratory computational note. Artem Prianishnikov posed the research direction. ChatGPT designed and implemented the experiments and prepared the proofs and text. No external referee has checked them. Priority is unestablished. Each claim below is restricted to its stated model.
+This is an exploratory computational note. No external referee has checked them. Priority is unestablished. Each claim below is restricted to its stated model.
 
 ## 1. What the doors offer
 

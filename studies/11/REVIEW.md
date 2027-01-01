@@ -1,6 +1,6 @@
 # Genesis 11.0 · Three small statements to check
 
-Artem Prianishnikov posed the research direction. ChatGPT designed and implemented the experiments, wrote the arguments and prepared this note. This is exploratory computational research without external peer review or a claim of priority. The running examples can be audited with the standard library alone by executing proof.py.
+This is exploratory computational research without external peer review or a claim of priority. The running examples can be audited with the standard library alone by executing proof.py.
 
 ## 1. A local predictor and a classification
 

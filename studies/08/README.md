@@ -1,5 +1,7 @@
 # Genesis 8.0 · Stopping rules for repeated readings of a shared trace
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-08.pdf) · [Full report · RU](Genesis-8-Final.pdf) · [Offline lab · RU](Genesis-8-Lab.html)
 
 Repeated measurements of one imperfect trace retain an error floor. The brief derives the stopping cost. The longer report also covers partial observation and a separate example using Pierre Auger Open Data.

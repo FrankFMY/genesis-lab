@@ -97,7 +97,7 @@ svg{display:block;max-width:100%;width:100%;height:auto;margin:8px 0}output{colo
 <div class="buttons"><button id="clean">Без сбоев</button><button id="mixed">Со сбоями</button><button id="random">Полная случайность</button></div>
 </div><div class="plate"><small id="winner"></small><div class="xl" id="gap"></div><p id="costs"></p></div></div>
 <p class="note">Это доля эпизодов, когда новое действие проходит по рабочему пути. Всегда делать вторую пробу здесь безошибочно, но дороже. Внутренней награды нет.</p></article>
-<footer>Genesis 19.0 · Артём Прянишников и ChatGPT · Все данные встроены. Для воспроизведения см. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/19">исходники и протоколы</a>. Независимой научной рецензии нет.</footer>
+<footer>Genesis 19.0 · Артём Прянишников · Все данные встроены. Для воспроизведения см. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/19">исходники и протоколы</a>. Независимой научной рецензии нет.</footer>
 </main><script>
 "use strict";
 const [blocks,trace,codes]=@DATA@;

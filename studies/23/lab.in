@@ -121,7 +121,7 @@ main{width:min(1024px,94%)}.shade{background:#e2f4ee;color:#124c45}.bad{backgrou
 <div class="buttons"><button id="best" class="primary">Уравнять риски</button><button id="none">Сохранить память</button><button id="all">Всегда брать W</button></div>
 <div class="twin"><div class="card"><small>Мир А · точность</small><div class="xl" id="real"></div><div id="loss1"></div></div><div class="card"><small>Мир Б · точность</small><div class="xl" id="fake"></div><div id="loss2"></div></div></div>
 <div class="box" id="solution"></div><p class="note">Сравнение с наблюдателем, знающим устройство мира и имеющим такой же один запрос. Это математическая задача о двух возможных мирах. Симулированный агент не получал указания уравнивать потери.</p></article>
-<footer>Genesis 23.0 · Артём Прянишников и ChatGPT · 512 стартов на условие. Данные и расчёты встроены в страницу. Страница работает без доступа к сети. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/23">Исходные материалы</a></footer>
+<footer>Genesis 23.0 · Артём Прянишников · 512 стартов на условие. Данные и расчёты встроены в страницу. Страница работает без доступа к сети. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/23">Исходные материалы</a></footer>
 </main><script>
 "use strict";
 const [observed,series,replay]=@DATA@;

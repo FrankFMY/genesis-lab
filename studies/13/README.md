@@ -1,5 +1,7 @@
 # Genesis 13.0 · Changes in recovery after a disturbance
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English technical note · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-13.pdf) · [Methods and proofs](REVIEW.md) · [Full report · RU](Genesis-13-Report.pdf) · [Offline lab · RU](Genesis-13-Lab.html)
 
 An exact count of finite control tables separates visible recovery from recovery of the complete state. The study also tests when a detour in the visible state is necessary.
@@ -85,4 +87,4 @@ python paper.py
 
 ## Роли и статус
 
-Артём Прянишников сформулировал вопрос и направление исследования. ChatGPT разработал конкретные модели, написал программы, провёл расчёты и подготовил материалы. Внешней научной рецензии или публичной пререгистрации не было. Приоритет в литературе не заявляется. Выводы ограничены проверенными правилами и условиями наблюдения.
+Внешней научной рецензии или публичной пререгистрации не было. Приоритет в литературе не заявляется. Выводы ограничены проверенными правилами и условиями наблюдения.

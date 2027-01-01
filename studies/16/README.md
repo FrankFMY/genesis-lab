@@ -1,10 +1,10 @@
 # Genesis 16.0 · First passage and the size of a future action set
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 [English technical note · PDF](../../papers/Genesis-16.pdf) · [Report · RU](Genesis-16-Report.pdf) · [Offline lab · RU](Genesis-16-Lab.html) · [Technical note and proofs](REVIEW.md) · [Plan recorded before the screen](PLAN.md) · [Checksums](SHA256SUMS)
 
 **Can a system with no reward signal consistently reach the room that will offer more control?**
-
-
 
 Start with 54 buttons behind each door. In A, three groups of 12 and nine groups of 2 lead to 12 distinct lamps. In B, one group of 18 and nine groups of 4 lead to 10 lamps. All group sizes and both counts are even. Uniform actions give matching entropy and collision probability. Yet a memoryless walk through the wires reaches A with probability **1805/3482 ≈ 51.84%**. Give each button its own exit wire and that advantage vanishes. The calculation measures a physical bias. It does not show that the particle values anything.
 
@@ -56,4 +56,4 @@ For the raw enumeration, `parts` is the ascending concatenation of the nonzero m
 
 The OR example and matched constructions were known at design time. The [public plan](https://github.com/FrankFMY/genesis-lab/blob/31844b79a6bce661856b16c18359cc2bff089cea/studies/16/PLAN.md) preceded the rule census. The real-gate classification, randomized port swap, actuator substitutions, stochastic packing, persistent variants and particle walk are exploratory extensions. [seeds.txt](seeds.txt) contains the survivor draw seed, then the four walk seeds and the persistent-run seed. The analytic proofs do not depend on these seeds.
 
-Artem Prianishnikov posed the research question and requested the parity control. ChatGPT designed and implemented the experiments, ran the calculations and drafted the arguments and materials. The cross-checks are internal. No independent review or claim of priority. To report a problem, please give the exact table row, rule or proof step and the observed discrepancy.
+The cross-checks are internal. No independent review or claim of priority. To report a problem, please give the exact table row, rule or proof step and the observed discrepancy.

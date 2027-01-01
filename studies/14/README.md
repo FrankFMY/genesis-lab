@@ -1,5 +1,7 @@
 # Genesis 14.0 · State complexity of finite clocks
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English technical note · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-14.pdf) · [Methods and proofs](REVIEW.md) · [Full report · RU](Genesis-14-Report.pdf) · [Offline lab · RU](Genesis-14-Lab.html)
 
 A finite clock model passes behavioural tests of preference. Its delay coordinates give an exact state count, while matched controls show how timing can account for the behaviour.
@@ -8,7 +10,7 @@ From the repository root, run `python scripts/restore.py --edition 14 --out reco
 
 ## Откуда берётся предпочтение
 
-Исследовательская записка от 31 декабря 2026 года. Артём Прянишников поставил вопрос. ChatGPT разработал конкретные модели, выполнил расчёты и подготовил материалы. Работа не проходила внешнего рецензирования. Формального заявления о научном приоритете нет.
+Исследовательская записка от 31 декабря 2026 года. Работа не проходила внешнего рецензирования. Формального заявления о научном приоритете нет.
 
 **Вопрос.** Может ли опыт без баллов и наград породить изменяемые предпочтения, которые нельзя объяснить простым переключением памяти?
 

@@ -1,5 +1,7 @@
 # Genesis 18.0 · When does a controller test its own influence?
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 [English technical note · PDF](../../papers/Genesis-18.pdf) · [Report · RU](Genesis-18-Report.pdf) · [Offline lab · RU](Genesis-18-Lab.html) · [Proofs and audit](REVIEW.md) · [Protocol](PLAN.md) · [Follow-up design](FOLLOWUP.md) · [Data](results/)
 
 A controller can probe a wire or stop and route its next motor command. The wire either responds to the controller or echoes an outside cue. An initially blank controller draws random instructions and permanently keeps the first consecutive repeat at each memory state. Nothing tells it when to check, when to stop or whether it chose correctly.
@@ -68,4 +70,4 @@ In all directories relative to this README, CSVs are under [results/](results/).
 
 The first five [seeds](seeds.txt) initialize the original simulation conditions in file order. The next three initialize 8, 3 and 16 ticks. The ninth is for conditional sampling. These use `mt19937_64`. The low 32 bits of seed ten initialize `mt19937` in both large programs. Identical starts in the audit are counted once. For the direct study the case horizon is 512 episodes of up to eight ticks. Reaching a verdict permits early termination. A replay can therefore end inside an episode.
 
-The [prospective log](https://github.com/FrankFMY/genesis-lab/blob/bcc6679a8da4b58c409e66241a0428d205e4d886/studies/18/PLAN.md) and [sampling commitment](https://github.com/FrankFMY/genesis-lab/blob/4c8c38b9d96a3bed72addd47d72d7b556108db3e/studies/18/FOLLOWUP.md) mark separate stages. The proofs, simulations and reproduction checks are internal. Artem Prianishnikov asked the research question. ChatGPT designed and implemented the models, ran the experiments and prepared these materials. No scientific priority or independent review is claimed.
+The [prospective log](https://github.com/FrankFMY/genesis-lab/blob/bcc6679a8da4b58c409e66241a0428d205e4d886/studies/18/PLAN.md) and [sampling commitment](https://github.com/FrankFMY/genesis-lab/blob/4c8c38b9d96a3bed72addd47d72d7b556108db3e/studies/18/FOLLOWUP.md) mark separate stages. The proofs, simulations and reproduction checks are internal. No scientific priority or independent review is claimed.

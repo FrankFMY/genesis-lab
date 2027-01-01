@@ -131,7 +131,7 @@ main{width:min(1024px,94%)}.shade{background:#e2f4ee;color:#124c45}.bad{backgrou
 <details><summary>Посмотреть выданные примеры</summary><div class="wide"><table><thead><tr><th>Признаки предмета</th><th>Выход машины A</th></tr></thead><tbody id="lesson"></tbody></table></div></details>
 <p class="note line">По каждому признаку подсчитываются совпадения с примерами. Их голоса переводятся в обозначения D по связям экранов. Для этого сбалансированного мира подсчёт даёт ту же ранжировку ответов, что и распространение сигнала по сети. Оставление части примеров — дополнительное действие в лаборатории.</p>
 </article>
-<footer>Genesis 21.0 · Артём Прянишников и ChatGPT · <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/21">Открытые данные и доказательства</a>. Независимой рецензии нет.</footer>
+<footer>Genesis 21.0 · Артём Прянишников · <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/21">Открытые данные и доказательства</a>. Независимой рецензии нет.</footer>
 </main><script>
 "use strict";
 const [first,obj,worlds,curves,lessons]=@DATA@;

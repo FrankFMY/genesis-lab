@@ -107,7 +107,7 @@ main{width:min(1024px,94%)}.shade{background:#e2f4ee;color:#124c45}.bad{backgrou
 <div class="twocol"><div><label for="d">Признаков · <output id="nd"></output></label><input type="range" id="d" min="1" max="150" value="6"></div><div><label for="q">Символов · <output id="nq"></output></label><input type="range" id="q" min="2" max="12" value="4"></div></div>
 <div class="xl" id="cap"></div><p class="note" id="limit"></p></div>
 </article>
-<footer>Genesis 22.0 · Артём Прянишников и ChatGPT · Расчёты выполняются локально. Разделы 01, 02, 04 и 05 используют таблицы опыта. Разделы 03 и 06 вычисляют ответы в браузере. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/22">Код, условия и ограничения</a></footer>
+<footer>Genesis 22.0 · Артём Прянишников · Расчёты выполняются локально. Разделы 01, 02, 04 и 05 используют таблицы опыта. Разделы 03 и 06 вычисляют ответы в браузере. <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/22">Код, условия и ограничения</a></footer>
 </main><script>
 "use strict";
 const data=@DATA@;

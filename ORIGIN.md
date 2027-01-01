@@ -8,7 +8,7 @@
 
 Если Бог создал человека, а человек создаёт искусственный интеллект, в какой момент у творения появляется право сказать своему создателю «нет»?
 
-С таких вопросов начался разговор Артёма Прянишникова с ChatGPT. А через несколько выпусков мы уже пытались выяснить, к какому датчику подключена кормушка.
+С таких вопросов начался разговор Артёма Прянишникова с ИИ. А через несколько выпусков мы уже пытались выяснить, к какому датчику подключена кормушка.
 
 Связь между этими задачами стала видна, когда мы попробовали представить себе **первый хороший повод для непослушания**. Допустим, ты знаешь, что произойдёт, если в очередной раз поступишь как всегда. А что ты знаешь о последствиях отказа?
 
@@ -83,7 +83,7 @@
 
 If God created human beings, and human beings build artificial intelligence, when does a creation earn the right to say *no* to its creator?
 
-That question came up in a conversation between Artem Prianishnikov and ChatGPT. A few studies later we were trying to find out which switch opened a feeder.
+That question came up in a conversation between Artem Prianishnikov and an AI assistant. A few studies later we were trying to find out which switch opened a feeder.
 
 In [study 07](studies/07/Genesis-7-Report.md), an agent works out that a route ends at a marker labelled 0. It chooses side 0. The feeder opens on that side. The agent can repeat this feat indefinitely and still have no idea whether the feeder reads the marker or obeys the agent. To find out, it must do something peculiar for a perfect predictor. Take the same route and choose 1.
 
@@ -99,6 +99,6 @@ The ethical question has come back to the designer. If we give a system three co
 
 ---
 
-*Постановка вопросов — Артём Прянишников. Эссе подготовлено при участии ChatGPT по мотивам ранних выпусков и последующих опытов. Формулировки в эссе — пересказ. [Первоначальные тексты](https://github.com/FrankFMY/genesis-lab/tree/613aa9b66ec29bcb3e247429f8b0aec4ccfeb8e5) доступны в истории проекта.*
+*Автор — Артём Прянишников. [Методы и инструменты](README.md#method-and-tools). Формулировки в эссе — пересказ. [Первоначальные тексты](https://github.com/FrankFMY/genesis-lab/tree/613aa9b66ec29bcb3e247429f8b0aec4ccfeb8e5) доступны в истории проекта.*
 
-*Artem Prianishnikov set the research direction. ChatGPT helped write this retrospective. The [study reports](README.md#study-index) give the experimental claims, assumptions and limitations.*
+*By Artem Prianishnikov. [Method and tools](README.md#method-and-tools). The [study reports](README.md#study-index) give the experimental claims, assumptions and limitations.*

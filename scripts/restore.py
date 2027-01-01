@@ -16,11 +16,18 @@ def verify(d,revisions,dest=None):
     # Data and experimental programs always use the original release digests.
     edits=revisions.get(f'{n:02}',{})
     editorial={'README.md','PLAN.md','TECHNICAL.md','WORD_PLAN.md','ORIGIN_PLAN.md',
-               'paper.py','lab.in','results.sha256','SHA256SUMS',f'Genesis-{n}-Lab.html',
+               'paper.py','lab.in','REVIEW.md','data/README.md','results.sha256','SHA256SUMS',f'Genesis-{n}-Lab.html',
                'Genesis-Report.md',f'Genesis-{n}-Report.md',f'Genesis-{n}-Report.pdf',
                f'Genesis-{n}-Final.pdf'}
     check(edits.keys() <= (editorial & paths.keys()) - packed,
           f'{n:02} has an invalid editorial revision')
+    # A study's pre-run commitment takes precedence over editorial revisions.
+    # Check before writing any file, even when only verifying the checkout.
+    if n in (3, 4):
+        frozen=json.loads((src/'frozen.json').read_text())
+        for name,digest in frozen.items():
+            check(name in paths and paths[name]==digest and edits.get(name,digest)==digest,
+                  f'{n:02}/{name} conflicts with frozen.json')
     if dest:
         out=dest/f'{n:02}'
         if out.exists():raise FileExistsError(f'Use a fresh destination. {out} already exists.')

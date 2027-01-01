@@ -1,5 +1,7 @@
 # Genesis 12.0 · Feedback and memory repair in finite systems
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#method-and-tools)
+
 [English technical note · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-12.pdf) · [Methods and proofs](REVIEW.md) · [Full report · RU](Genesis-12-Report.pdf) · [Offline lab · RU](Genesis-12-Lab.html)
 
 Two configurations can share the same visible damage and recover to different fixed points. Intervention on the hidden signal tests whether the stored information matters for recovery.
@@ -14,7 +16,7 @@ From the repository root, run `python scripts/restore.py --edition 12 --out reco
 
 Исследователь выбрал семейство законов, меры сохранения и интересные примеры. Свойства разных автоматов нельзя складывать в свойства одного агента. Возврат к прежней форме сам по себе не устанавливает внутреннего критерия выбора цели.
 
-Артём Прянишников сформулировал исходный вопрос и исследовательское направление. ChatGPT разработал конкретные модели и испытания, написал и проверил программы, провёл вычисления и подготовил материалы. Внешней научной рецензии не было. Приоритет в литературе не заявляется.
+Внешней научной рецензии не было. Приоритет в литературе не заявляется.
 
 ## С чего начать
 

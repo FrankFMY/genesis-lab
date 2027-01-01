@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Genesis 20 · Чего я не знаю?</title>
+<title>Genesis 20 · Как измерить неопределённость?</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eff2f4;color:#172e35;font:16px/1.53 system-ui,sans-serif}
 main{width:min(1060px,93%);margin:24px auto 50px}
@@ -42,7 +42,7 @@ td,th{padding:7px;text-align:right;border-bottom:1px solid #d5dfde}td:first-chil
 <body><main>
 <header>
 <div class="row"><small>Genesis Lab &nbsp; / &nbsp; 20.0</small><small>31 декабря 2026 &nbsp; · &nbsp; 512 запусков на условие</small></div>
-<h1>Чего я не знаю?</h1>
+<h1>Как измерить неопределённость?</h1>
 <p>Две лампы. Обе загораются в половине случаев. За ход можно открыть ровно одну подсказку. Сможет ли агент научиться выбирать, где она поможет?</p>
 <p class="note">Здесь собраны записи экспериментов и расчёты по формулам. Все данные внутри страницы. Агент получает сигналы без баллов за верные ответы.</p>
 <noscript>Для расчётов на этой странице включите JavaScript.</noscript>
@@ -131,7 +131,7 @@ td,th{padding:7px;text-align:right;border-bottom:1px solid #d5dfde}td:first-chil
 <section class="grid">
 <article>
 <small>06 &nbsp; / &nbsp; Снимки памяти</small>
-<h2>Когда я уже почти знаю ответ</h2>
+<h2>Когда ответ почти известен</h2>
 <p>Две собственные записи о новом событии верны с вероятностью 80% каждая и независимы при известном событии. Если их расшифрованные знаки совпадают, ответ уже известен с вероятностью 16/17. При расхождении шансы равны.</p>
 <label for="rule">Способ чтения записей</label>
 <select id="rule"><option value="linked">С учётом частоты подсказок</option><option value="echo">С равным весом двух знаков</option></select>
@@ -167,7 +167,7 @@ td,th{padding:7px;text-align:right;border-bottom:1px solid #d5dfde}td:first-chil
 <div class="card" id="conclusion"></div>
 <p class="note">Выигрыш измеряется снижением средней квадратичной ошибки при прогнозе знака ±1. В отдельном опыте при частоте 1/64 первая схема с конечной памятью выбирала первую лампу в 61,01% случаев. Для второй схемы здесь есть только расчёт.</p>
 </article>
-<footer>Genesis 20.0 &nbsp; · &nbsp; Артём Прянишников и ChatGPT &nbsp; · &nbsp; <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/20">Данные, протоколы и доказательства</a>. Независимой научной рецензии нет.</footer>
+<footer>Genesis 20.0 &nbsp; · &nbsp; Артём Прянишников &nbsp; · &nbsp; <a href="https://github.com/FrankFMY/genesis-lab/tree/main/studies/20">Данные, протоколы и доказательства</a>. Независимой научной рецензии нет.</footer>
 </main><script>
 "use strict";
 const [series,phases,cells,ordinary,steady]=@DATA@;

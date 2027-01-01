@@ -1,5 +1,7 @@
 # Genesis 23.0 · Source dependence and corroboration without labels
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 [Main article · PDF](../../papers/Corroboration.pdf) · [English technical note · PDF](../../papers/Genesis-23.pdf) · [Report · RU](Genesis-23-Report.pdf) · [Offline lab · RU](Genesis-23-Lab.html) · [Proofs and results](REVIEW.md) · [Short exact check](certificate.py)
 
 A system gets one request. It can ask an independent instrument, consult a noisy copy of its memory or start a new topic. Neither correctness nor rewards are returned. Both old sources agree with memory with probability **11/16**. Can experience lead the system to seek corroboration even when all of its own records agree?
@@ -63,4 +65,4 @@ The report uses [two packages](requirements-report.txt) and IBM Plex Sans. Set `
 * [Paired histories](results/paired.csv) in II and `_twin` in III–VI compare to the main condition across **all** windows. Action and record counts are separate. [Frozen choices](results/frozen.csv) and `_frozen` in IV–V integrate ties without exploration. Divide `W6,E6,N6` by `6*n`. The V test columns are separate operation propensities for each port under uniform address probing. [Raw cells](results/match_cells.csv) in IV count the original triples before omissions and local recoding, with motor numbers in role order.
 * [Exact calculations](theory.py) generate the [fixed-regime prediction](results/stationary.csv), [potential responses](results/latent.csv), [triple laws](results/exact_cells.csv) and [diagnostic bounds](results/limits.csv). [Certificate](certificate.py) uses independent rational calculations. [Verification](verify.py) checks counters, pairings, tables and per-start totals. [Random streams](base.hpp), [FIFO banks](coincidence.hpp), [dependence readout](selector.hpp) and [matched sensors](match.hpp) are shared by the simulators. Seeds 2 and 4 are used for literal draws. Positions above 8 are unused.
 
-Artem Prianishnikov proposed the direction and research question. ChatGPT designed and implemented the experiments, performed the analyses and drafted the materials. This is exploratory work without independent peer review or a claim of priority.
+This is exploratory work without independent peer review or a claim of priority.
