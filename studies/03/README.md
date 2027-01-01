@@ -1,4 +1,12 @@
-# Genesis 3.0
+# Genesis 3.0 · Finding hidden memory with a finite query budget
+
+[English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-03.pdf) · [Full report · RU](Genesis-3-Report.md) · [Offline lab · RU](Genesis-3-Lab.html)
+
+A continuous traversal identifies a bounded suffix rule by covering every input window. The brief isolates this exact construction from the broader experiments on learning from counterexamples.
+
+From the repository root, run `python scripts/restore.py --edition 3 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Как обнаружить, что мир помнит больше, чем кажется
 
 Откройте Genesis-3-Report.md и Genesis-3-Lab.html. Лаборатория автономная, не обращается в сеть. В ней можно установить любой из 32 вариантов скрытого условия либо бросить жребий. Это наглядная версия последнего опыта, не воспроизведение всего исследования.
 

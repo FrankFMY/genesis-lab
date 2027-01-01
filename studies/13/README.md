@@ -1,4 +1,12 @@
-# Genesis 13.0 · Как меняется цель
+# Genesis 13.0 · Changes in recovery after a disturbance
+
+[English technical note · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-13.pdf) · [Methods and proofs](REVIEW.md) · [Full report · RU](Genesis-13-Report.pdf) · [Offline lab · RU](Genesis-13-Lab.html)
+
+An exact count of finite control tables separates visible recovery from recovery of the complete state. The study also tests when a detour in the visible state is necessary.
+
+From the repository root, run `python scripts/restore.py --edition 13 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Как меняется цель
 
 Исследовательская записка и воспроизводимый вычислительный опыт от 31 декабря 2026 года. Можно ли без награды, программы обучения и условия выживания получить систему, у которой под влиянием взаимодействия меняется то, что она затем восстанавливает?
 

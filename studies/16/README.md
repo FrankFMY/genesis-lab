@@ -1,8 +1,10 @@
-# Genesis 16.0 · Choice without an objective
+# Genesis 16.0 · First passage and the size of a future action set
+
+[English technical note · PDF](../../papers/Genesis-16.pdf) · [Report · RU](Genesis-16-Report.pdf) · [Offline lab · RU](Genesis-16-Lab.html) · [Technical note and proofs](REVIEW.md) · [Plan recorded before the screen](PLAN.md) · [Checksums](SHA256SUMS)
 
 **Can a system with no reward signal consistently reach the room that will offer more control?**
 
-[Russian report · 9 pages](Genesis-16-Report.pdf) · [Offline lab · download and open](Genesis-16-Lab.html) · [Technical note and proofs](REVIEW.md) · [Plan recorded before the screen](PLAN.md) · [Checksums](SHA256SUMS)
+
 
 Start with 54 buttons behind each door. In A, three groups of 12 and nine groups of 2 lead to 12 distinct lamps. In B, one group of 18 and nine groups of 4 lead to 10 lamps. All group sizes and both counts are even. Uniform actions give matching entropy and collision probability. Yet a memoryless walk through the wires reaches A with probability **1805/3482 ≈ 51.84%**. Give each button its own exit wire and that advantage vanishes. The calculation measures a physical bias. It does not show that the particle values anything.
 

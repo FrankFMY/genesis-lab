@@ -1,6 +1,6 @@
-# Genesis 15.0 · When the better door wins for the wrong reason
+# Genesis 15.0 · Parity as a proxy for the number of available actions
 
-[Russian research note](Genesis-15-Report.pdf) · [Proofs in English](REVIEW.md) · [Offline lab](Genesis-15-Lab.html) · [Research log](PLAN.md) · [Standalone check](certificate.py)
+[English technical note · PDF](../../papers/Genesis-15.pdf) · [Report · RU](Genesis-15-Report.pdf) · [Proofs in English](REVIEW.md) · [Offline lab · RU](Genesis-15-Lab.html) · [Research log](PLAN.md) · [Standalone check](certificate.py)
 
 A system with no reward, loss function, mortality, or survival instruction can appear to prefer more reliable future actions. In the main example the result holds for every odd m ≥ 3. A transfer test with 13 buttons reveals the mechanism. A local wave detects the parity of the component it touched. That proxy can favour the less capable door. The gate, representation of the world, signal semantics and evaluation are supplied by the experimenter.
 

@@ -1,4 +1,12 @@
-# Genesis 5.0
+# Genesis 5.0 · When periodic prediction displaces observation
+
+[English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-05.pdf) · [Full report · RU](Genesis-5-Report.md) · [Offline lab · RU](Genesis-5-Lab.html)
+
+A deterministic four-phase signal admits permanent synchronisation with six controller states. An unobserved change of phase exposes the cost of switching off the sensor.
+
+From the repository root, run `python scripts/restore.py --edition 5 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Часы, которые перестали смотреть на мир
 
 Начните с Genesis-5-Report.md. Genesis-5-Lab.html работает без сети. Сохраните локально и откройте с разрешённым JavaScript.
 

@@ -1,6 +1,6 @@
-# Genesis 19.0 · When to reconsider
+# Genesis 19.0 · Revising decisions after unexpected observations
 
-[Russian report · 12 pages](Genesis-19-Report.pdf) · [Offline lab](Genesis-19-Lab.html) · [Technical note](REVIEW.md) · [Protocol A](PLAN.md) · [Follow-up B](FOLLOWUP.md) · [Data](results/)
+[English technical note · PDF](../../papers/Genesis-19.pdf) · [Report · RU](Genesis-19-Report.pdf) · [Offline lab · RU](Genesis-19-Lab.html) · [Technical note](REVIEW.md) · [Protocol A](PLAN.md) · [Follow-up B](FOLLOWUP.md) · [Data](results/)
 
 A controller has just seen **001**. Should it keep expecting zero, reopen both possibilities or adopt one? Three hidden sources have identical stationary frequencies of every bit, pair and triple. After 001 their chances of another one are **12.5%, 50% and 87.5%**. The controller gets no reward, punishment, grading signal or announcement of a change.
 

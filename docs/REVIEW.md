@@ -4,6 +4,14 @@
 
 [Review packet for studies 14 and 15](../review/README.md) · [Clock comparison](../review/14.md) · [Cycle sampling](../review/15.md) · [Controls](../review/controls.md)
 
+## Source selection with unobserved targets
+
+[Read the paper](../papers/Corroboration.pdf) · [Trace claims to data](../papers/README.md) · [Exact certificate](../studies/23/certificate.py)
+
+1. In Proposition 1, check that the policy never observes the target or any score depending on it. Which minimal extension of the interface separates the two joint laws?
+2. In Proposition 2, check that exchangeability conditional on both memory and the target is needed. Compare the upper endpoints with and without that assumption.
+3. For Table 4, preserve the pre-query history and the actual decision to consult. Confirm the paired contrast before changing the training process. Recompute the means and intervals from the [512-start records](../studies/23/results/contrast_starts.csv).
+
 ## A short mathematical question
 
 Let m ≥ 3 be odd. Randomly relabel the vertices and, independently, the edges of either a cycle on 2m vertices or the union of two m-cycles, with equal priors. A query names a vertex and returns the unordered pair of incident edge names. Inverse lookup by edge is unavailable. After m distinct queries the conjectured optimal success rate, with a proof to check, is

@@ -4,3 +4,9 @@ __pycache__/
 .venv/
 recovered/
 independent_temp_*.csv
+
+/papers/rebuilt/
+/papers/*.aux
+/papers/*.log
+/papers/*.out
+/papers/*.xdv

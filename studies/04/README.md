@@ -1,4 +1,12 @@
-# Genesis 4.0
+# Genesis 4.0 · Allocating a scarce measurement under model uncertainty
+
+[English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-04.pdf) · [Full report · RU](Genesis-4-Report.md) · [Offline lab · RU](Genesis-4-Lab.html)
+
+A second sensor can distinguish a change of state from a change of instrument. The study compares probe schedules and tests how the conclusion fails when a longer memory is allowed.
+
+From the repository root, run `python scripts/restore.py --edition 4 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Когда проверять саму теорию
 
 Откройте Genesis-4-Report.md. Файл Genesis-4-Lab.html — локальная интерактивная демонстрация 96 дополнительных историй. Перемещайтесь по времени и сравнивайте четыре разные стратегии. Это просмотр рассчитанных траекторий. «Новый жребий» выбирает готовый мир. Сеть не нужна.
 

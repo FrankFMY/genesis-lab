@@ -1,4 +1,12 @@
-# Genesis 8.0 · заключительный выпуск
+# Genesis 8.0 · Stopping rules for repeated readings of a shared trace
+
+[English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-08.pdf) · [Full report · RU](Genesis-8-Final.pdf) · [Offline lab · RU](Genesis-8-Lab.html)
+
+Repeated measurements of one imperfect trace retain an error floor. The brief derives the stopping cost. The longer report also covers partial observation and a separate example using Pierre Auger Open Data.
+
+From the repository root, run `python scripts/restore.py --edition 8 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Когда можно остановиться
 
 Начните с Genesis-8-Final.pdf. В Genesis-8-Lab.html находятся три автономных интерактивных опыта. Откройте страницу локально в браузере с JavaScript. Для воспроизведения она не требует подключения к интернету. Кнопки источников ведут на внешние сайты. Полные доказательства и область применимости изложены в TECHNICAL.md. Условия использования измерений и сведения об изменениях есть в ATTRIBUTION.md.
 

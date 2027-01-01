@@ -1,4 +1,12 @@
-# Genesis 7.0
+# Genesis 7.0 · Separating prediction from control by intervention
+
+[English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-07.pdf) · [Full report · RU](Genesis-7-Report.md) · [Offline lab · RU](Genesis-7-Lab.html)
+
+A predictor can be perfect both when a feeder reads an external marker and when it follows the predicted action. One deliberate intervention distinguishes the two mechanisms under noiseless observation.
+
+From the repository root, run `python scripts/restore.py --edition 7 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Как отличить точный прогноз от воздействия на результат?
 
 Откройте Genesis-7-Report.md и Genesis-7-Lab.html. Лаборатория работает локально без сети. Для неё достаточно браузера с JavaScript. На странице три опыта с действием агента, скрытой памятью и проверкой порядка обновлений. Архив содержит постановки, исходные программы, рассчитанные таблицы и эту же версию страницы.
 

@@ -1,4 +1,12 @@
-# Genesis 14.0 · Откуда берётся предпочтение
+# Genesis 14.0 · State complexity of finite clocks
+
+[English technical note · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-14.pdf) · [Methods and proofs](REVIEW.md) · [Full report · RU](Genesis-14-Report.pdf) · [Offline lab · RU](Genesis-14-Lab.html)
+
+A finite clock model passes behavioural tests of preference. Its delay coordinates give an exact state count, while matched controls show how timing can account for the behaviour.
+
+From the repository root, run `python scripts/restore.py --edition 14 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Откуда берётся предпочтение
 
 Исследовательская записка от 31 декабря 2026 года. Артём Прянишников поставил вопрос. ChatGPT разработал конкретные модели, выполнил расчёты и подготовил материалы. Работа не проходила внешнего рецензирования. Формального заявления о научном приоритете нет.
 

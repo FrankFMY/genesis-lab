@@ -1,0 +1,240 @@
+% Standalone English paper on experiment VI of Genesis 23.
+\input{layout.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\input{measurements.tex}
+\newcommand{\seriesname}{GENESIS LAB\quad / \quad INFERENCE}
+\newcommand{\doctype}{RESEARCH ARTICLE}
+\newcommand{\sourcefoot}{\href{https://github.com/FrankFMY/genesis-lab/tree/3f9e1425878e04929136d669f84f45f6163f815d/studies/23}{Study 23 · Experiment VI}\quad / \quad \href{https://github.com/FrankFMY/genesis-lab/blob/main/papers/Corroboration.tex}{Article source}}
+\newcommand{\study}[2]{\href{https://github.com/FrankFMY/genesis-lab/blob/3f9e1425878e04929136d669f84f45f6163f815d/studies/23/#1}{#2}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\sq}{\unskip\nobreak\hfill\(\mdlgwhtsquare\)}
+\newcommand{\chartstyle}{\sffamily\footnotesize}
+\newcommand{\linkref}[3]{\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\textbf{[#1]}}\href{#2}{#3}\par}
+\begin{document}\opening
+\opentitle{Identical reports, opposite effects of source selection}{Identifiability in a finite experiment with repeated binary observations}
+\summary{A controller learns which of three sources to query by looking for dependence between repeated reports. We construct two models in which every adaptive policy receives the same distribution of observations, yet the value of querying the same source changes sign. In a paired simulation with weak initial information, the learned choice improves accuracy by 4.65 percentage points in one model and reduces it by 5.79 points in the other, relative to a random substitution at the same consultations. We derive a sharp range of compatible accuracies and the exact minimax regret for a specified two-model decision problem.}
+
+\section{Can a repeat observation establish corroboration?}
+
+A measurement can agree with a recorded bit because both refer to the same event. A copy of the memory can agree just as often. Reading twice may reveal a difference between the sources, but does it reveal which source is informative about the event?
+
+Let \(B\) be a fair recorded bit and \(S\) the unobserved fact of interest. For a fixed context write \(p=\Pp(S=B\mid B)\). Generate a latent bit \(L\) that matches \(B\) with probability \(p\). A source produces reports \(X,Z\) through independent symmetric channels of accuracy \(r\) given \(L\). The two models differ in how the target is assigned.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small\sffamily},
+obs/.style={draw=teal,fill=teal!6,rounded corners=2pt,minimum width=9mm,minimum height=7mm},
+latent/.style={draw=quiet,dashed,minimum height=7mm,rounded corners=2pt,minimum width=11mm},
+edge/.style={-{Stealth[length=2mm]},thick,quiet}]
+\foreach \offset/\model/\title in {0/A/Linked target,7.7/B/Decoupled target}{
+\begin{scope}[xshift=\offset cm]
+\node[anchor=west,font=\sffamily\bfseries\small,text=teal] at (-.6,1.63) {\model\quad\title};
+\node[obs] (b) at (0,0) {\(B\)};
+\node[obs] (x) at (5.4,.74) {\(X\)};
+\node[obs] (z) at (5.4,-.74) {\(Z\)};
+\ifdim\offset pt=0pt
+\node[latent] (l) at (2.7,0) {\(S=L\)};
+\else
+\node[latent] (l) at (2.7,.61) {\(L\)};
+\node[latent,draw=warm,text=warm] (s) at (2.7,-.82) {\(S\)};
+\draw[edge,warm] (b) -- node[below]{\(p\)} (s);
+\fi
+\draw[edge] (b) -- node[above]{\(p\)} (l);
+\draw[edge] (l) -- node[above]{\(r\)} (x);
+\draw[edge] (l) -- node[below]{\(r\)} (z);
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\figtext{Figure 1}{Two sampling schemes. Solid boxes are observable. In B, the target and latent bit are drawn independently given the memory. Labels indicate the probability of copying the parent bit. The arrows specify a factorisation of a probability law.}
+
+In the weak-memory context, \(p=3/4\) and \(r=7/8\). Both models give
+\[
+  \Pp(X=B)=pr+(1-p)(1-r)=11/16.
+\]
+In A the accuracy of \(X\) for the target is \(7/8\). In B it is \(p(11/16)+(1-p)(5/16)=19/32\). Thus replacing the memory by the first report changes accuracy by \(+1/8\) in A and \(-5/32\) in B. Even the joint distribution of the two reports and the memory is identical.
+
+The following sections separate three questions. What can repeated observations identify? What does the remaining uncertainty cost an informed decision maker? How does an actual finite controller behave when the meanings of its sources are hidden?
+
+\newpage
+\section{The limit of identification}
+
+Each episode draws fresh bits conditional on a visible context. A policy observes the context and \(B\), then requests one of three sources. It sees \(X\), commits to an answer, and finally sees \(Z\). Targets and scores are never returned. The available sources are as follows.
+
+\begin{itemize}
+\item \(W\) produces the two reports of Figure 1.
+\item \(E\) independently copies \(B\) twice with probability \(11/16\) of matching on each draw.
+\item \(N\) reports on a fresh unrelated fair bit \(T\), with two conditionally independent readings of accuracy \(3/4\).
+\end{itemize}
+
+\labeltext{Proposition 1}For every randomised policy based on the visible history, the distributions of its complete observable transcripts agree in A and B at every finite horizon.
+
+\emph{Proof.} Couple the contexts, \(B,L,T\), all reporting noise, assignments of source labels and private random bits of the policy. In B draw its extra target separately given \(B\). Matching histories imply matching requests. The first reports, commitments, second reports and subsequent state updates then coincide. Induction from the empty history proves the claim. With equal priors, every test of the two models succeeds with probability \(1/2\). \sq
+
+\subsection{How far can accuracy vary?}
+
+Enlarge the class of models. Fix \(B\), the context, its prior accuracy \(p\) and the observed pair law on \(W\). Require exchangeability of \(X,Z\) even after conditioning on \(S,B\). Let \(I\) count the reports that disagree with \(B\). Put \(d_i=\Pp(I=i\mid B)\) and \(a_i=\Pp(S\ne B,I=i\mid B)\).
+
+\labeltext{Proposition 2}The attainable first-report accuracies form the interval obtained by minimising and maximising
+\[
+   p-\Pp(X\ne B\mid B)+\sum_{i=0}^2 i a_i,
+   \qquad 0\le a_i\le d_i,\qquad \sum_i a_i=1-p .
+\]
+\emph{Proof.} At \(I=i\) the conditional chance that \(X\) matches the memory is \(1-i/2\) by exchangeability. Its chance of being correct changes to \(i/2\) when the memory is wrong. Summing gives the expression. Allocate error mass to the smallest indices first for the minimum and to the largest first for the maximum. Every feasible vector is realised by assigning an error with probability \(a_i/d_i\) on each nonempty cell, keeping the observed pair fixed. Convex mixtures fill the interval. \sq
+
+\begin{center}\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrr@{}}
+\toprule
+Context & \((p,r)\) & \((d_0,d_1,d_2)\) & Lower & Upper\\\midrule
+Weak memory & \((3/4,7/8)\) & \((37,14,13)/64\) & \(7/16\) & \(57/64\)\\
+Strong memory & \((7/8,3/4)\) & \((4,3,1)/8\) & \(9/16\) & \(13/16\)\\
+\bottomrule
+\end{tabular*}\end{center}
+\figtext{Table 1}{Sharp ranges for the observed pair laws of Figure 1. Conditional exchangeability matters. If the first reading can be privileged, the weak-memory upper endpoint rises to \(15/16\) by placing every memory error on a disagreement with that reading.}
+
+\newpage
+\section{A decision problem with known source labels}
+
+The identification result has a cost even for a decision maker who knows which button accesses each source and how to interpret the signs. Restrict attention to the weak context and models A and B in Figure 1. Episodes are fresh. Access is limited to one request with the first report available before commitment. A comparator knows the model and faces exactly the same observation budget.
+
+The primary score is correctness on \(S\). A secondary score gives weight \(3/4\) to \(S\) and \(1/4\) to the unrelated target \(T\). These weights enter the evaluation only. We measure regret relative to the optimal expected score in each model.
+
+\subsection{Reducing the action space}
+
+An \(E\) request supplies no additional information about \(S\) given \(B\). On an \(N\) request it is optimal to retain \(B\) for \(S\) and use the new report for \(T\). On a \(W\) request it is optimal to retain \(B\) when \(X=B\) in either model. On disagreement a decision rule may adopt \(X\) or keep \(B\).
+
+A rule always retaining \(B\) on \(W\) is weakly dominated by \(N\). The disagreement probability is \(5/16\) in both models and is the same for either sign of \(B\). By sign symmetry, randomising adoption on disagreement has the same old-target payoff as mixing a policy that always follows \(W\) with one that selects \(N\). This mixture can only improve the new-target payoff. Thus two policies suffice.
+
+\begin{center}\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Old target only} & \multicolumn{2}{c}{Weighted score}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy & Linked & Decoupled & Linked & Decoupled\\\midrule
+Choose \(W\), follow its report & \(7/8\) & \(19/32\) & \(25/32\) & \(73/128\)\\
+Choose \(N\), retain memory & \(3/4\) & \(3/4\) & \(3/4\) & \(3/4\)\\
+\bottomrule
+\end{tabular*}\end{center}
+\figtext{Table 2}{Expected scores for a single request. A request on the old topic leaves the unrelated bit to a fair guess. The model-aware comparator chooses the first row in A and the second in B.}
+
+\subsection{Minimax regret}
+
+Let \(g\) be the gain from the first row in A and \(\ell\) its loss in B. A mixture choosing that row with probability \(h\) incurs worst regret
+\[
+ \max\{(1-h)g,h\ell\},\qquad h^\star=\frac{g}{g+\ell},\qquad
+ \rho^\star=\frac{g\ell}{g+\ell}.
+\]
+For the old target, \(g=1/8,\ell=5/32\), so \(h^\star=4/9\) and \(\rho^\star=5/72\). For the weighted score, \(g=4/128,\ell=23/128\), giving \(h^\star=4/27\) and \(\rho^\star=23/864\).
+
+By Proposition 1, any policy's history before a fresh episode has the same distribution in both models. Averaging the reduced mixture over histories and episodes therefore gives the same \(h\) in A and B. The one-step bound applies to the expected average score for any horizon. These optima apply to the two specified models. They do not address every coupling in Table 1.
+
+\newpage
+\section{An experiment with a learned choice rule}
+
+We now withhold the source identities. At each of 512 starts the controller receives a fresh permutation of buttons and local bit encodings. Each episode supplies a context and one memory bit, representing three identical copies. The controller starts with empty tables. Its operations, routing and preference for empirical dependence are supplied by design.
+
+\subsection{Selection and readout}
+
+For each context, memory bit and button, retain the last 256 pairs of reports. With probability \(1/4\) sample a uniform button. Otherwise choose a uniform maximiser of the total variation distance between a table's joint distribution and the product of its marginals. If the table entries are \(n_{ij}\) and sum to \(n\), the score is
+\[
+  D=2|n_{00}n_{11}-n_{01}n_{10}|/n^2,
+\]
+with zero for an empty table. After seeing \(X\), predict the most frequent prior \(Z\) at that \(X\), breaking ties fairly. Decode this prediction as the requested answer. Only then reveal \(Z\) and append the pair. A request to \(N\) retains the memory for the old question.
+
+Writing bits as signs, the population score equals half the magnitude of the covariance given \(B\) and the context. For \(W\), \(\Ee[XZ\mid B]=(2r-1)^2\) and \(\Ee[X\mid B]=B(2p-1)(2r-1)\). Hence
+\[
+ D_W=\tfrac12\big[1-(2p-1)^2\big](2r-1)^2,\quad D_E=0,\quad D_N=1/8.
+\]
+The weak and strong \(W\) scores are \(27/128\) and \(7/128\). Only the former exceeds \(D_N\). Both models have this ordering.
+
+\subsection{Adaptation after a reversal}
+
+Each stage contains 8,192 pairs of contexts. We swap the contexts' meanings at stage two and restore them at stage three without clearing the banks. Context names are counterbalanced across starts. The stage changes are hidden from the controller.
+
+\begin{center}
+\begin{tikzpicture}[x=.322cm,y=2.53cm,font=\footnotesize\sffamily]
+\foreach \offset/\part/\which in {0/Initial assignment/A,15/Reversed/B,30/Restored/C}{
+\begin{scope}[shift={(\offset,0)}]
+\node[anchor=west,font=\small\sffamily\bfseries] at (0,1.14) {\part};
+\foreach \yy in {0,0.5,1}{\draw[line!70] (0,\yy)--(13,\yy);}
+\foreach \xx/\txt in {0/1,4/16,8/256,13/{8,192}}{
+\node[below,text=quiet] at (\xx,0) {\txt};}
+\edef\wk{\csname pathWeak\which\endcsname}
+\edef\st{\csname pathStrong\which\endcsname}
+\draw[teal,line width=1.18pt] plot coordinates {\wk};
+\draw[warm,densely dashed,line width=1.1pt] plot coordinates {\st};
+\end{scope}}
+\foreach \yy/\v in {0/0,0.5/50,1/100}{\node[left,text=quiet] at (0,\yy) {\v\%};}
+\draw[teal,line width=1.2pt] (9,-.38)--(11,-.38) node[right]{Weak memory};
+\draw[warm,densely dashed,line width=1.1pt] (24,-.38)--(26,-.38) node[right]{Strong memory};
+\end{tikzpicture}
+\end{center}
+\figtext{Figure 2}{Share of requests for \(W\) by current regime. Each point pools 512 starts over a disjoint window ending at the indicated pair number (logarithmic scale). The first choice after reversal favours the formerly weak context. The ranking changes as new pairs replace old ones.}
+
+\newpage
+\section{Which source choices improve accuracy?}
+
+We score the last 4,096 pairs of each stage. The two regimes each contribute 6,291,456 decisions per condition. In the linked, weak-memory condition the controller corrects 1,132,938 mistakes and introduces 483,685. Under strong memory the net change is negative by 2,984 answers. The controller chooses the same buttons and records identical reports in the two models across all 25,165,824 episodes, including early windows.
+
+\begin{center}\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Model and regime & \(W\) & \(E\) & \(N\) & Before & After\\\midrule
+\outcomes
+\bottomrule
+\end{tabular*}\end{center}
+\figtext{Table 3}{Request shares and old-target accuracies in percent. The uniform policy randomises over all three buttons in model A. It also changes how often the controller addresses the old question.}
+
+\subsection{A fixed-history comparison}
+
+At each old-topic request replay both potential first readings through the same pre-query table. Compare the chosen source with a fair choice between \(W\) and \(E\), integrating ties. Keep the original history for the next step. At all \(N\) visits leave \(B\) in place. This post-hoc comparison preserves 5,716,297 consultations under weak memory. It estimates a one-step substitution averaged over all late decisions. Retraining under a different policy would change the histories.
+
+\begin{center}\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Regime and reader & Chosen & Fair & Difference & 95\% MC interval\\\midrule
+\contrasts
+\bottomrule
+\end{tabular*}\end{center}
+\figtext{Table 4}{Accuracies in percent and paired differences in percentage points. Rows use weak memory unless indicated. Intervals use the mean of 512 per-start differences plus or minus \(1.96\) sample standard errors. They describe Monte Carlo uncertainty within the model.}
+
+\begin{center}
+\begin{tikzpicture}[x=.992cm,y=.021cm,font=\sffamily\footnotesize]
+\foreach \y in {0,50,100}{\draw[line!80] (-7,\y)--(7,\y);\node[left,quiet] at (-7,\y) {\y};}
+\foreach \x in {-6,-4,-2,0,2,4,6}{\node[below,quiet] at (\x,0) {\(\x\)};}
+\draw[quiet,thin] (0,0)--(0,100);
+\draw[teal,line width=2.25pt] plot[ycomb] coordinates {\histA};
+\draw[warm,line width=2.25pt] plot[ycomb] coordinates {\histB};
+\node[anchor=west,warm,font=\small\sffamily\bfseries] at (-4.65,68) {Decoupled};
+\node[anchor=east,teal,font=\small\sffamily\bfseries] at (3.4,68) {Linked};
+\end{tikzpicture}
+\end{center}
+\figtext{Figure 3}{Number of starts by paired difference in percentage points, bins of width 0.1. In weak memory all 512 differences favour the chosen source in A and all 512 favour the fair substitution in B. Always adopting \(X\) nearly removes the contrast in B (Table 4).}
+
+\newpage
+\section{Interpretation and reproducibility}
+\fontsize{10.5}{12.5}\selectfont\setlength{\parskip}{4pt}
+
+\labeltext{What the policy learned}The controller learns a predictive relation between successive observations. In A, predicting a second report can help correct an old answer. In B, two reports can reliably predict each other while both track an irrelevant latent bit. The same choice then makes a correction less likely. The policy's own record cannot distinguish these interpretations.
+
+Always choosing \(W\) attains higher pooled old-target accuracy than the learned allocation in A (87.26\% versus 86.37\%). The allocation's advantage depends on which targets receive weight. The dependence score, actions and output routing were designed in advance. The origin of these preferences remains outside the experiment.
+
+\labeltext{What would distinguish the models}Among weak-context \(W\) trials where \(X\ne B\), the probabilities of \(S=X\) are \(7/10\) in A and \(1/4\) in B. The first is \((1-p)r/(5/16)\), the second is \(1-p\). A held-out sample of independently verified labels on those trials could test this difference. No such labels were shown to the simulated controller.
+
+\subsection{Related work}
+
+Dong, Berti-Équille and Srivastava [1] model copying in data integration. Jaffe et al. [2] estimate classifier accuracy in an unsupervised ensemble under structured dependence. Our example fixes an observation interface and varies the latent coupling that remains admissible. Work on judgments of repeated consensus [3] motivates a related question about people. The present results concern finite mechanisms only.
+
+\subsection{Research record}
+
+The design of experiment VI and the later comparison are recorded in \study{CONSENSUS.md}{the protocol} and \study{CONTRAST.md}{the addendum}. The range and regret calculations followed inspection of the experiments. The sequence of studies was exploratory. There was no independent registration or peer review.
+
+At revision \href{https://github.com/FrankFMY/genesis-lab/tree/3f9e1425878e04929136d669f84f45f6163f815d}{3f9e142}, run \texttt{python certificate.py} in \texttt{studies/23} for the exact checks. Run \texttt{python run.py --data} in a fresh writable copy to regenerate all six experiments (Python 3.12 and GNU C++17). See the \study{results/consensus\_starts.csv}{per-start outcomes}, \study{results/contrast\_starts.csv}{paired replay counts} and \study{REVIEW.md}{technical supplement}.
+
+\subsection{References}
+{\footnotesize\setlength\parskip{3pt}
+\linkref{1}{https://www.vldb.org/pvldb/vol2/vldb09-pvldb47.pdf}{X. L. Dong, L. Berti-Équille and D. Srivastava (2009). Integrating conflicting data. The role of source dependence. \emph{Proceedings of the VLDB Endowment} 2(1), 550–561.}
+\linkref{2}{https://proceedings.mlr.press/v51/jaffe16.html}{A. Jaffe, E. Fetaya, B. Nadler, T. Jiang and Y. Kluger (2016). Unsupervised ensemble learning with dependent classifiers. \emph{AISTATS}, PMLR 51, 351–360.}
+\linkref{3}{https://doi.org/10.1177/0956797619856844}{S. R. Yousif, R. Aboody and F. C. Keil (2019). The illusion of consensus. A failure to distinguish between true and false consensus. \emph{Psychological Science} 30(8), 1195–1204.}}
+\record{\textbf{Contributions.} Artem Prianishnikov proposed and directed the research. ChatGPT designed and implemented the experiments, ran the computations and drafted the arguments, article and figures. Internal checks only. Text and figures licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{document}

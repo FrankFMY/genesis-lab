@@ -1,4 +1,12 @@
-# Genesis 2.0
+# Genesis 2.0 · Return probes with one adversarial error
+
+[English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-02.pdf) · [Full report · RU](Genesis-2-Report.md) · [Offline lab · RU](lab.html)
+
+With one possible reading error, testing whether a hidden binary layer is reachable needs exactly six return readings on the three-site maps. The result uses four independent switch bits and exact motion.
+
+From the repository root, run `python scripts/restore.py --edition 2 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Как обнаружить скрытую часть мира
 
 Откройте Genesis-2-Report.md. Для интерактивного опыта откройте lab.html в браузере без сети. Сравните «Сбой № 1» и «Скрывать второй слой» при мире 1001. Выбор мира и столбец истины доступны экспериментатору. Алгоритм получает только показания. Биты записаны от старшего к младшему.
 

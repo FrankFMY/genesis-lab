@@ -1,6 +1,6 @@
-# Genesis 20.0 · Where would another observation help?
+# Genesis 20.0 · Which uncertainties can a finite observer resolve?
 
-[Отчёт на русском, 12 страниц](Genesis-20-Report.pdf) · [Интерактивная лаборатория](Genesis-20-Lab.html) · [Technical note and proofs](REVIEW.md) · [Short certificate](certificate.py)
+[English technical note · PDF](../../papers/Genesis-20.pdf) · [Report · RU](Genesis-20-Report.pdf) · [Offline lab · RU](Genesis-20-Lab.html) · [Technical note and proofs](REVIEW.md) · [Short certificate](certificate.py)
 
 Two lamps have equally uncertain outcomes. Only one hint can be requested per round. Can a controller learn which uncertainty it can reduce without being rewarded for correct predictions?
 

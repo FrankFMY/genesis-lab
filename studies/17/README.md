@@ -1,6 +1,6 @@
-# Genesis 17.0 · Who controls the next action?
+# Genesis 17.0 · Choice bias from reciprocal memory
 
-[Russian report · 10 pages](Genesis-17-Report.pdf) · [Offline lab](Genesis-17-Lab.html) · [Technical note and proofs](REVIEW.md) · [Original protocol](https://github.com/FrankFMY/genesis-lab/blob/90a1019f279e8274abba7e00bf828e6f636ca3ab/studies/17/PLAN.md) · [Data](results/)
+[English technical note · PDF](../../papers/Genesis-17.pdf) · [Report · RU](Genesis-17-Report.pdf) · [Offline lab · RU](Genesis-17-Lab.html) · [Technical note and proofs](REVIEW.md) · [Original protocol](https://github.com/FrankFMY/genesis-lab/blob/90a1019f279e8274abba7e00bf828e6f636ca3ab/studies/17/PLAN.md) · [Data](results/)
 
 A controller chooses between two equally accessible doors **before** it issues a random command. One door lets the command set its next motor output. The other lets it set an external indicator. Both routes take the same time and transmit one bit. There are no rewards, desired outputs, deaths, selection or unequal exit rates. Only the chosen door leaves a record.
 

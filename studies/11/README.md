@@ -1,4 +1,12 @@
-# Genesis 11.0 · Откуда берётся прогноз
+# Genesis 11.0 · Local prediction and signal storage in cellular automata
+
+[English technical note · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-11.pdf) · [Methods and proofs](REVIEW.md) · [Full report · RU](Genesis-11-Report.pdf) · [Offline lab · RU](Genesis-11-Lab.html)
+
+This note checks a classification of local predictors, a scalable signal-storage construction and a competing explanation of closed histories.
+
+From the repository root, run `python scripts/restore.py --edition 11 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Откуда берётся прогноз
 
 31 декабря 2026 года. Вычислительное исследование на конечных клеточных автоматах.
 

@@ -1,4 +1,12 @@
-# Genesis 6.0
+# Genesis 6.0 · Unique fixed points under local interventions
+
+[English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-06.pdf) · [Full report · RU](Genesis-6-Report.md) · [Offline lab · RU](Genesis-6-Lab.html)
+
+Exhausting 4,096 binary wiring tables yields 744 with a unique outcome for all allowed local operations. Of these, 64 have no participant with a constant input.
+
+From the repository root, run `python scripts/restore.py --edition 6 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Когда уравнение с обратной связью имеет единственное решение?
 
 Откройте Genesis-6-Report.md и Genesis-6-Lab.html. Лаборатория содержит все 744 таблицы, работает без сети и требует JavaScript. Для воспроизведения используйте распакованную копию. Скрипт перезапишет расчётные таблицы и HTML.
 

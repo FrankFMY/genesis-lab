@@ -1,6 +1,6 @@
-# Genesis 23.0 · Is another voice another observation?
+# Genesis 23.0 · Source dependence and corroboration without labels
 
-[Отчёт на русском, 12 страниц](Genesis-23-Report.pdf) · [Интерактивная лаборатория](Genesis-23-Lab.html) · [Proofs and results](REVIEW.md) · [Short exact check](certificate.py)
+[Main article · PDF](../../papers/Corroboration.pdf) · [English technical note · PDF](../../papers/Genesis-23.pdf) · [Report · RU](Genesis-23-Report.pdf) · [Offline lab · RU](Genesis-23-Lab.html) · [Proofs and results](REVIEW.md) · [Short exact check](certificate.py)
 
 A system gets one request. It can ask an independent instrument, consult a noisy copy of its memory or start a new topic. Neither correctness nor rewards are returned. Both old sources agree with memory with probability **11/16**. Can experience lead the system to seek corroboration even when all of its own records agree?
 

@@ -1,6 +1,6 @@
-# Genesis 21.0 · A lesson for later
+# Genesis 21.0 · Learning to request information for later use
 
-[Отчёт на русском, 12 страниц](Genesis-21-Report.pdf) · [Интерактивная лаборатория](Genesis-21-Lab.html) · [Technical note and proofs](REVIEW.md) · [Short certificate](certificate.py)
+[English technical note · PDF](../../papers/Genesis-21.pdf) · [Report · RU](Genesis-21-Report.pdf) · [Offline lab · RU](Genesis-21-Lab.html) · [Technical note and proofs](REVIEW.md) · [Short certificate](certificate.py)
 
 A system can open one of three lessons. None helps with the current question. Each lesson contains 64 examples of a different machine. One will help with 4,032 future cases whose full combinations have never been shown. Can a system learn to request that lesson before seeing any of the examples, without rewards or penalties?
 

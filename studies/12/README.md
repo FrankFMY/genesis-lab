@@ -1,4 +1,12 @@
-# Genesis 12.0 · Что сохраняет система
+# Genesis 12.0 · Feedback and memory repair in finite systems
+
+[English technical note · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-12.pdf) · [Methods and proofs](REVIEW.md) · [Full report · RU](Genesis-12-Report.pdf) · [Offline lab · RU](Genesis-12-Lab.html)
+
+Two configurations can share the same visible damage and recover to different fixed points. Intervention on the hidden signal tests whether the stored information matters for recovery.
+
+From the repository root, run `python scripts/restore.py --edition 12 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Что сохраняет система
 
 Вычислительное исследование, 31 декабря 2026 года. Серия Genesis, продолжение опыта 11 с новым законом взаимного влияния слоёв.
 

@@ -1,6 +1,6 @@
-# Genesis 22.0 · Before the memory disappears
+# Genesis 22.0 · Rehearsal and the preservation of a learned rule
 
-[Отчёт на русском, 12 страниц](Genesis-22-Report.pdf) · [Интерактивная лаборатория](Genesis-22-Lab.html) · [Technical note and proofs](REVIEW.md) · [Short certificate](certificate.py)
+[English technical note · PDF](../../papers/Genesis-22.pdf) · [Report · RU](Genesis-22-Report.pdf) · [Offline lab · RU](Genesis-22-Lab.html) · [Technical note and proofs](REVIEW.md) · [Short certificate](certificate.py)
 
 A system has one action. It can rehearse an intact rule on new examples, study a new rule or revisit an old one from an external archive. Its original lesson is always evicted. Only the order of eviction and the question changes. **Can experience teach it to rehearse before the loss, without rewards or penalties?**
 

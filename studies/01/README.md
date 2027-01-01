@@ -1,4 +1,12 @@
-# Genesis 1.0
+# Genesis 1.0 · What an observer can recover from a finite world
+
+[English brief · PDF](https://github.com/FrankFMY/genesis-lab/blob/main/papers/Genesis-01.pdf) · [Full report · RU](Genesis-Report.md)
+
+How many states can an observer distinguish? A catalogue of 1,254 small reversible maps shows how the answer changes when a reliable start marker becomes available.
+
+From the repository root, run `python scripts/restore.py --edition 1 --out recovered` to unpack the complete study into a fresh directory. See the [reproduction guide](https://github.com/FrankFMY/genesis-lab/blob/main/README.md#reproduce).
+
+## Что можно узнать о мире изнутри
 
 Сначала прочитайте Genesis-Report.md. Для воспроизведения распакуйте архив в отдельную папку, откройте в ней терминал и выполните `python3 run.py`. Требуется обычный Python 3.10+ без пакетов. Проверено на Python 3.15.2, macOS arm64. Скрипт перезапишет CSV рядом с собой. Для проверки готовых таблиц и запуска пяти тестов используйте `python3 -m unittest -v`. Внешних сетевых запросов нет. Для сверки случайных прогонов используйте ту же версию Python. Таблицы CSV в UTF-8 с разделителем запятая и точкой в дробях.
 

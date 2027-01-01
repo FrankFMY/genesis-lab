@@ -1,6 +1,6 @@
-# Genesis 18.0 · When to stop checking
+# Genesis 18.0 · When does a controller test its own influence?
 
-[Russian report · 12 pages](Genesis-18-Report.pdf) · [Offline lab](Genesis-18-Lab.html) · [Proofs and audit](REVIEW.md) · [Protocol](PLAN.md) · [Follow-up design](FOLLOWUP.md) · [Data](results/)
+[English technical note · PDF](../../papers/Genesis-18.pdf) · [Report · RU](Genesis-18-Report.pdf) · [Offline lab · RU](Genesis-18-Lab.html) · [Proofs and audit](REVIEW.md) · [Protocol](PLAN.md) · [Follow-up design](FOLLOWUP.md) · [Data](results/)
 
 A controller can probe a wire or stop and route its next motor command. The wire either responds to the controller or echoes an outside cue. An initially blank controller draws random instructions and permanently keeps the first consecutive repeat at each memory state. Nothing tells it when to check, when to stop or whether it chose correctly.
 
