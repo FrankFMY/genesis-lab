@@ -1,0 +1,77 @@
+{
+  "base_commit": "613aa9b66ec29bcb3e247429f8b0aec4ccfeb8e5",
+  "files": {
+    "01": {
+      "Genesis-Report.md": "946a7c2bcd6f08b4c49f6136e2d06512d49d55e407b0edf189af5644c842396a"
+    },
+    "02": {
+      "Genesis-2-Report.md": "a8bd3dea5eaf257177bec29f0354f291b762bca3a722c974c797bf9202fdba4f"
+    },
+    "03": {
+      "Genesis-3-Report.md": "eff8a00748dbcadd21600de34b07fbcf772ef8fa7bcf597a26f772a4915a2443"
+    },
+    "04": {
+      "Genesis-4-Report.md": "37fcba571242ad5e178ad3cdbbcb187182a2af5af3db18ae1b7242b159100bd9",
+      "PLAN.md": "f45fd5f910ee83cbf7f66d21b5fdaa4f82fa1c5344a659a1b879b542062df29a"
+    },
+    "05": {
+      "Genesis-5-Report.md": "d571eccf34c654e302cc5fed467f544c576bd1081fba5acf0ebd089b4b5be760"
+    },
+    "06": {
+      "Genesis-6-Report.md": "4960c68ba692aecce3877efbe2ec00132b765859fe07d2a7b597bd689a6eaea7"
+    },
+    "07": {
+      "Genesis-7-Report.md": "42fee7d034fd156fd567854c6c586c557882b4c4afdebe42d588ac12e05a3bfd"
+    },
+    "08": {
+      "Genesis-8-Final.pdf": "c4999bf4954fb6027ad72b02a337fe880f5fbc68b8d34775cef4649f608ed07d",
+      "Genesis-8-Lab.html": "36753d940325d34fd35335c6f5db9943423ae1d9039d96c451bd517be7c31cae",
+      "ORIGIN_PLAN.md": "d20d616bf04e7a1c7201bd2e67324a35ba80da7217b503e5833748e9716bfc68",
+      "PLAN.md": "1bd217fe7d75699666fdf7a43440771e551d1ee10e5c2b5970bb27b30c998ef5",
+      "TECHNICAL.md": "5a72f7a343c8c307ab801b3c6fb670150090f3aed7695cafc1515ee9d29be507",
+      "WORD_PLAN.md": "ddc4f8ff0b2c2d8c62180e2fa7a54d044bff0e2112cb187826088f46c28047f5",
+      "lab.in": "3c729c58cd79381ec353a2f83f3d6bedb131e2ba05da0693faddcf3babd4a0b8",
+      "paper.py": "8e931f0ad1f8576c2b149337e0a219dcd3f5af7e8128a5e3cb90f02505046035",
+      "results.sha256": "60207c6ff38750ad1a3529efcc63eca8124e89a8c242216b548e3d7cb8208dbf"
+    },
+    "09": {
+      "Genesis-9-Report.pdf": "1200dbd14665bdaa21b29dd387ee97aa667514cd6f330a4da122eaf6bbe24715",
+      "README.md": "b3f24744e2ede8d4dc418ee3a927e75cc1bcf7a5aef58af2dc904fcfe3ab2f3e",
+      "TECHNICAL.md": "a7a992a019d2b4cb1dc299868e26bd2d82fe76c2d2cd3dba97884573eeef26fe",
+      "paper.py": "72963f9f641f78740ec7fb6b901c8a491fc037ea30cc888bed24ee88bfdeaa8f",
+      "SHA256SUMS": "ec955884be02ff2f704bcdac24b5ca060bc5fcf2c34240905cc7171a4c20cd46"
+    },
+    "10": {
+      "Genesis-10-Report.pdf": "aae21c8f1c99602c4a413d97cb3b9e01f739b43f085bfa0b443df5893b9a0760",
+      "PLAN.md": "837029cb683ee446c78dea91d0dd771c90f84f214f772d34c859e6b06cf61605",
+      "README.md": "f3b84fe9d1d878e2653f25e20408adba55b9c1a491e7d64fdd70350474845900",
+      "paper.py": "31b7c7f016e131019acdb9a567a4a5733a8288e5648afd58a774f8c386614733",
+      "SHA256SUMS": "7451dd06b52f3e775910fddd94cc6beb4375e744389d4c26b93230119526962a"
+    },
+    "11": {
+      "Genesis-11-Report.pdf": "67ba1646f703228837ce545a9d8d977b1d6e0068ba5c3713211b2aed5de4f21c",
+      "PLAN.md": "7d0eb2099187727ee8c192283eb90bae3393db4d2077be5016728b3948f40d98",
+      "README.md": "ac69483a2b95df7dbd82d05bdc7044ef9613abd154497effdb23495f7aec0a7b",
+      "paper.py": "465dbfdf87a769aceb4fdaa1319159b4a10cca65dca6e7ee3eafe207915aa9d2",
+      "SHA256SUMS": "e4ed1ceca574b9f09d78c31d4628319a016441eb9d38b4cf5a2048c0392f7470"
+    },
+    "12": {
+      "Genesis-12-Report.pdf": "aa3b12311bae4d79e397a15a9cb0f2435dc8726cba8d72fb3214c99461ef94c8",
+      "README.md": "7e4f044a3e1863e0a6c2d83e39df3b8100ca3337c3b1d5fa338e977a0f4114f5",
+      "paper.py": "226ff01b4dffbf736cf1a4cff5d1bb26ff9fde5435c9a3d154087a85bf1c347e",
+      "SHA256SUMS": "d702d0e4537e563d249d4d414d9ba6bac7bb5228f19641d2bcdb5ae66682e9dc"
+    },
+    "13": {
+      "Genesis-13-Report.pdf": "79d90a51b3df88a32a7ac6995e5532778d1f8e9fdb71d1d0d5e070b691d13698",
+      "README.md": "56b4c3d9b7ce5eec33efe5bd59221f20d5214d95a80286f902e3ce59d5b72787",
+      "paper.py": "5f5e296f28979e5b186486ba64735aec975cff61cc36577f0d809f2faa018bc5",
+      "SHA256SUMS": "25b008cc2a375c890a7067154ee8a6ca4699e9313ef282fe36662f87d6b214a6"
+    },
+    "14": {
+      "Genesis-14-Report.pdf": "79ca17624e9b5054ce729052743a016de134788982d59d46f4ed50be398fca09",
+      "README.md": "40203c64cc5ff9a16342d78c94576855affba7acd7e1080b8693c6790e7b6ecf",
+      "paper.py": "0d018abe019c914337fc6207a793b2dca9ba220c79bbbdf034ff8145fa1c33e8",
+      "SHA256SUMS": "a5da2ba7e67b05b6993c7b758580de1fc0dbdde5eee21a5f6ac15584deac44cc"
+    }
+  }
+}

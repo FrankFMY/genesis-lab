@@ -2,6 +2,7 @@ cff-version: 1.2.0
 title: "Genesis Lab. Finite worlds, observers and the limits of behavioural inference"
 message: "Cite the specific study and commit. Artem Prianishnikov proposed the research direction. ChatGPT designed and implemented these experiments and drafted the notes. See the contribution record."
 type: software
+license-url: "https://github.com/FrankFMY/genesis-lab#licensing"
 authors:
   - family-names: Prianishnikov
     given-names: Artem

@@ -20,8 +20,8 @@ A local rule selects the more capable door on a matched family, then fails under
 
 ## How to report a problem
 
-Include the study number, exact commit, command, expected result and observed result. A small input with an explicit trajectory is more useful than a screenshot of a large log. A reference for an earlier proof is welcome. Historical files are preserved as snapshots. Corrections can be documented separately without rewriting them.
+Include the study number, exact commit, command, expected result and observed result. A small input with an explicit trajectory is more useful than a screenshot of a large log. A reference for an earlier proof is welcome. The [pre-edit snapshot](https://github.com/FrankFMY/genesis-lab/tree/613aa9b66ec29bcb3e247429f8b0aec4ccfeb8e5) preserves the original reports and plans. See the [verification instructions](../README.md#reproduce) for the scope of the editorial revision.
 
 ## Roles
 
-Artem Prianishnikov posed the research direction and requested the successive falsification tests and publication. ChatGPT developed concrete constructions, wrote and ran code, prepared the mathematical arguments and drafted the materials. Archived reports retain their original wording. The project makes no claim that the human contributor manually implemented or independently verified the generated proofs. Repeated computation in one environment is an internal check.
+Artem Prianishnikov posed the research direction and requested the successive falsification tests and publication. ChatGPT developed concrete constructions, wrote and ran code, prepared the mathematical arguments and drafted the materials. The project makes no claim that the human contributor manually implemented or independently verified the generated proofs. Repeated computation in one environment is an internal check.

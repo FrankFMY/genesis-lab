@@ -2,7 +2,7 @@
 
 **Can a system look as if it values future options without receiving a reward?**
 
-[По-русски](docs/README.ru.md) · [Latest study](studies/23/README.md) · [Mathematical note](studies/23/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce)
+[По-русски](docs/README.ru.md) · [Latest study](studies/23/README.md) · [Mathematical note](studies/23/REVIEW.md) · [Review studies 14 and 15](review/README.md) · [Reproduce](#reproduce) · [How Genesis began](ORIGIN.md#en)
 
 Genesis is a collection of 23 computational studies about inference inside finite worlds. We build mechanisms whose behaviour admits more than one explanation, then look for interventions that separate them. The work is exploratory. The code and the counterexamples are intended for independent checking.
 
@@ -93,14 +93,16 @@ python studies/23/certificate.py
 python scripts/check.py
 ```
 
-The second command checks the archived contents, nine recent manifests and small certificates for studies 14 to 23. To regenerate the data for study 23, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 22 rebuilds the respective data.
+The second command checks the current files of studies 01–14, nine recent manifests and small certificates for studies 14 to 23. To regenerate the data for study 23, use a writable checkout with a GNU-compatible C++17 compiler. The same command in studies 15 through 22 rebuilds the respective data.
 
 ```sh
 cd studies/23
 python run.py --data
 ```
 
-For earlier studies the original scripts, reports and labs are readable in place. Larger data files are packed per study. To recreate every original directory, run `python scripts/restore.py --out recovered` from the root, then follow that study's instructions in the recovered copy. Only a fresh destination is accepted. [Provenance](docs/provenance.json) records the source archive digests and each member's digest. The historical import is a snapshot, with no reconstructed commit dates.
+To unpack studies 01–14 in their original directory layout, run `python scripts/restore.py --out recovered` from the root. Use a fresh destination. Add `--edition 14` to extract just one study.
+
+**Editorial revision · 1 January 2027.** The current reports for studies 01–15 focus on the experiments. Some plans, documentation, report generators and the study 08 lab were edited as well. The experimental programs, recorded results and packed data are unchanged. For 01–14, [provenance.json](docs/provenance.json) preserves the import hashes and [revisions.json](docs/revisions.json) lists the replacement hashes for the edited files only. To inspect the original wording or recover the original files, use the [pre-edit snapshot](https://github.com/FrankFMY/genesis-lab/tree/613aa9b66ec29bcb3e247429f8b0aec4ccfeb8e5) and run its own restore script.
 
 ## Study index
 
@@ -134,6 +136,18 @@ Download the HTML before opening it locally. GitHub's file viewer displays the s
 
 ## Status and contribution record
 
-Artem Prianishnikov set the research direction and requested the successive tests. ChatGPT designed the concrete models, implemented and ran the computations, and drafted the arguments and reports. The project has no independent peer review and makes no claim of priority. Questions about the origin of the universe motivated the series. These experiments establish properties of specified finite models.
+Artem Prianishnikov set the research direction and requested the successive tests. ChatGPT designed the concrete models, implemented and ran the computations, and drafted the arguments and reports. The project has no independent peer review and makes no claim of priority. These experiments establish properties of specified finite models.
 
 Please cite the study number and commit. Corrections, smaller counterexamples and earlier references are especially welcome. See the [review guide](docs/REVIEW.md).
+
+## Licensing
+
+| Material | License |
+| --- | --- |
+| Source code, including scripts, tests and the code in interactive labs | [MIT](LICENSE) |
+| Original writing (including the [origin essay](ORIGIN.md)), reports (including PDFs), figures, tables and project-generated data, where rights apply | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [Pierre Auger data in study 08](studies/08/ATTRIBUTION.md), including the adapted sample, derivatives and sky map in the report and lab | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
+
+For a lab or a file that generates a report, the license follows each part. Third-party material retains its own terms. See also the [source of the digitised points in study 09](studies/09/data/README.md).
+
+For project material under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit Artem Prianishnikov, link to [Genesis Lab](https://github.com/FrankFMY/genesis-lab) and the license, and indicate any changes. Including the study and commit helps readers find the exact result. See [CITATION.cff](CITATION.cff) for citation details.
